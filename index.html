@@ -30,7 +30,11 @@ button{cursor:pointer}
 header.top{display:flex;align-items:center;gap:14px;padding-block:4px 18px}
 #v-ed{--font-d:'Roboto',system-ui,sans-serif;--font-b:'Roboto',system-ui,sans-serif;font-family:var(--font-b)}
 .abrow:empty{display:none}
-.abrow{margin-top:-6px}
+.abrow{margin-top:-6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
+.formsel{appearance:none;-webkit-appearance:none;border:0;border-radius:999px;background:#3b3d42 var(--chev) no-repeat right 10px center;padding:4px 28px 4px 12px;font:600 12.5px var(--font-b);color:#cfd2d9;cursor:pointer;max-width:100%}
+.formsel:hover{background-color:#464950}
+.formsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.formsel option{background:#18181b;color:#dfdfdf}
 .logo{display:block;height:42px;width:auto;aspect-ratio:96/82}
 img.logo,.mn img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 .brand{font:700 25px/1.1 var(--font-d);letter-spacing:.005em}
@@ -909,7 +913,7 @@ function parseTrainers(td,tp,T,soloSet){
 const snap=t=>JSON.stringify([t.mons.map(m=>[m.species,m.form,m.level,m.item,m.def?"d":m.moves,m.iv,m.seal]),t.items,t.double,t.ai>>>0]);
 // mosse di default del gioco: le ultime 4 imparate per livello fino al livello del Pokémon (tabella wotbl.narc)
 function defaultMoves(m){
-  const L=S.learn&&S.learn[m.species]; if(!L)return [0,0,0,0];
+  const L=S.learn&&S.learn[formRec(m.species,m.form)]; if(!L)return [0,0,0,0];
   const mv=[]; for(const[lv,id]of L){ if(lv>m.level||mv.includes(id))continue; if(mv.length<4)mv.push(id); else{mv.shift();mv.push(id)} }
   while(mv.length<4)mv.push(0); return mv;
 }
@@ -1052,8 +1056,8 @@ function monCard(t,m,i){
    ${t.mons.length>1?`<span class="grip" draggable="true" tabindex="0" role="button" title="Trascina per spostare questo Pokémon (o usa le frecce)" aria-label="Sposta il Pokémon dello slot ${i+1}"><svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true"><circle cx="9" cy="6" r="1.7"/><circle cx="15" cy="6" r="1.7"/><circle cx="9" cy="12" r="1.7"/><circle cx="15" cy="12" r="1.7"/><circle cx="9" cy="18" r="1.7"/><circle cx="15" cy="18" r="1.7"/></svg></span>`:""}
    ${t.mons.length>1?`<button class="trash" data-rm="${i}" title="Rimuovi questo Pokémon" aria-label="Rimuovi il Pokémon dello slot ${i+1}"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M6 6l1 14h10l1-14"/><path d="M10 11v6M14 11v6"/></svg></button>`:""}
    <div class="mcol">
-     <div class="mtop" title="Slot ${i+1}">${sprite(m.species)}<span class="cw-wrap" style="display:contents">${cmb("species",m.species,"species","Specie").replace('class="cw','class="cw sp')}</span><input class="lvl" type="number" min="1" max="100" value="${m.level}" data-f="level" aria-label="Livello"></div>
-     <div class="abrow">${abilityLine(m.species)}</div>
+     <div class="mtop" title="Slot ${i+1}">${sprite(m.species,formRec(m.species,m.form)>493?formRec(m.species,m.form):0)}<span class="cw-wrap" style="display:contents">${cmb("species",m.species,"species","Specie").replace('class="cw','class="cw sp')}</span><input class="lvl" type="number" min="1" max="100" value="${m.level}" data-f="level" aria-label="Livello"></div>
+     <div class="abrow">${abilityLine(formRec(m.species,m.form))}${formSel(m,i)}</div>
      <div class="mrow">${cmb("item",m.item,"items","Strumento tenuto",false,"Inserisci strumento")}
        <div class="seg sm" role="group" aria-label="Shiny"><button class="sg" data-sh="0" aria-pressed="${c.sh?"false":"true"}">Default</button><button class="sg" data-sh="1" aria-pressed="${c.sh?"true":"false"}">✨ Shiny</button></div></div>
      <div class="cond sec">
@@ -1124,6 +1128,15 @@ async function buildVanilla(){
 /* ---------- Pokémon Editor (pl_personal.narc: 44 byte per specie; versione unita con quella pubblicata) ---------- */
 // layout (verificato su Platino USA): 0-5 HP/Att/Dif/Vel/AttSp/DifSp · 6-7 tipi · 10-11 EV yield (2 bit a stat, stesso ordine) · 22-23 abilità
 const PK_STATS=[["HP",0],["ATT",1],["ATT. SP.",4],["VEL",3],["DIF",2],["DIF. SP.",5]];   // ordine di visualizzazione come nel design → indice del byte
+/* forme dei Pokémon negli allenatori: nel trpoke la specie occupa 10 bit e la forma i 6 bit alti; i dati della forma stanno nei record 496-507 del personal e del wotbl */
+const TR_FORMS={386:["Normale","Attacco","Difesa","Velocità"],413:["Pianta","Sabbia","Scarti"],487:["Alterata","Originale"],492:["Terra","Cielo"],479:["Normale","Calore","Lavaggio","Gelo","Vortice","Taglio"]};
+const TR_FORM_REC={386:[386,496,497,498],413:[413,499,500],487:[487,501],492:[492,502],479:[479,503,504,505,506,507]};
+const formRec=(sp,f)=>{const r=TR_FORM_REC[sp];return f&&r&&r[f]?r[f]:sp};
+function formSel(m,i){
+  const L=TR_FORMS[m.species];if(!L)return "";
+  const opts=L.map((n,k)=>`<option value="${k}"${k===m.form?" selected":""}>Forma: ${n}</option>`).join("")+(m.form>=L.length?`<option value="${m.form}" selected>Forma ${m.form}</option>`:"");
+  return `<select class="formsel" data-f="form" aria-label="Forma del Pokémon dello slot ${i+1}" title="Cambia la forma di questo Pokémon">${opts}</select>`;
+}
 const PK_FORM={496:[386,"Attacco"],497:[386,"Difesa"],498:[386,"Velocità"],499:[413,"Sabbia"],500:[413,"Scarti"],501:[487,"Originale"],502:[492,"Cielo"],503:[479,"Calore"],504:[479,"Lavaggio"],505:[479,"Gelo"],506:[479,"Vortice"],507:[479,"Taglio"]};
 const PK_IDS=(()=>{const a=[];for(let i=1;i<=493;i++)a.push(i);for(let i=496;i<=507;i++)a.push(i);return a})();
 const PK_TYPES=[0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17];
@@ -1778,6 +1791,7 @@ $("det").addEventListener("change",e=>{
   else{
     const m=t.mons[+el.closest(".mon").dataset.slot];
     if(f==="species"){m.species=v;m.form=0}
+    else if(f==="form")m.form=Math.max(0,Math.min(63,v));
     else if(f==="level")m.level=Math.min(100,Math.max(1,v||1));
     else if(f==="item")m.item=v;
     else if(f.startsWith("mv"))m.moves[+f.slice(2)]=v;
