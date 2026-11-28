@@ -1137,8 +1137,8 @@ async function buildVanilla(){
 /* ---------- Pokémon Editor (pl_personal.narc: 44 byte per specie; versione unita con quella pubblicata) ---------- */
 // layout (verificato su Platino USA): 0-5 HP/Att/Dif/Vel/AttSp/DifSp · 6-7 tipi · 10-11 EV yield (2 bit a stat, stesso ordine) · 22-23 abilità
 const PK_STATS=[["HP",0],["ATT",1],["ATT. SP.",4],["VEL",3],["DIF",2],["DIF. SP.",5]];   // ordine di visualizzazione come nel design → indice del byte
-/* forme dei Pokémon negli allenatori: nel trpoke la specie occupa 10 bit e la forma i 6 bit alti; i dati della forma stanno nei record 496-507 del personal e del wotbl */
-const TR_FORMS={386:["Normale","Attacco","Difesa","Velocità"],413:["Pianta","Sabbia","Scarti"],487:["Alterata","Originale"],492:["Terra","Cielo"],479:["Normale","Calore","Lavaggio","Gelo","Vortice","Taglio"]};
+/* forme dei Pokémon negli allenatori: nel trpoke la specie occupa 10 bit e la forma i 6 bit alti; i dati della forma stanno nei record 496-507 del personal e del wotbl (Castform, Unown, Burmy, Shellos e Gastrodon no: le loro forme non hanno un record proprio) */
+const TR_FORMS={351:["Normale","Sole","Pioggia","Neve"],201:[..."ABCDEFGHIJKLMNOPQRSTUVWXYZ","!","?"],412:["Pianta","Sabbia","Scarti"],422:["Mare Ovest","Mare Est"],423:["Mare Ovest","Mare Est"],386:["Normale","Attacco","Difesa","Velocità"],413:["Pianta","Sabbia","Scarti"],487:["Alterata","Originale"],492:["Terra","Cielo"],479:["Normale","Calore","Lavaggio","Gelo","Vortice","Taglio"]};
 const TR_FORM_REC={386:[386,496,497,498],413:[413,499,500],487:[487,501],492:[492,502],479:[479,503,504,505,506,507]};
 const formRec=(sp,f)=>{const r=TR_FORM_REC[sp];return f&&r&&r[f]?r[f]:sp};
 function formSel(m,i){
