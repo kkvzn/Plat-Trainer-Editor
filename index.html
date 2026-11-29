@@ -437,7 +437,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pktabs{display:flex;width:fit-content;max-width:100%;gap:4px;padding:5px;margin:24px 0;background:var(--field);border:1px solid var(--line2);border-radius:16px;overflow-x:auto;scrollbar-width:none}
 .pktabs::-webkit-scrollbar{display:none}
 .pktab{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;height:54px;padding:0 22px;border-radius:12px;cursor:pointer;font:600 17px var(--font-d);color:#d4d7de;white-space:nowrap;transition:background .18s}
-.pktab:hover:not(.on){background:var(--panel2)}
+.pktab:hover:not(.on):not(:disabled){background:var(--panel2)}
+.pktab:disabled{opacity:.4;cursor:not-allowed}
 .pktab.on{background:#474252;color:#fff}
 .pktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .evtop{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px}
@@ -1422,7 +1423,7 @@ function renderPkDet(){
    <div class="pkh">${sprite(pkSprite(i),i>493?i:0)}<h2>${i>493?esc(S.texts.species[PK_FORM[i][0]]||"#"+PK_FORM[i][0])+` <small class="pkfm">(${esc(PK_FORM[i][1])})</small>`:esc(pkName(i))}</h2><div class="pkt">${tsel(0)}${tsel(1)}</div>
      ${pkMod(i)?'<span class="mod2">modificato</span>':""}<button class="pkz rst" id="pkRst">Resetta questo Pokémon</button></div>
    <div class="pkab pksec"><div><h3>ABILITÀ 1</h3>${asel(0)}</div><div><h3>ABILITÀ 2</h3>${asel(1)}</div></div>
-   <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}">${l}</button>`).join("")}</div>
+   <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}"${k==="other"?' disabled title="Prossimamente"':""}>${l}</button>`).join("")}</div>
    <div class="pktabbody" role="tabpanel">${tab==="evo"?pkEvoHtml(i):tab==="tm"?pkTmHtml(i,r):tab==="learn"?pkLearnHtml(i):tab==="other"?'<p class="pnote">Nessuna altra impostazione disponibile per ora.</p>':`<h3 class="pks">STATISTICHE BASE <small id="pkTot">${tot}</small></h3>
    <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("s"+k,l,r[k],255)).join("")}</div>
    <h3 class="pks pksec">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
