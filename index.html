@@ -92,7 +92,7 @@ h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:.005em;text-wrap:bala
 
 /* editor */
 .ed{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
-@media(max-width:900px){.ed{grid-template-columns:1fr}}
+@media(max-width:900px){.ed{grid-template-columns:minmax(0,1fr)}}
 .list{display:flex;flex-direction:column;max-height:calc(100vh - 220px);min-height:380px;overflow:hidden}
 @media(max-width:900px){.list{max-height:380px}}
 .filters{padding:12px;display:grid;gap:10px}
@@ -471,8 +471,9 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .evc select{max-width:230px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;padding-right:18px;background:transparent var(--chev) no-repeat right center/10px}
 .evc .cw{min-width:140px}
 .evc .cw .cmb{width:100%;height:36px;padding:0 22px 0 0}
+.evrow{position:relative}
 .evrow .evx{flex:none}
-@media (max-width:600px){.pktabs{margin:20px 0}.pktab{height:40px;padding:0 14px;font-size:14px}.evrow,.evrow.hasrd{grid-template-columns:minmax(0,1fr);gap:12px}.evrow.hasrd .evrd{grid-row:auto;grid-column:auto;width:190px;height:auto}.evs{gap:10px}.evs .spr{zoom:.9}}
+@media (max-width:600px){.evrow .evx{position:absolute;top:8px;right:8px;grid-column:auto;grid-row:auto;align-self:auto;width:32px;height:32px;font-size:18px;border-radius:10px;z-index:2}.evrow,.evrow.hasrd{padding-top:56px}.pktabs{margin:20px 0}.pktab{height:40px;padding:0 14px;font-size:14px}.evrow,.evrow.hasrd{grid-template-columns:minmax(0,1fr);gap:12px}.evrow.hasrd .evrd{grid-row:auto;grid-column:auto;width:190px;height:auto}.evs{gap:10px}.evs .spr{zoom:.9}}
 .lsr{align-items:center;padding:0}
 .lsr .evf>span:first-child{display:none}
 .lsr .pkf{height:42px;padding:0 12px;border-radius:12px;gap:8px}
@@ -1062,7 +1063,7 @@ const soloIds=()=>S.trainers.filter(t=>t.double&&!t.paired).map(t=>t.id).sort((a
 const curList=()=>entries().map(e=>({id:e.id,slot:e.slot,hp:e.hp,st:e.st}));
 const usedBytes=()=>{const r=buildRegion(curList(),soloIds());return r?r.used:REGION+1};
 function openEditor(){
-  $("v-load").hidden=true;$("v-ed").hidden=false;$("hAgain").hidden=false;$("bPatch").hidden=false;setStep(2);
+  $("v-load").hidden=true;$("v-ed").hidden=false;$("hAgain").hidden=false;$("bPatch").hidden=false;setStep(2);scrollTo(0,0);
   const cls=[...new Map(S.trainers.map(t=>[t.clsId,t.cls])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"it"));
   $("fc").innerHTML='<option value="">Tutte le classi</option>'+cls.map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join("");
   $("sT").textContent=S.trainers.length;$("sP").textContent=S.trainers.reduce((a,t)=>a+t.mons.length,0);
