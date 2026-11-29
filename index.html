@@ -1326,8 +1326,9 @@ function renderPkDet(){
    <h3 class="pks">STATISTICHE BASE <small id="pkTot">${tot}</small></h3>
    <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("s"+k,l,r[k],255)).join("")}</div>
    <div class="pkab pksec"><div><h3>ABILITÀ 1</h3>${asel(0)}</div><div><h3>ABILITÀ 2</h3>${asel(1)}</div></div>
+   ${pkLearnHtml(i)}${pkTmHtml(i,r)}${pkEvoHtml(i)}
    <h3 class="pks pksec">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
-   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3)).join("")}</div>`+pkEvoHtml(i)+pkLearnHtml(i)+pkTmHtml(i,r);
+   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3)).join("")}</div>`;
 }
 function pkSelect(i){S.pkSel=i;renderPkList();renderPkDet()}
 function setView(v){
