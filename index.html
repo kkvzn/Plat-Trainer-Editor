@@ -413,6 +413,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkab .cw:focus-within .cmb{border-color:var(--accent);opacity:1}
 .pkz{border:1px solid rgba(223,223,223,.2);background:#161a22;color:#c44646;border-radius:12px;padding:6px 12px;font:500 14px var(--font-b)}
 .pkz:hover{border-color:#c44646}
+.pkz:disabled{opacity:.4;cursor:not-allowed}.pkz:disabled:hover{border-color:rgba(223,223,223,.2)}
 .dh .pkz{align-self:center}
 .pkv{display:none}
 .pks .foldb{gap:12px;align-items:baseline;font:inherit;color:inherit}
@@ -439,7 +440,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pktab:hover:not(.on){background:var(--panel2)}
 .pktab.on{background:#474252;color:#fff}
 .pktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-.evline{display:inline-flex;width:fit-content;max-width:100%;margin:0 0 20px;font:700 13.5px var(--font-b);cursor:pointer}
+.evtop{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px}
+.evline{display:inline-flex;width:fit-content;max-width:100%;margin:0;font:700 13.5px var(--font-b);cursor:pointer}
 .evlist{display:grid;gap:14px;margin:0 0 24px}
 .evrow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 24px;align-items:center;padding:16px;background:rgba(255,255,255,.02);border:1px solid rgba(223,223,223,.12);border-radius:16px}
 .evrow.hasrd{grid-template-columns:minmax(0,1fr) auto}
@@ -1298,7 +1300,7 @@ function pkEvoHtml(i){
   const sp=n=>n>=1&&n<=493?sprite(n,0):`<div class="spr none">#${n}</div>`;
   const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
   const tgt=(r,k,t,at)=>{const op=S.evEdit===r+":"+k,nm=pkName(t)||("#"+t);
-    return `<div class="evtgt${op?" open":""}"><button type="button" class="evsp" data-evedit="${r}:${k}" aria-label="Cambia la specie di arrivo (ora ${esc(nm)})" aria-expanded="${op}">${sp(t)}<span class="evpen">${PEN}</span></button>${op?`<div class="evpick">${cmbf(`${at} data-evt="${k}"`,"sp",0,"Cerca la nuova specie","Nuova specie di arrivo")}</div>`:""}</div>`};
+    return `<div class="evtgt${op?" open":""}"><button type="button" class="evsp" data-evedit="${r}:${k}" aria-label="Cambia la specie di arrivo (ora ${esc(nm)})" aria-expanded="${op}">${sp(t)}<span class="evpen">${PEN}</span></button>${op?`<div class="evpick">${cmbf(`${at} data-evt="${k}"`,"sp",0,"Evolvi in","Nuova specie di arrivo")}</div>`:""}</div>`};
   let rows="",n=0;
   for(const r of mem){
     const b=S.evo[r]; if(!b)continue;
@@ -1317,7 +1319,7 @@ function pkEvoHtml(i){
   }
   const used=[];for(let k=0;k<7;k++){const [m,,t]=evoSlot(S.evo[i],k);if(m||t)used.push(k)}
   const line=fam?`<label class="chk evline"><input type="checkbox" id="pkEvoLine"${all?" checked":""}><span>Mostra tutta la linea evolutiva</span></label>`:"";
-  return `<h3 class="pks">EVOLUZIONI <small>${n} ${n===1?"evoluzione":"evoluzioni"}</small></h3>${line}
+  return `<h3 class="pks">EVOLUZIONI <small>${n} ${n===1?"evoluzione":"evoluzioni"}</small></h3><div class="evtop">${line}<button type="button" class="pkz" id="evReset" title="Riporta le evoluzioni di ${esc(pkName(i))} ai valori originali"${evoMod(i)?"":" disabled"}>Resetta evoluzioni</button></div>
    <div class="evlist">${rows||'<p class="pnote">'+(all?"Questa linea evolutiva non ha evoluzioni.":"Questo Pokémon non evolve.")+'</p>'}</div>
    <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-species" data-evadd="1" placeholder="${used.length<7?"Aggiungi evoluzione a "+esc(pkName(i))+" (scegli la specie)":"Massimo 7 evoluzioni"}" autocomplete="off" aria-label="Aggiungi evoluzione" ${used.length<7?"":"disabled"}></span></div>`;
 }
@@ -1402,7 +1404,7 @@ function renderPkList(){
   if(so==="mod")L=L.slice().sort((a,b)=>(pkMod(b)?1:0)-(pkMod(a)?1:0)||a-b);
   paint($("pitems"),L.length?L.map(i=>`<button class="it${i===S.pkSel?" sel":""}" data-id="${i}"><span class="n">${pkMod(i)?'<span class="dot"></span>':""}${esc(pkName(i))}</span><span class="id">ID ${i}</span></button>`).join(""):'<div class="empty">Nessun Pokémon trovato.</div>',"pitems");
 }
-const PK_TABS=[["stat","STATISTICHE"],["evo","EVOLUZIONI"],["tm","TM/HM"],["learn","LEARNSET"],["other","ALTRO"]];
+const PK_TABS=[["stat","Statistiche"],["evo","Evoluzioni"],["tm","TM/HM"],["learn","Learnset"],["other","Altro"]];
 function renderPkDet(){
   const i=S.pkSel,tab=S.pkTab||"stat"; if(!S.pk||!i||!S.pk[i])return;
   const r=S.pk[i], T=S.texts, tot=PK_STATS.reduce((a,[,k])=>a+r[k],0);
@@ -1889,6 +1891,7 @@ $("pdet").addEventListener("click",e=>{
   const tx=e.target.closest("[data-tmx]");if(tx){pkTmDo(+tx.dataset.tmx,false);return}
   const cx=e.target.closest(".cx");
   if(cx&&cx.closest("#pdet")){const inp=cx.parentNode.querySelector(".cmb");pkSet(S.pkSel,inp.dataset.pk,0);pkRefresh(true);return}
+  if(e.target.closest("#evReset")){const i=S.pkSel;if(!S.evo||!S.evo[i]||!evoMod(i))return;if(!confirm("Riportare le evoluzioni di questo Pokémon ai valori originali?"))return;S.evo[i].set((S.evoV&&S.evoV[i])||S.evo0[i]);S.evEdit=null;evoChanged(i);toast("Evoluzioni riportate ai valori "+(S.evoV&&S.evoV[i]?"originali del gioco.":"della ROM caricata."));return}
   if(e.target.closest("#pkRst")){if(!confirm("Riportare questo Pokémon ai valori originali? Le sue modifiche andranno perse."))return;const i=S.pkSel,src=(S.pkV&&S.pkV[i])||S.pk0[i];S.pk[i].set(src);if(S.evo&&S.evo[i]){S.evo[i].set((S.evoV&&S.evoV[i])||S.evo0[i]);S.fam=pkFamilies(S.evo)}if(S.learn&&S.learn[i])S.learn[i]=((S.learnV&&S.learnV[i])||S.learn0[i]).map(x=>x.slice());pkRefresh(true);toast("Pokémon riportato ai valori "+(S.pkV&&S.pkV[i]?"originali del gioco.":"della ROM caricata."))}
   else if(e.target.closest("#pkZero")){if(!confirm("Azzerare gli EV ottenuti da TUTTI i Pokémon?"))return;S.pk.forEach(r=>{r[10]=0;r[11]=0});pkRefresh(true);toast("EV azzerati per tutti i Pokémon.")}
 });
