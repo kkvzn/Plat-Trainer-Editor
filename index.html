@@ -289,7 +289,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 @media(max-width:600px){
   body:has(#v-ed:not([hidden])){padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   /* intestazione */
-  body:has(#v-ed:not([hidden])) header.top{flex-wrap:nowrap;gap:8px;padding-block:9px 18px}
+  body:has(#v-ed:not([hidden])) header.top{flex-wrap:nowrap;gap:8px;padding-block:9px 18px;position:sticky;top:0;z-index:60;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
   body:has(#v-ed:not([hidden])) .logo{height:36.5px}
   body:has(#v-ed:not([hidden])) .brand .bl{display:none}
   body:has(#v-ed:not([hidden])) .brand .bs{display:inline;font:700 18px var(--font-d);color:#f7f3f2}
