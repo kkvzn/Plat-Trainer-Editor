@@ -489,6 +489,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .tmc i{flex:none;font-style:normal;opacity:.5;font-size:15px;line-height:1}
 .tmc:hover{border-color:var(--accent)}
 .tmc.on:hover i{opacity:1;color:#c44646}
+.tmc:not(.on):hover i{opacity:1;color:var(--accent)}
 .tmg.miss .tmc{opacity:.7}
 .tmg.miss .tmc:hover{opacity:1}
 .tmadd{display:flex;align-items:center;gap:14px 18px;flex-wrap:wrap;margin:0 0 12px;max-width:760px}
@@ -1375,7 +1376,7 @@ function pkTmHtml(i,r){
   if(!S.tm)return `<h3 class="pks">MOSSE TM / HM</h3><p class="pnote">Tabella delle TM non trovata nell'ARM9 di questa ROM: la sezione non è disponibile.</p>`;
   const learn=[],miss=[];for(let n=0;n<100;n++)(tmHas(r,n)?learn:miss).push(n);
   const col=n=>{const m=S.mtype&&S.mtype[S.tm[n]],t=TYPES[m];return t?t[1]:"#68A090"};
-  const chip=(n,on)=>`<button type="button" class="tmc${on?" on":""}" style="--tc:${col(n)}" ${on?`data-tmx="${n}" title="Rimuovi ${esc(pkTmMoveName(n))}"`:`data-tma="${n}" title="Aggiungi ${esc(pkTmMoveName(n))}"`}><b>${tmLabel(n)}</b><span>${esc(pkTmMoveName(n))}</span>${on?"<i>×</i>":""}</button>`;
+  const chip=(n,on)=>`<button type="button" class="tmc${on?" on":""}" style="--tc:${col(n)}" ${on?`data-tmx="${n}" title="Rimuovi ${esc(pkTmMoveName(n))}"`:`data-tma="${n}" title="Aggiungi ${esc(pkTmMoveName(n))}"`}><b>${tmLabel(n)}</b><span>${esc(pkTmMoveName(n))}</span><i>${on?"×":"+"}</i></button>`;
   pkTmRev=new Map();
   const opts=miss.map(n=>{const nm=pkTmMoveName(n),lab=nm+" ("+tmLabel(n)+")";pkTmRev.set(lab.toLowerCase(),n);if(!pkTmRev.has(nm.toLowerCase()))pkTmRev.set(nm.toLowerCase(),n);return `<option value="${esc(lab)}"></option>`}).join("");
   const fam=S.fam&&S.fam[i]&&S.fam[i].length>1?S.fam[i]:null;
