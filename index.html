@@ -666,6 +666,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 
 <script>
 "use strict";
+if('scrollRestoration' in history)history.scrollRestoration='manual';
 /* ---------- codici dell'iniettore (verificati in gioco su Platino USA) ---------- */
 const HOOK_ADDR = 0x020F93D0, ARM9_BASE = 0x02000000, HOOK_OFF = HOOK_ADDR - ARM9_BASE, REGION = 300;
 // Overlay sintetico di DSPRE (Platino USA): membro 9 di data/weather_sys.narc, copiato a 0x023C8000 all'avvio dalla patch «Expand ARM9»
