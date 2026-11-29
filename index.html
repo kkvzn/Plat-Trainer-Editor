@@ -428,12 +428,48 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .evr input::placeholder{font-style:normal;opacity:.6}
 .evr select:focus,.evr input:focus{outline:0;border-color:var(--accent)}
 .evx{height:42px;width:42px;padding:0;font-size:20px;line-height:1}
-.lsr{display:grid;grid-template-columns:110px minmax(220px,1fr) auto;gap:12px;align-items:end;padding:12px 14px;background:rgba(255,255,255,.02);border:1px solid rgba(223,223,223,.14);border-radius:14px}
+.lsr{display:grid;grid-template-columns:110px minmax(220px,1fr) auto;gap:12px;align-items:end;padding:0}
 .lsr input.cmb{width:100%;height:42px;box-sizing:border-box;border:1px solid rgba(223,223,223,.2);border-radius:12px;background-color:#18181b;color:#dfdfdf;padding:0 12px;font:500 14px var(--font-b)}
 .lsr input.cmb{padding-right:34px}
 .lsr input:focus{outline:0;border-color:var(--accent)}
-.lsl2{gap:6px}
-.lsr{align-items:center;padding:8px 12px}
+.lsl2{gap:8px}
+.pktabs{display:flex;width:fit-content;max-width:100%;gap:4px;padding:5px;margin:24px 0;background:var(--field);border:1px solid var(--line2);border-radius:16px;overflow-x:auto;scrollbar-width:none}
+.pktabs::-webkit-scrollbar{display:none}
+.pktab{all:unset;box-sizing:border-box;flex:none;display:flex;align-items:center;height:54px;padding:0 22px;border-radius:12px;cursor:pointer;font:600 17px var(--font-d);color:#d4d7de;white-space:nowrap;transition:background .18s}
+.pktab:hover:not(.on){background:var(--panel2)}
+.pktab.on{background:#474252;color:#fff}
+.pktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.evline{display:inline-flex;width:fit-content;max-width:100%;margin:0 0 20px;font:700 13.5px var(--font-b);cursor:pointer}
+.evlist{display:grid;gap:14px;margin:0 0 24px}
+.evrow{display:grid;grid-template-columns:minmax(0,1fr);gap:14px 24px;align-items:center;padding:16px;background:rgba(255,255,255,.02);border:1px solid rgba(223,223,223,.12);border-radius:16px}
+.evrow.hasrd{grid-template-columns:minmax(0,1fr) auto}
+.evrow.hasrd .evrd{grid-row:1/3;grid-column:2}
+.evs{display:flex;align-items:center;gap:20px}
+.evs .spr{zoom:1.1}
+.eva{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:64px;max-width:128px;color:#fff}
+.evl2{font:700 12px var(--font-b);opacity:.85;text-align:center;white-space:nowrap}
+.evtgt{position:relative}
+.evsp{all:unset;box-sizing:border-box;position:relative;display:grid;place-items:center;padding:8px;border-radius:16px;cursor:pointer}
+.evsp .spr{filter:drop-shadow(0 0 6px rgba(255,255,255,.1));transition:filter .18s}
+.evsp:hover .spr,.evsp:focus-visible .spr,.evtgt.open .evsp .spr{filter:drop-shadow(0 0 8px rgba(255,255,255,.2))}
+.evsp:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.evpen{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:#2a2d3a;border:1px solid rgba(223,223,223,.3);display:grid;place-items:center;color:#fff}
+.evpick{position:absolute;top:calc(100% + 10px);left:0;z-index:20;width:260px;padding:10px;background:#1b1f2a;border:1px solid rgba(223,223,223,.25);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
+.evpick .cw{display:block}
+.evpick .cmb{width:100%;height:42px;box-sizing:border-box;border:1px solid rgba(223,223,223,.2);border-radius:12px;background-color:#18181b;color:#dfdfdf;padding:0 34px 0 12px;font:500 14px var(--font-b)}
+.evic{display:block;width:24px;height:24px;opacity:.7;image-rendering:pixelated}
+.evar{display:block;width:64px;height:8px}
+.evcs{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.evc{display:flex;align-items:center;gap:7.5px;height:38px;padding:0 8px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:10px;box-sizing:border-box}
+.evc>span:first-child{font:600 11.3px var(--font-b);opacity:.5;text-transform:uppercase;color:#dfdfdf;white-space:nowrap}
+.evc select,.evc input{border:0;background-color:transparent;color:#fff;font:500 17px var(--font-b);padding:0;height:100%;width:auto;min-width:0;outline:0;border-radius:0}
+.evc input[type=number]{width:3.4em}
+.evc select{max-width:230px;text-overflow:ellipsis;appearance:none;-webkit-appearance:none;padding-right:18px;background:transparent var(--chev) no-repeat right center/10px}
+.evc .cw{min-width:140px}
+.evc .cw .cmb{width:100%;height:36px;padding:0 22px 0 0}
+.evrow .evx{flex:none}
+@media (max-width:600px){.pktabs{margin:20px 0}.pktab{height:40px;padding:0 14px;font-size:14px}.evrow,.evrow.hasrd{grid-template-columns:minmax(0,1fr);gap:12px}.evrow.hasrd .evrd{grid-row:auto;grid-column:auto;width:190px;height:auto}.evs{gap:10px}.evs .spr{zoom:.9}}
+.lsr{align-items:center;padding:0}
 .lsr .evf>span:first-child{display:none}
 .lsr .pkf{height:42px;padding:0 12px;border-radius:12px;gap:8px}
 .lsr .pkf span{font-size:14px}
@@ -485,7 +521,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .evr{grid-template-columns:1fr auto;gap:10px}
   .evr>.evf:first-child{grid-column:1/2}
   .evx{grid-column:2;grid-row:1;align-self:end}
-  .lsr{grid-template-columns:84px 1fr auto;gap:8px;padding:8px}
+  .lsr{grid-template-columns:84px 1fr auto;gap:8px;padding:0}
   .lsr .evx{grid-column:auto;grid-row:auto;align-self:center}
   .evr>.evf:not(:first-child){grid-column:1/3}
   .evn{display:none}
@@ -1208,33 +1244,91 @@ const evoKind=m=>(EVO_M[m]||["","n"])[1];
 const evoSlot=(b,k)=>[u16(b,6*k),u16(b,6*k+2),u16(b,6*k+4)];
 function evoPut(b,k,m,p,t){for(const [o,v] of [[0,m],[2,p],[4,t]]){b[6*k+o]=v&255;b[6*k+o+1]=(v>>8)&255}}
 function evoLab(kind,id){const m={it:"items",mv:"moves",sp:"species"}[kind];return id?((S.lab&&S.lab[m]&&S.lab[m].get(id))||"#"+id):""}
+/* icone degli strumenti per le evoluzioni, per ID strumento di Platinum (verificati sui nomi della ROM); gli altri mostrano il nome */
+const ITEM_ICONS={80:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAGFBMVEWwsLAwMDCASCjAYCjgcDjwgEj4qHD46MhqdGxsAAAAAXRSTlMAQObYZgAAAKhJREFUeNqNkktqRDEQA58+Ld3/xsFmsMlkQqJlVYOg0fO/AL/wFp8O0fhN1HhImwK/iZhwW7sCcapYLpikEeHkmsaSEs1QEk5JorZOMsbh7OZZcUqc8vHi3dze/Io0TmwTh1NRF4tl+zaz1uta1vA8ghnLm8szLLbIBiORkmTZL0OginaGZOTbn4xkisTKc0LKs8Rh9787+SkEKOG76OqDg88zAP4ezBdRmARqHGSO4wAAAABJRU5ErkJggg==",
+81:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAG1BMVEWwsLAwMDBIYFBYcGBogHCAmIiowLDI4NDY8OCEd8TlAAAAAXRSTlMAQObYZgAAAJJJREFUeNq1kUsOwyAQQ2uP7XD/E1dh0kKk7Kq+Hc98jOb1RwgAT1I+WPcEkGyLNm46gyWR9oHNO8moiYzlYzuDLNlF3H3IKkmpLdAJS7KV4tfXSV9kB2s/nQxf/hPQqrnuINuBKWZRORlbUDqlyvLy7Fcl2ZVgVfVV01Lr9bn23XOB0Y8fo/0CkJMQeJ7az7N/A2C5A/S0eF/6AAAAAElFTkSuQmCC",
+82:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAJ1BMVEWwsLAwMDB4eCCgoEjAwGjYcBDYyBDg4HjwkDDw6DD46Jj4+Ij4+Oh7zuOmAAAAAXRSTlMAQObYZgAAAKdJREFUeNql0lsOwjAMRFE8dnEe3v96GaalSis+kJjPcytFVfL4azANNzbLjMyqMrt4BpcsM2CrV0UgmLvC4ixA9N4zbPExqtydHgqrj9bkS6ihHSHyCKjaXaH7GazE8nkPUvqkL0HMtTnpOI/wPbTW5wTgR7D0xik83QG5Atp+9vbk4Jffe3+tuVyzqrFtHw75J2APLl8CwELk6Etxjgwz+3rZv72MFzTlB9GtZiXZAAAAAElFTkSuQmCC",
+83:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAocCgwMDBIkEhosGiI0Iio8KiwyFjQ6Hjw+PDJGFfkAAAAAXRSTlMAQObYZgAAAJBJREFUeNql0kEOgzAMRNHa88cl979wlcgKIuqOWb6vCAT5vFvkXJycyVrF4WMMScKVh68A4Hj4Cl4hDx+yzYXydKa7w+2AuS7dT4/JBpjODukag6snV0UfcAltt3N7Kb49AX0gqzSDBJrb79RuswrxCPIKyPm5Q/vxOaKQLEnte2m3u30X1uyIv/8049XF+AGUlwVr/slVmAAAAABJRU5ErkJggg==",
+84:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAJFBMVEWwsLAwMDBISLBgUMhoaNhwkLiQsNiYgPioyPDAwPjY2Pjo6PhA4eHJAAAAAXRSTlMAQObYZgAAAI1JREFUeNql0VEOwyAMA9DiGJys97/vmqKJsH7Wn88yCHG8C9rMrq0hIizTNr/0MwOheOp53g625Th/3v+LTPpWtMB0S4eVIiR6phbpodkMoMNQBi7pdrM6oO6QvFx1IHkyAWi/Wnw45oB0R4fq4yKZ9I70Ush9rHNKYWMMW16KK8mPLzKJLLz/KI6X+QJctAW4VgTmNgAAAABJRU5ErkJggg==",
+85:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAJ1BMVEWwsLAwMDA4YDhIWChIcEBYaDhYgFBokGh4iFh4oHiIsIiYqHjA0KCKbr9hAAAAAXRSTlMAQObYZgAAALVJREFUeNqlkktywzAMQ8s/FPD+523ptK7sbDITLN8TKI2kr88SIqKvWKSbDHnFhEaTV3PgrFVNuXLo8kpPNGTn1PTKLK99ljZ1pdfwqcQ2yH3MlNCU26Dl6V7cBWbSqqw1x7JfESQ8V5b7swD5KzT1KPykmjgFunnsvKr6LtSP5QeH/ot+KNnNppmdhyL4SPYEFnEKJfjkBCK2excAARAANj5muJmNkNsrxcRMhl+iMtE3PsY34toIJAg1YdEAAAAASUVORK5CYII=",
+107:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDCYsHiowJjA4KDg8ND42Aj44HD4+Ij4+PgXy9tqAAAAAXRSTlMAQObYZgAAAIxJREFUeNq10UEKwzAQQ9GOJUXy/S9chtQlbror1fI/DAN+/GnV+5aZRDcqavbCXSrEXLL3BUO1dUlnH6mtJ+lOXKDU3e5+hSKp2J5yNhAp2zoON7DWgynK0XEC39DX6NW9HjRktth2TPAGSfxxLIAB9oDubyEwxgAArr7OxWjh1ltKTEJW953O/fT/TwAZBTeKfwzTAAAAAElFTkSuQmCC",
+108:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDBQQFBgSGBwUHiIWJCQaKCoeKi4kLjoqOCm8Lq8AAAAAXRSTlMAQObYZgAAAHVJREFUeNq10jsOQyEMRNH4O2b/G45wLBk/0kWZ8h5RIHj9ZfTZnSOHB1HEygGg2VHdHHR0IEHVzHyCZ08Bnd3XUrnB3ZVZZIOD+kB25idUL6h+gQ9QnQcahFm6n7Bz94a+2wCrVW/wPaB6CxARwLdXyv32A94TQwUd18OCYwAAAABJRU5ErkJggg==",
+109:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAGFBMVEWwsLAI2LAQyMAYsKAY+NgwMDCQ+Oj4+PhsVMsTAAAAAXRSTlMAQObYZgAAAH5JREFUeNq10jkOwzAMRNHMwvH9bxyYYCEp7gJ/uNID6UL6vFJ1D8fpTqokJslkkwqZ8EcqYK6rBTuYA6Zc6yI7MW3qhEkLVMQZsQ4Q7CQBAC5AoMUA14lecBMwmxbAtANumG/ORwRJhCTsQN1tfxhxj9iu8zbcPV1U988L+AKCYgPVByxVwQAAAABJRU5ErkJggg==",
+110:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAG1BMVEWwsLAwMDBgYGCQoKigqLDI0NjI2OjY6PD4+Pgpg7pXAAAAAXRSTlMAQObYZgAAAHVJREFUeNq9kUESwzAMAo0Exv9/cWfiaaQ0uTYcWSEOjJcFAPFgh2wlbr58SD8Etue8E8hrzXmwDkB7rR1SRoGQT5GoQJ4NFrMBVjWvQN4SSXZAff/ktYOUJJKZ/dUINsUYPbKvWd2NZJZfJPZ54HEN4B87fwBcuQO8wW1qEQAAAABJRU5ErkJggg==",
+221:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAGFBMVEWwsLAwMDBIOBiAcCCgkCDAsDjg0Fjw4HgglBm3AAAAAXRSTlMAQObYZgAAAKVJREFUeNqN0lEKgwAMA9AmTdP733i0E50D2QL6kUfzo/FP+NQ3HsB4OHgGEXfDgi3YwNc4eyDTvgROsF0Wc0JckAPtHjmP6GRS3i2CqXwLRTE5PRkRzDQHoBbjDRFEMPEBOgBGwljYqr0AS7DuUGawNDlA9tQlwCWVxFixZqhro9IJWNjWO1QDS+V2lTSPcH1LAjUd6HPnvJEKAQuMWzCZ969f5gWAegR/X0Q4rQAAAABJRU5ErkJggg==",
+226:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAJFBMVEWwsLAwMDBocKiAeECoqODAwIDIwPjY2Mjg4KDg4Pjw6Pjw8OBAUT1OAAAAAXRSTlMAQObYZgAAAIFJREFUeNq10VsOQyEIBFBHnsr+99tqSUqi/eudz0OGkNCeCxFdGeG4ODzc8MPpdLIQExyOLmKXAnhMzkK9rOuYc4jhzTB8nZcPNRAsygC6XSUi3ARl0XZl9eWlkM4svrwU0vOwUviwdtpeC4u1o5Vg+cmt70XJNX1sTa4DAPjD819mJAQnGpTKSAAAAABJRU5ErkJggg==",
+227:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAG1BMVEWwsLAwMDCwUJjooND4uOD4wPD42Pj46Pj48PhMbpi4AAAAAXRSTlMAQObYZgAAAGNJREFUeNq10jkSwCAMQ9EoXsL9TxyYQRg8JB2/1Gtc+DoSavdudnPHZlarUJLATQlpJywC14ACBNiAp8Xj4EpgWCHqYP8w9wXSQSrMKXhuAhkgOsU9iwBXBIhZi3OE3okPeAH4SARPxmyZBQAAAABJRU5ErkJggg==",
+233:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAFVBMVEWwsLAwMDBQaGhogIDY6Oj4+PiwwMA76LSOAAAAAXRSTlMAQObYZgAAAGVJREFUeNqdkkEKwCAMBN1N4v+f3Ag1ZNuD4Ig5zByC4LiGm6+OxD0v0HzpNRzi09RABdERFSC6h9l1WAtmpUkNPnMwTw8DEpoPtABdjo3/l8fC7bD8MtAk8PiOBLQNMAS88P53PAVhBAT4bnedAAAAAElFTkSuQmCC",
+235:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDBAeJhoqMiQ0OiY2Pio6Nio6PjQ6Ljw8KhRKypwAAAAAXRSTlMAQObYZgAAAGpJREFUeNrNkUkOwDAIxDID2f7/4aaCFrpcK9VHOxFIlP9ALPiwRFvMSVw0emtjjLmDrKuu4EXoHl2rBUNw+GqhRXBv4cQCu74HVAuB0j7cgwrS5ESMvj7Pu2ZNlAiOmD6DikOgBAg+OuYGQnYEtWxaiCIAAAAASUVORK5CYII=",
+252:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAALVBMVEWwsLD48Njo+NDo6MDQ0LD42ADguLjAwMCg0KCoqJDgkACAgICAgGhgYEgwMDCp3a3jAAAAAXRSTlMAQObYZgAAAINJREFUeNq90UsSAjEIRVFJIuT32P9yBTGmuypTfROq7hny+PNUzxmUVU+ZqD+76im/F7Syz5r1DixSiiGy5Nw0YE4ikZRgG9aBL0wkH/kGrsDMASJyBTDXWkfj6mdDQa1i448vKKVAAkzQWnNwMRojALAcfdPAzjcqbec7nXLQb/78Aqg3B/dQkwDUAAAAAElFTkSuQmCC",
+321:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDBQMChoOCiISDCYUDioYDjYWCDgcDjomHB8rDrmAAAAAXRSTlMAQObYZgAAAH1JREFUeNql0EEOxSAIBNA/MCDe/8I/aCs1aTftLEyYZ1jw+xDgoY9+S4iIor2/I7Q4on4V9N4mkarYYBJJIZcAZoNIQvJZ/92SsiLlCoOydydFHBNaS6Iq4O4uxgMiknLDBBYkLdCCkZdgG8AXwE4oGmPShEWsBfvpc/yWP0gDBW1Y8OQzAAAAAElFTkSuQmCC",
+322:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDBQUFBYWBB4eHigmACoqKjg2Lj4+BD4+NAuXo2vAAAAAXRSTlMAQObYZgAAAHZJREFUeNql0ksOwCAIRdHyUXT/G26Q9uWFpKMyvCdEBl5/RuQjryUwzjUgzqCeO4mbbYa9pUD9EPIYD7g7KDPBS5UJZsQ8NBpETsrJRqCRO5pgDTRXMhKoz2BY2MAjlUfCEdxVuQDkuEqqE6khNzLkRiI/vsYNMbkF08BcWjsAAAAASUVORK5CYII=",
+323:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAIVBMVEWwsLAwMDBgYGBoMDB4YGCIiIiwMDDoaGjwmDDwoKD4+FApiQnxAAAAAXRSTlMAQObYZgAAAHxJREFUeNql0jEOxCAMRNE1wxjI/Q+8ckZYxFKquEH6rzCFf1/G7CWPYbKSNaKSk2quZATWCWuZoFG0s7sJSCZFfoBI+YAOnz3IC8DndXVSgAKTLQBPCIkXJzT2kLlhbKDWglSO5ZL7X+iksiApBsrqBzVkLoTMhcw+nMYfMp4F+oAqnysAAAAASUVORK5CYII=",
+324:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAKlBMVEWwsLAwMDCwaJh4WGj4sPiQWHjAgKigcLDAsMCokIComLj4IOi4ALDYsMjTFAu1AAAAAXRSTlMAQObYZgAAAH9JREFUeNq90UsOwzAIRdHih82n9v63WxREEkWeNm94zwSJz8sj2mfwItpl5vmdRLt8rKgyc7ToEygiziGzrtUoofcUxCQ6cEIHnxPcwd0zq+od4G5mXdxicsGAmcb8cGkFYwxoQghaa3VvkEgCEDn7RYJHLhqt8pN2Oek/f/4BmMIE3S8ExYgAAAAASUVORK5CYII=",
+325:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAFVBMVEWwsLAwMDBQSFhoWHiAaIiQgKiomLiOdDu6AAAAAXRSTlMAQObYZgAAAJlJREFUeNqd0kEKwzAMRNGMPH/uf+QS2zgKdFGq5TxLCOHr/ypJ33IB3qT+nkBi3bmbKKMgWJLf4CUaY4wm8g1JrPHeQq4kq+WV18wBjSYlw8qxxhlVBpIlvUXApoAknYZsIElblSRnVuqBxAnxAvQARUgFPKU2YDnhhqJsvETWHCfHgpLOunMBXULr5upHbGGvFbasya+f4wO81wQqRfo7bgAAAABJRU5ErkJggg==",
+326:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAG1BMVEWwsLAwMDBQUFBocHiAiJCYoKiwwMjQ2Nj4+PjvnbpGAAAAAXRSTlMAQObYZgAAAHJJREFUeNq9kdEOQzEIQscA9f+/eGm8WdP6vPFiwykm6uufQmv6VVWSgNvPLNm2MHzaTaZ/ke5Pf3UA2R4RZCbtGUFE0BbJC3gBAQ4+YEdkvFflCbzAqqlzEkR/Qyb7tSMbHEvBA6rY/ibdAHPzwM9O/QFvjwOqXZvsRgAAAABJRU5ErkJggg==",
+327:"data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABgAAAAYCAMAAADXqc3KAAAAHlBMVEWwsLAwMDBocHiAiJCYoKigkFiwwMjQwIDo4Lj4+PisOfegAAAAAXRSTlMAQObYZgAAAFtJREFUeNq10jEOwDAIQ1GcAIH7X7iq1Q0vlVpGP/0N++EA6DlOCEFUnQiovWIJqEp3n4Lw7nZfA+69kzKAyR5JP8mApBB0sl8nBClbSFJgU0gO05RSDLyPf+ACmCwDHsye3BYAAAAASUVORK5CYII="};
+const EVO_ARROW='<svg class="evar" viewBox="0 0 64 8" width="64" height="8" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 4h60M57 1l4 3-4 3"/></svg>';
+const CONTEST=["Bellezza","Grazia","Intelligenza","Scaltrezza","Vigore"];
+function evoRadar(p){
+  /* come nella schermata Condizioni del gioco: Classe in alto, poi in senso orario Bellezza, Grazia, Acume, Grinta; per l'evoluzione conta solo la Bellezza */
+  const C=[120,98],R=60,f=Math.max(0,Math.min(1,p/255)),ang=n=>(-90+72*n)*Math.PI/180;
+  const at=(n,k)=>[C[0]+R*k*Math.cos(ang(n)),C[1]+R*k*Math.sin(ang(n))], P=n=>at(n,1), pt=q=>q[0].toFixed(1)+","+q[1].toFixed(1);
+  const tip=at(1,f), kite=[C,at(0,.2*f),tip,at(2,.2*f)];
+  const lab=[["CLASSE","#e5544b",[120,12],0],["BELLEZZA","#4aaed3",[196,56],1],["GRAZIA","#e96fb0",[176,170],0],["ACUME","#52c98e",[64,170],0],["GRINTA","#eec544",[44,56],0]];
+  return `<svg class="evrd" viewBox="0 0 240 184" width="224" height="172" role="img" aria-label="Bellezza richiesta: ${p} su 255">
+   <polygon points="${[0,1,2,3,4].map(n=>pt(P(n))).join(" ")}" fill="rgba(139,92,246,.12)" stroke="#6f5bd6" stroke-width="3" stroke-linejoin="round"/>
+   ${[0,1,2,3,4].map(n=>`<line x1="${C[0]}" y1="${C[1]}" x2="${P(n)[0].toFixed(1)}" y2="${P(n)[1].toFixed(1)}" stroke="#b79bff" stroke-opacity=".5" stroke-width="1.2"/>`).join("")}
+   <polygon points="${kite.map(pt).join(" ")}" fill="rgba(106,214,170,.45)" stroke="#8fe3bd" stroke-width="1.4" stroke-linejoin="round"/>
+   <circle cx="${tip[0].toFixed(1)}" cy="${tip[1].toFixed(1)}" r="3.6" fill="#8fe3bd"/>
+   ${lab.map(([t,c,[x,y],on])=>{const w=t.length*6.4+16;return `<g opacity="${on?1:.4}"><rect x="${(x-w/2).toFixed(1)}" y="${y-9}" width="${w.toFixed(1)}" height="18" rx="9" fill="${c}" stroke="rgba(255,255,255,${on?.55:.25})" stroke-width="1"/><text x="${x}" y="${y+3.6}" text-anchor="middle" font-family="Roboto,system-ui,sans-serif" font-weight="700" font-size="10" fill="#fff">${t}</text></g>`}).join("")}
+  </svg>`;
+}
+function evoArrowLab(m,p){
+  const k=evoKind(m),nm=(EVO_M[m]||["Metodo "+m])[0];
+  if(k==="lv")return nm==="Livello"?"Liv. "+p:nm.replace("Livello","Liv. "+p);
+  if(k==="be")return "Bellezza : "+p;
+  if(k==="it"||k==="mv"||k==="sp")return evoLab(k,p)||nm;
+  return nm;
+}
 function pkEvoHtml(i){
-  if(!S.evo)return `<h3 class="pks pksec">EVOLUZIONI</h3><p class="pnote">evo.narc non trovato nella ROM: la sezione non è disponibile.</p>`;
-  const b=S.evo[i],used=[];for(let k=0;k<7;k++){const [m,,t]=evoSlot(b,k);if(m||t)used.push(k)}
+  if(!S.evo)return `<h3 class="pks">EVOLUZIONI</h3><p class="pnote">evo.narc non trovato nella ROM: la sezione non è disponibile.</p>`;
+  const fam=S.fam&&S.fam[i]&&S.fam[i].length>1?S.fam[i]:null, all=!!(fam&&S.evoLine!==false), mem=all?fam:[i];
   const cmbf=(attr,kind,v,ph,aria)=>`<span class="cw"><input class="cmb pkcmb" type="text" list="dl-${({it:"items",mv:"moves",sp:"species"})[kind]}" ${attr} value="${esc(evoLab(kind,v))}" placeholder="${ph}" autocomplete="off" aria-label="${aria}"></span>`;
-  const rows=used.map(k=>{
-    const [m,p,t]=evoSlot(b,k),kind=evoKind(m);
-    const opts=Object.keys(EVO_M).map(x=>`<option value="${x}"${+x===m?" selected":""}>${EVO_M[x][0]}</option>`).join("")+(EVO_M[m]?"":`<option value="${m}" selected>Metodo ${m}</option>`);
-    let par="";
-    if(kind==="lv")par=`<label class="evf"><span>Livello</span><input type="number" min="0" max="100" inputmode="numeric" data-evp="${k}" value="${p}"></label>`;
-    else if(kind==="be")par=`<label class="evf"><span>Bellezza</span><input type="number" min="0" max="255" inputmode="numeric" data-evp="${k}" value="${p}"></label>`;
-    else if(kind!=="n")par=`<div class="evf"><span>${EVO_PL[kind]}</span>${cmbf(`data-evp="${k}" data-evk="${kind}"`,kind,p,EVO_PL[kind],EVO_PL[kind])}</div>`;
-    else par=`<div class="evf evn"></div>`;
-    return `<div class="evr"><label class="evf"><span>Metodo</span><select data-evm="${k}" aria-label="Metodo di evoluzione">${opts}</select></label>${par}<div class="evf"><span>Evolve in</span>${cmbf(`data-evt="${k}"`,"sp",t,"Specie","Evolve in")}</div><button type="button" class="pkz evx" data-evx="${k}" title="Rimuovi evoluzione" aria-label="Rimuovi evoluzione">×</button></div>`}).join("");
-  return `<h3 class="pks pksec"><button type="button" class="foldb" data-pkfold="evo" aria-expanded="${S.fold.evo!==false?"true":"false"}">EVOLUZIONI <small>${used.length} su 7</small>${CHEV}</button></h3>
-   <div class="pkevo" data-pkbody="evo"${S.fold.evo!==false?"":" hidden"}>
-    <div class="evl">${rows||'<p class="pnote">Questo Pokémon non evolve.</p>'}</div>
-    <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-species" data-evadd="1" placeholder="${used.length<7?"Aggiungi evoluzione (scegli la specie)":"Massimo 7 evoluzioni"}" autocomplete="off" aria-label="Aggiungi evoluzione" ${used.length<7?"":"disabled"}></span></div>
-   </div>`;
+  const sp=n=>n>=1&&n<=493?sprite(n,0):`<div class="spr none">#${n}</div>`;
+  const PEN='<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true"><path d="M3 17.25V21h3.75L17.8 9.94l-3.75-3.75L3 17.25zm17.7-10.2a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>';
+  const tgt=(r,k,t,at)=>{const op=S.evEdit===r+":"+k,nm=pkName(t)||("#"+t);
+    return `<div class="evtgt${op?" open":""}"><button type="button" class="evsp" data-evedit="${r}:${k}" aria-label="Cambia la specie di arrivo (ora ${esc(nm)})" aria-expanded="${op}">${sp(t)}<span class="evpen">${PEN}</span></button>${op?`<div class="evpick">${cmbf(`${at} data-evt="${k}"`,"sp",0,"Cerca la nuova specie","Nuova specie di arrivo")}</div>`:""}</div>`};
+  let rows="",n=0;
+  for(const r of mem){
+    const b=S.evo[r]; if(!b)continue;
+    for(let k=0;k<7;k++){
+      const [m,p,t]=evoSlot(b,k); if(!m&&!t)continue; n++;
+      const kind=evoKind(m),at=`data-evr="${r}"`;
+      const opts=Object.keys(EVO_M).map(x=>`<option value="${x}"${+x===m?" selected":""}>${EVO_M[x][0]}</option>`).join("")+(EVO_M[m]?"":`<option value="${m}" selected>Metodo ${m}</option>`);
+      let par="";
+      if(kind==="lv")par=`<label class="evc"><span>Livello</span><input type="number" min="0" max="100" inputmode="numeric" ${at} data-evp="${k}" value="${p}"></label>`;
+      else if(kind==="be")par=`<label class="evc"><span>Valore</span><input type="number" min="0" max="255" inputmode="numeric" ${at} data-evp="${k}" value="${p}"></label>`;
+      else if(kind!=="n")par=`<div class="evc"><span>${EVO_PL[kind]}</span>${cmbf(`${at} data-evp="${k}" data-evk="${kind}"`,kind,p,EVO_PL[kind],EVO_PL[kind])}</div>`;
+      rows+=`<div class="evrow${m===15?" hasrd":""}"><div class="evs">${sp(r)}<div class="eva">${evoKind(m)==="it"&&ITEM_ICONS[p]?`<img class="evic" src="${ITEM_ICONS[p]}" width="24" height="24" alt="${esc(evoArrowLab(m,p))}" title="${esc(evoArrowLab(m,p))}">`:`<span class="evl2">${esc(evoArrowLab(m,p))}</span>`}${EVO_ARROW}</div>${tgt(r,k,t,at)}</div>
+       <div class="evcs"><label class="evc"><span>Metodo</span><select ${at} data-evm="${k}" aria-label="Metodo di evoluzione">${opts}</select></label>${par}<button type="button" class="pkz evx" ${at} data-evx="${k}" title="Rimuovi evoluzione" aria-label="Rimuovi evoluzione">×</button></div>
+       ${m===15?evoRadar(p):""}</div>`;
+    }
+  }
+  const used=[];for(let k=0;k<7;k++){const [m,,t]=evoSlot(S.evo[i],k);if(m||t)used.push(k)}
+  const line=fam?`<label class="chk evline"><input type="checkbox" id="pkEvoLine"${all?" checked":""}><span>Mostra tutta la linea evolutiva</span></label>`:"";
+  return `<h3 class="pks">EVOLUZIONI <small>${n} ${n===1?"evoluzione":"evoluzioni"}</small></h3>${line}
+   <div class="evlist">${rows||'<p class="pnote">'+(all?"Questa linea evolutiva non ha evoluzioni.":"Questo Pokémon non evolve.")+'</p>'}</div>
+   <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-species" data-evadd="1" placeholder="${used.length<7?"Aggiungi evoluzione a "+esc(pkName(i))+" (scegli la specie)":"Massimo 7 evoluzioni"}" autocomplete="off" aria-label="Aggiungi evoluzione" ${used.length<7?"":"disabled"}></span></div>`;
 }
 /* ---- Mosse per livello: wotbl.narc, un record per Pokémon (u16: mossa nei 9 bit bassi, livello sopra; fine 0xFFFF), massimo 20 mosse (come DSPRE) ---- */
 function pkLearnHtml(i){
-  if(!S.learn||!S.learn[i])return `<h3 class="pks pksec">LEARNSET</h3><p class="pnote">wotbl.narc non trovato nella ROM: la sezione non è disponibile.</p>`;
+  if(!S.learn||!S.learn[i])return `<h3 class="pks">LEARNSET</h3><p class="pnote">wotbl.narc non trovato nella ROM: la sezione non è disponibile.</p>`;
   const L=S.learn[i],full=L.length>=LEARN_MAX;
   const rows=L.map((x,k)=>{const mv=x[1],lab=(S.lab&&S.lab.moves&&S.lab.moves.get(mv))||"Mossa #"+mv;
     return `<div class="lsr"><label class="pkf lsl"><span>Liv</span><input type="number" min="1" max="100" step="1" inputmode="numeric" data-ll="${k}" value="${x[0]}" aria-label="Livello"></label><div class="evf lsm"><span>Mossa</span><span class="cw${typeBadge(mv)?" hasT":""}">${typeBadge(mv)}<input class="cmb pkcmb" type="text" list="dl-moves" data-lm="${k}" value="${esc(lab)}" placeholder="Mossa" autocomplete="off" aria-label="Mossa"></span></div><button type="button" class="pkz evx" data-lx="${k}" title="Rimuovi mossa" aria-label="Rimuovi mossa">×</button></div>`}).join("");
-  return `<h3 class="pks pksec"><button type="button" class="foldb" data-pkfold="learn" aria-expanded="${S.fold.learn!==false?"true":"false"}">LEARNSET <small>${L.length} su ${LEARN_MAX}</small>${CHEV}</button></h3>
-   <div class="pkevo" data-pkbody="learn"${S.fold.learn!==false?"":" hidden"}>
+  return `<h3 class="pks">LEARNSET <small>${L.length} su ${LEARN_MAX}</small></h3>
+   <div class="pkevo">
     <div class="evl lsl2">${rows||'<p class="pnote">Questo Pokémon non impara mosse salendo di livello.</p>'}</div>
     <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-moves" data-ladd="1" placeholder="${full?"Massimo "+LEARN_MAX+" mosse (limite del gioco)":"Aggiungi mossa (scegli la mossa)"}" autocomplete="off" aria-label="Aggiungi mossa per livello" ${full?"disabled":""}></span></div>
    </div>`;
@@ -1276,7 +1370,7 @@ function pkTmApply(i,n,on,line){
   return c;
 }
 function pkTmHtml(i,r){
-  if(!S.tm)return `<h3 class="pks pksec">MOSSE TM / HM</h3><p class="pnote">Tabella delle TM non trovata nell'ARM9 di questa ROM: la sezione non è disponibile.</p>`;
+  if(!S.tm)return `<h3 class="pks">MOSSE TM / HM</h3><p class="pnote">Tabella delle TM non trovata nell'ARM9 di questa ROM: la sezione non è disponibile.</p>`;
   const learn=[],miss=[];for(let n=0;n<100;n++)(tmHas(r,n)?learn:miss).push(n);
   const col=n=>{const m=S.mtype&&S.mtype[S.tm[n]],t=TYPES[m];return t?t[1]:"#68A090"};
   const chip=(n,on)=>`<button type="button" class="tmc${on?" on":""}" style="--tc:${col(n)}" ${on?`data-tmx="${n}" title="Rimuovi ${esc(pkTmMoveName(n))}"`:`data-tma="${n}" title="Aggiungi ${esc(pkTmMoveName(n))}"`}><b>${tmLabel(n)}</b><span>${esc(pkTmMoveName(n))}</span>${on?"<i>×</i>":""}</button>`;
@@ -1284,8 +1378,8 @@ function pkTmHtml(i,r){
   const opts=miss.map(n=>{const nm=pkTmMoveName(n),lab=nm+" ("+tmLabel(n)+")";pkTmRev.set(lab.toLowerCase(),n);if(!pkTmRev.has(nm.toLowerCase()))pkTmRev.set(nm.toLowerCase(),n);return `<option value="${esc(lab)}"></option>`}).join("");
   const fam=S.fam&&S.fam[i]&&S.fam[i].length>1?S.fam[i]:null;
   const line=fam?`<label class="chk pkline"><input type="checkbox" id="pkLine"${S.pkLine?" checked":""}><span>Aggiungi a tutta la linea evolutiva <small>(${fam.map(pkName).map(esc).join(", ")})</small></span></label>`:"";
-  return `<h3 class="pks pksec"><button type="button" class="foldb" data-pkfold="tm" aria-expanded="${S.fold.tm!==false?"true":"false"}">MOSSE TM / HM <small>${learn.length} su 100</small><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
-   <div class="pktm" data-pkbody="tm"${S.fold.tm!==false?"":" hidden"}>
+  return `<h3 class="pks">MOSSE TM / HM <small>${learn.length} su 100</small></h3>
+   <div class="pktm">
     <h4>Non può apprendere <small>${miss.length}</small></h4>
     <div class="tmg miss">${miss.map(n=>chip(n,false)).join("")||'<p class="pnote">Le impara tutte.</p>'}</div>
     <h4>Può apprendere <small>${learn.length}</small></h4>
@@ -1308,8 +1402,9 @@ function renderPkList(){
   if(so==="mod")L=L.slice().sort((a,b)=>(pkMod(b)?1:0)-(pkMod(a)?1:0)||a-b);
   paint($("pitems"),L.length?L.map(i=>`<button class="it${i===S.pkSel?" sel":""}" data-id="${i}"><span class="n">${pkMod(i)?'<span class="dot"></span>':""}${esc(pkName(i))}</span><span class="id">ID ${i}</span></button>`).join(""):'<div class="empty">Nessun Pokémon trovato.</div>',"pitems");
 }
+const PK_TABS=[["stat","STATISTICHE"],["evo","EVOLUZIONI"],["tm","TM/HM"],["learn","LEARNSET"],["other","ALTRO"]];
 function renderPkDet(){
-  const i=S.pkSel; if(!S.pk||!i||!S.pk[i])return;
+  const i=S.pkSel,tab=S.pkTab||"stat"; if(!S.pk||!i||!S.pk[i])return;
   const r=S.pk[i], T=S.texts, tot=PK_STATS.reduce((a,[,k])=>a+r[k],0);
   const tsel=n=>{const v=r[6+n],col=(TYPES[v]||["",""])[1]||"#68A090";
     return `<select class="tsel" data-pk="t${n}" aria-label="Tipo ${n+1}" style="--tc:${col}">`+PK_TYPES.concat(PK_TYPES.includes(v)?[]:[v]).map(t=>`<option value="${t}"${t===v?" selected":""}>${esc((TYPES[t]||["Tipo "+t])[0])}</option>`).join("")+"</select>"};
@@ -1323,14 +1418,15 @@ function renderPkDet(){
   $("pdet").innerHTML=`
    <div class="pkh">${sprite(pkSprite(i),i>493?i:0)}<h2>${i>493?esc(S.texts.species[PK_FORM[i][0]]||"#"+PK_FORM[i][0])+` <small class="pkfm">(${esc(PK_FORM[i][1])})</small>`:esc(pkName(i))}</h2><div class="pkt">${tsel(0)}${tsel(1)}</div>
      ${pkMod(i)?'<span class="mod2">modificato</span>':""}<button class="pkz rst" id="pkRst">Resetta questo Pokémon</button></div>
-   <h3 class="pks">STATISTICHE BASE <small id="pkTot">${tot}</small></h3>
-   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("s"+k,l,r[k],255)).join("")}</div>
    <div class="pkab pksec"><div><h3>ABILITÀ 1</h3>${asel(0)}</div><div><h3>ABILITÀ 2</h3>${asel(1)}</div></div>
-   ${pkLearnHtml(i)}${pkTmHtml(i,r)}${pkEvoHtml(i)}
+   <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}">${l}</button>`).join("")}</div>
+   <div class="pktabbody" role="tabpanel">${tab==="evo"?pkEvoHtml(i):tab==="tm"?pkTmHtml(i,r):tab==="learn"?pkLearnHtml(i):tab==="other"?'<p class="pnote">Nessuna altra impostazione disponibile per ora.</p>':`<h3 class="pks">STATISTICHE BASE <small id="pkTot">${tot}</small></h3>
+   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("s"+k,l,r[k],255)).join("")}</div>
    <h3 class="pks pksec">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
-   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3)).join("")}</div>`;
+   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3)).join("")}</div>`}</div>`;
+  const ip=document.querySelector("#pdet .evpick input");if(ip)ip.focus();
 }
-function pkSelect(i){S.pkSel=i;renderPkList();renderPkDet()}
+function pkSelect(i){S.pkSel=i;S.evEdit=null;renderPkList();renderPkDet()}
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
   S.view=v; const pk=v==="pk";
@@ -1763,7 +1859,7 @@ $("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(!d||!S
     L.push([L.length?L[L.length-1][0]:1,id]);pkRefresh(true);toast("Mossa aggiunta: ora scegli il livello.")}});
 $("pdet").addEventListener("input",e=>{const el=e.target;
   if(el.dataset&&(el.dataset.evt!==undefined||(el.dataset.evp!==undefined&&el.dataset.evk)||el.dataset.evadd!==undefined)&&(!e.inputType||e.inputType==="insertReplacementText"))el.dispatchEvent(new Event("change",{bubbles:true}))});
-$("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(!d||!S.evo)return;const i=S.pkSel,b=S.evo[i];if(!b)return;
+$("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(el.id==="pkEvoLine"){S.evoLine=el.checked;renderPkDet();return}if(!d||!S.evo)return;const i=d.evr!==undefined?+d.evr:S.pkSel,b=S.evo[i];if(!b)return;
   const find=(kind,txt)=>{const t=txt.trim().toLowerCase(),m=S.rev&&S.rev[{it:"items",mv:"moves",sp:"species"}[kind]];return m?m.get(t):undefined};
   if(d.evm!==undefined){const k=+d.evm,[m,p,t]=evoSlot(b,k),nm=+el.value,ok=evoKind(m),nk=evoKind(nm);
     evoPut(b,k,nm,ok===nk?p:(nk==="lv"?16:0),t);evoChanged(i);return}
@@ -1774,15 +1870,19 @@ $("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(!d||!S
     evoPut(b,k,m,id,t);evoChanged(i);return}
   if(d.evt!==undefined){const k=+d.evt,[m,p,t]=evoSlot(b,k),q=el.value.trim(),id=q?find("sp",q):undefined;
     if(id===undefined||id<1||id>493){toast(q?"«"+q+"» non è una specie dell'elenco: scegli una voce.":"Scegli la specie in cui evolve.");renderPkDet();return}
-    evoPut(b,k,m,p,id);evoChanged(i);return}
+    S.evEdit=null;evoPut(b,k,m,p,id);evoChanged(i);return}
   if(d.evadd!==undefined){const q=el.value.trim();if(!q)return;const id=find("sp",q);
     if(id===undefined||id<1||id>493){toast("«"+q+"» non è una specie dell'elenco: scegli una voce.");renderPkDet();return}
     let k=-1;for(let s=0;s<7;s++){const [m2,,t2]=evoSlot(b,s);if(!m2&&!t2){k=s;break}}
     if(k<0){toast("Questo Pokémon ha già 7 evoluzioni.");renderPkDet();return}
     evoPut(b,k,4,16,id);evoChanged(i);toast("Evoluzione aggiunta: ora scegli metodo e livello.")}});
+$("pdet").addEventListener("keydown",e=>{if(e.key==="Escape"&&S.evEdit){S.evEdit=null;renderPkDet()}});
 $("pdet").addEventListener("click",e=>{
+  const tb=e.target.closest("[data-pktab]");if(tb){S.pkTab=tb.dataset.pktab;S.evEdit=null;renderPkDet();return}
+  const ev=e.target.closest("[data-evedit]");if(ev){S.evEdit=S.evEdit===ev.dataset.evedit?null:ev.dataset.evedit;renderPkDet();return}
+  if(S.evEdit&&!e.target.closest(".evpick")){S.evEdit=null;renderPkDet();return}
   const lx=e.target.closest("[data-lx]");if(lx&&S.learn){S.learn[S.pkSel].splice(+lx.dataset.lx,1);pkRefresh(true);return}
-  const xb=e.target.closest("[data-evx]");if(xb&&S.evo){const k=+xb.dataset.evx;if(!confirm("Rimuovere questa evoluzione?"))return;evoRemove(S.pkSel,k);evoChanged(S.pkSel);return}
+  const xb=e.target.closest("[data-evx]");if(xb&&S.evo){const k=+xb.dataset.evx,r=xb.dataset.evr!==undefined?+xb.dataset.evr:S.pkSel;if(!confirm("Rimuovere questa evoluzione?"))return;evoRemove(r,k);evoChanged(r);return}
   const fb=e.target.closest("[data-pkfold]");if(fb){const fk=fb.dataset.pkfold;S.fold[fk]=S.fold[fk]===false;try{localStorage.setItem("pte-fold",JSON.stringify({ai:S.fold.ai,items:S.fold.items,dcond:S.fold.cond,ddata:S.fold.data,tm:S.fold.tm,evo:S.fold.evo,learn:S.fold.learn}))}catch(_){}
     fb.setAttribute("aria-expanded",S.fold[fk]!==false?"true":"false");const bx=document.querySelector('#pdet [data-pkbody="'+fk+'"]');if(bx)bx.hidden=S.fold[fk]===false;return}
   const ta=e.target.closest("[data-tma]");if(ta){pkTmDo(+ta.dataset.tma,true);return}
