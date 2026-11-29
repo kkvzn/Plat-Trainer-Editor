@@ -1167,7 +1167,7 @@ const pkSprite=i=>i<=493?i:PK_FORM[i][0];
 const pkEv=(r,k)=>(u16(r,10)>>(2*k))&3;
 const pkSame=(a,b)=>{for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true};
 function parseLearn(b){const L=[];for(let i=0;i+1<b.length;i+=2){const v=u16(b,i);if(v===0xFFFF)break;L.push([v>>9,v&0x1FF])}return L}
-const LEARN_MAX=21;
+const LEARN_MAX=20;   // limite di DSPRE; un record già più lungo nella ROM resta com'è
 const learnSame=(a,b)=>a.length===b.length&&a.every((x,k)=>x[0]===b[k][0]&&x[1]===b[k][1]);
 const learnMod=i=>!!(S.learn&&S.learn[i]&&(S.learnV&&S.learnV[i]?!learnSame(S.learn[i],S.learnV[i]):!learnSame(S.learn[i],S.learn0[i])));
 const learnDirty=()=>{const o=[];if(S.learn)for(let i=0;i<S.learn.length;i++)if(!learnSame(S.learn[i],S.learn0[i]))o.push(i);return o};
@@ -1227,7 +1227,7 @@ function pkEvoHtml(i){
     <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-species" data-evadd="1" placeholder="${used.length<7?"Aggiungi evoluzione (scegli la specie)":"Massimo 7 evoluzioni"}" autocomplete="off" aria-label="Aggiungi evoluzione" ${used.length<7?"":"disabled"}></span></div>
    </div>`;
 }
-/* ---- Mosse per livello: wotbl.narc, un record per Pokémon (u16: mossa nei 9 bit bassi, livello sopra; fine 0xFFFF), massimo 21 mosse ---- */
+/* ---- Mosse per livello: wotbl.narc, un record per Pokémon (u16: mossa nei 9 bit bassi, livello sopra; fine 0xFFFF), massimo 20 mosse (come DSPRE) ---- */
 function pkLearnHtml(i){
   if(!S.learn||!S.learn[i])return `<h3 class="pks pksec">LEARNSET</h3><p class="pnote">wotbl.narc non trovato nella ROM: la sezione non è disponibile.</p>`;
   const L=S.learn[i],full=L.length>=LEARN_MAX;
@@ -1362,7 +1362,7 @@ function applyPk(rom){
     const f=fsx[LEARN_PATH]; if(!f)throw new Error("wotbl.narc non trovato nella ROM");
     const orig=Uint8Array.from(rom.subarray(f[0],f[1])), recs=parseNarc(orig).map(b=>Uint8Array.from(b));
     if(recs.length!==S.learn.length)throw new Error("wotbl.narc ha un numero di record diverso");
-    for(const i of DL){if(S.learn[i].length>LEARN_MAX)throw new Error("Pokémon "+i+": troppe mosse per livello");recs[i]=encLearn(S.learn[i])}
+    for(const i of DL){if(S.learn[i].length>Math.max(LEARN_MAX,S.learn0[i].length))throw new Error("Pokémon "+i+": troppe mosse per livello");recs[i]=encLearn(S.learn[i])}
     rom=placeNarc(rom,f,rebuildNarc(orig,recs));
   }
   return rom;
