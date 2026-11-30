@@ -118,6 +118,14 @@ h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:.005em;text-wrap:bala
 .dh .seg{align-items:stretch}
 .dh .seg .sg{display:flex;align-items:center;padding:0 22px;font-size:17px;border-radius:12px}
 .dh .rm{align-self:center}
+.tsp{display:block;width:56px;height:56px;object-fit:contain;image-rendering:auto;pointer-events:none}
+.it.hasS{grid-template-columns:56px minmax(0,1fr) auto;align-items:center}
+.it.hasS .tsp{grid-column:1;grid-row:1/3}
+.it.hasS .n{grid-column:2;grid-row:1}.it.hasS .id{grid-column:3;grid-row:1}
+.it.hasS .c{grid-column:2;grid-row:2}.it.hasS .cnt{grid-column:3;grid-row:2}
+.dtl{display:flex;align-items:center;gap:12px;min-width:0}
+.dtl .dsp{width:80px;height:80px;flex:none}
+@media(max-width:600px){.dtl .dsp{width:64px;height:64px}}
 .dh h2{font-size:36px;font-weight:700;line-height:1.1}
 .dh .cls{color:var(--mute);font:500 20px var(--font-d);margin-top:2px}
 .rm{margin-left:auto}
@@ -928,6 +936,10 @@ async function loadRom(file,ov){
     const nm=trainers.filter(t=>t.name).length;
     add("ok","Allenatori letti",trainers.length+" allenatori, "+trainers.reduce((a,t)=>a+t.mons.length,0)+" Pokémon, "+nm+" con il nome");
     T.abilities=ms[611]?parseBank(ms[611]):[];
+    S.locs=null;
+    try{S.locs=readTrainerLocs(rom,fs,off,ms[433]?parseBank(ms[433]):null)}catch(e){S.locs=null}
+    if(S.locs)add("ok","Posizione degli allenatori",S.locs.size+" allenatori con luogo, cercabile nella ricerca (es. «Percorso 202»)");
+    else add("warn","Posizione degli allenatori","Non disponibile (eventi delle mappe, header o nomi dei luoghi non riconosciuti): la ricerca per luogo non sarà disponibile.");
     let abil=null;const pf=fs["poketool/personal/pl_personal.narc"]||fs["poketool/personal/personal.narc"];
     if(pf){try{abil=parseNarc(rom.subarray(pf[0],pf[1])).map(b=>b.length>=24?[b[22],b[23]]:[0,0])}catch(e){abil=null}}
     let pk=null;
@@ -944,7 +956,9 @@ async function loadRom(file,ov){
     add(tmT?"ok":"warn","TM e HM",tmT?"Tabella delle 100 TM/HM trovata nell'ARM9: la compatibilità si modifica nel Pokémon Editor":"Tabella delle TM non trovata nell'ARM9 (forse compresso): la sezione TM/HM non sarà disponibile");
     let fam=null,evoRecs=null;const ef=fs[EVO_PATH];
     if(ef){try{evoRecs=parseNarc(rom.subarray(ef[0],ef[1])).map(b=>Uint8Array.from(b));if(evoRecs.length!==508||!evoRecs.every(b=>b.length===44))evoRecs=null;else fam=pkFamilies(evoRecs)}catch(e){evoRecs=null;fam=null}}
-    Object.assign(S,{rom,name:file.name,fs,arm9:off,trainers,texts:T,sel:null,gen:null,learn,learn0:learn&&learn.map(L=>L.map(x=>x.slice())),abil,mtype,inj,tm:tmT,fam,evo:evoRecs,evo0:evoRecs&&evoRecs.map(b=>b.slice())});
+    let trs=null;const tgf=fs["poketool/trgra/trfgra.narc"];
+    if(tgf){try{const n=parseNarc(rom.subarray(tgf[0],tgf[1]));if(n.length>=5&&n.length%5===0)trs=n}catch(e){trs=null}}
+    Object.assign(S,{trs,trsCache:new Map(),rom,name:file.name,fs,arm9:off,trainers,texts:T,sel:null,gen:null,learn,learn0:learn&&learn.map(L=>L.map(x=>x.slice())),abil,mtype,inj,tm:tmT,fam,evo:evoRecs,evo0:evoRecs&&evoRecs.map(b=>b.slice())});
     S.pkPath=fs["poketool/personal/pl_personal.narc"]?"poketool/personal/pl_personal.narc":"poketool/personal/personal.narc"; S.pk=pk; S.pk0=pk&&pk.map(b=>b.slice()); S.pkSel=null; S.view="tr";
     S.syn=readSyn(rom,off,fs); S.useSyn=!!(S.syn.armOk&&S.syn.mem);
     if(S.useSyn&&ov&&S.expApplied)add("ok","Patch «Expand ARM9» applicata dall'app","Scritti 4 byte a 0xCB4 e 25 byte a 0x101574 dell'ARM9, come fa DSPRE. Va nella ROM esportata, non nel file originale.");
@@ -1077,12 +1091,71 @@ function stats(){
   $("sCP").textContent=entries().length;
   const u=usedBytes();$("sCap").textContent=S.useSyn?String(u):(u>REGION?"—":u)+"/"+REGION;
 }
+/* ---------- posizione degli allenatori (Platino USA): personaggi con script 3000-4999 nei file evento delle mappe ---------- */
+/* ID allenatore = script - 2999. Mappa -> luogo: tabella header nell'ARM9 (0xE601C, 593 record da 24 byte; ID file eventi a +16, nome luogo a +18). */
+function readTrainerLocs(rom,fs,arm9,names){
+  const zf=fs["fielddata/eventdata/zone_event.narc"];if(!zf||!names||!names.length)return null;
+  const HB=arm9+0xE601C,HN=593;if(HB+HN*24>rom.length)return null;
+  const z=parseNarc(rom.subarray(zf[0],zf[1])),ev2={};
+  let good=0;for(let i=0;i<HN;i++)if(u16(rom,HB+i*24+16)<z.length&&rom[HB+i*24+18]<names.length)good++;
+  if(good<HN*0.97)return null;
+  for(let i=0;i<HN;i++){const e=u16(rom,HB+i*24+16),ln=rom[HB+i*24+18];(ev2[e]=ev2[e]||[]).push(ln)}
+  const out=new Map();
+  for(let zi=0;zi<z.length;zi++){
+    const f=z[zi];if(f.length<12)continue;
+    let o=0;const nb=u32(f,o);o+=4+20*nb;if(o+4>f.length)continue;
+    const no=u32(f,o);o+=4;if(o+32*no>f.length)continue;
+    for(let k=0;k<no;k++){
+      const sc=u16(f,o+32*k+10);if(sc<3000||sc>=5000)continue;
+      const t=sc-2999;if(out.has(t))continue;
+      const ls=ev2[zi];if(!ls)continue;
+      const nm=names[ls[0]];if(!nm)continue;
+      out.set(t,nm);
+    }
+  }
+  return out.size>=50?out:null;
+}
+/* ---------- sprite delle classi di allenatore (trfgra.narc: 5 file per classe, indice = ID classe) ---------- */
+/* file 0 = tile 4bpp (primo frame), 1 = palette 256 colori, 2 = celle (OAM che compongono lo sprite 80x80) */
+function trSprite(cls){
+  if(!S.trs||!(cls>=0)||cls*5+2>=S.trs.length)return "";
+  if(S.trsCache.has(cls))return S.trsCache.get(cls);
+  let url="";
+  try{
+    const b=cls*5,g=S.trs[b],pl=S.trs[b+1],ce=S.trs[b+2];
+    const tl=g.subarray(0x30,0x30+u32(g,0x28));
+    const col=[];for(let i=0;i<256;i++){const c=u16(pl,40+i*2);col.push([(c&31)*255/31|0,((c>>5)&31)*255/31|0,((c>>10)&31)*255/31|0])}
+    const nc=u16(ce,0x18),nO=u16(ce,0x30),off=u32(ce,0x34),base=0x30+16*nc+off;
+    const SZ=[[[8,8],[16,16],[32,32],[64,64]],[[16,8],[32,8],[32,16],[64,32]],[[8,16],[8,32],[16,32],[32,64]]];
+    const cv=document.createElement("canvas");cv.width=cv.height=80;const cx=cv.getContext("2d"),im=cx.createImageData(80,80),px=im.data;
+    for(let i=0;i<nO;i++){
+      const a0=u16(ce,base+6*i),a1=u16(ce,base+6*i+2),a2=u16(ce,base+6*i+4);
+      let y=a0&255;if(y>127)y-=256;let x=a1&511;if(x>255)x-=512;
+      const sh=SZ[(a0>>14)&3];if(!sh)continue;const [w,h]=sh[(a1>>14)&3],t0=(a2&0x3ff)*2,pn=a2>>12;
+      for(let ty=0;ty<h/8;ty++)for(let tx=0;tx<w/8;tx++){
+        const t=t0+ty*(w/8)+tx;
+        for(let yy=0;yy<8;yy++)for(let xx=0;xx<8;xx++){
+          const o=t*32+yy*4+(xx>>1);if(o>=tl.length)continue;
+          const v=(xx&1)?tl[o]>>4:tl[o]&15;if(!v)continue;
+          const X=x+tx*8+xx+40,Y=y+ty*8+yy+40;if(X<0||X>=80||Y<0||Y>=80)continue;
+          const c=col[pn*16+v],q=(Y*80+X)*4;px[q]=c[0];px[q+1]=c[1];px[q+2]=c[2];px[q+3]=255;
+        }
+      }
+    }
+    cx.putImageData(im,0,0);
+    let x0=80,y0=80,x1=-1,y1=-1;for(let Y=0;Y<80;Y++)for(let X=0;X<80;X++)if(px[(Y*80+X)*4+3]){if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
+    if(x1>=x0){const w=x1-x0+1,h=y1-y0+1,c2=document.createElement("canvas");c2.width=w;c2.height=h;c2.getContext("2d").drawImage(cv,x0,y0,w,h,0,0,w,h);url=c2.toDataURL("image/png")}else url=cv.toDataURL("image/png");
+  }catch(e){url=""}
+  S.trsCache.set(cls,url);return url;
+}
+const trImg=(cls,c)=>{const u=trSprite(cls);return u?`<img class="${c}" src="${u}" alt="" draggable="false">`:""};
+const trLoc=t=>(S.locs&&S.locs.get(t.id))||"";
 function renderList(){
   const q=$("q").value.trim().toLowerCase(),fc=$("fc").value,so=$("so").value;
-  let L=S.trainers.filter(t=>(!fc||String(t.clsId)===fc)&&(!q||t.name.toLowerCase().includes(q)||String(t.id)===q||t.cls.toLowerCase().includes(q)));
+  let L=S.trainers.filter(t=>(!fc||String(t.clsId)===fc)&&(!q||t.name.toLowerCase().includes(q)||String(t.id)===q||t.cls.toLowerCase().includes(q)||trLoc(t).toLowerCase().includes(q)));
   if(so==="name")L=L.slice().sort((a,b)=>(a.name||"~").localeCompare(b.name||"~","it"));
   if(so==="mod")L=L.slice().sort((a,b)=>nModTrainer(b)-nModTrainer(a)||a.id-b.id);
-  paint($("items"),L.length?L.map(t=>`<button class="it${t.id===S.sel?" sel":""}" data-id="${t.id}"><span class="n">${nModTrainer(t)?'<span class="dot"></span>':""}${esc(t.name||"(senza nome)")}</span><span class="id">ID ${t.id}</span><span class="c">${esc(t.cls)}</span><span class="cnt">${t.mons.length} Pokémon${t.double?" · doppio":""}</span></button>`).join(""):'<div class="empty">Nessun allenatore trovato.</div>',"items","x");
+  paint($("items"),L.length?L.map(t=>`<button class="it${t.id===S.sel?" sel":""}${S.trs?" hasS":""}" data-id="${t.id}">${trImg(t.clsId,"tsp")}<span class="n">${nModTrainer(t)?'<span class="dot"></span>':""}${esc(t.name||"(senza nome)")}</span><span class="id">ID ${t.id}</span><span class="c">${esc(t.cls)}</span><span class="cnt">${t.mons.length} Pokémon${t.double?" · doppio":""}</span></button>`).join(""):'<div class="empty">Nessun allenatore trovato.</div>',"items","x");
 }
 function select(id){S.sel=id;renderList();renderDet()}
 const FORM_ORDER=[496,497,498,499,500,501,502,503,504,505,506,507,"412:1","412:2","422:1","423:1","351:1","351:2","351:3",...Array.from({length:27},(_,i)=>"201:"+(i+1))];
@@ -1101,7 +1174,7 @@ function renderDet(){
   const t=S.trainers.find(x=>x.id===S.sel);if(!t)return;
   const T=S.texts, d=vanDiff(t);
   const html=`
-   <div class="dh"><div><h2>${esc(t.name||"(senza nome)")}</h2><div class="cls">${esc(t.cls)}</div></div>
+   <div class="dh"><div class="dtl">${trImg(t.clsId,"tsp dsp")}<div><h2>${esc(t.name||"(senza nome)")}</h2><div class="cls">${esc(t.cls)}</div></div></div>
      <div class="seg" role="group" aria-label="Formato della lotta"><button class="sg" data-dbl="0" aria-pressed="${t.double?"false":"true"}" ${t.paired?"disabled":""}>Lotta in Singolo</button><button class="sg" data-dbl="1" aria-pressed="${t.double?"true":"false"}" ${t.paired?"disabled":""}>Lotta in Doppio</button></div>
      <button class="pkz rm" id="rTr">Resetta questo allenatore</button></div>
    <div class="meta"${d?"":" hidden"}><span class="mod2">dati modificati</span></div>
