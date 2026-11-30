@@ -31,6 +31,7 @@ button{cursor:pointer}
 
 /* header */
 header.top{display:flex;align-items:center;gap:14px;padding-block:4px 18px}
+body:has(#v-ed:not([hidden])) header.top{position:sticky;top:0;z-index:60;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax);padding-block:10px 14px}
 #v-ed{--font-d:'Roboto',system-ui,sans-serif;--font-b:'Roboto',system-ui,sans-serif;font-family:var(--font-b)}
 .abrow:empty{display:none}
 .abrow{margin-top:-6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px}
@@ -81,7 +82,18 @@ h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:.005em;text-wrap:bala
 .load .acts{justify-content:center;margin-top:16px}
 
 /* tab e barra comandi */
-.nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:12px}
+/* schede dell'editor nell'header: visibili solo a editor aperto, restano fisse con l'header */
+header.top .tabs{display:none;flex-wrap:nowrap;margin-left:6px}
+body:has(#v-ed:not([hidden])) header.top .tabs{display:flex}
+body:has(#v-ed:not([hidden])) header.top{gap:12px}
+header.top .tabs{min-width:0;overflow-x:auto;scrollbar-width:none}
+header.top .tabs::-webkit-scrollbar{display:none}
+header.top .tab{white-space:nowrap;padding:8px 11px;font-size:15px}
+header.top .btn.exp{padding:9px 16px}
+header.top .brand,header.top .btn{white-space:nowrap}
+body:has(#v-ed:not([hidden])) header.top .brand .bl{display:none}
+body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
+@media(max-width:1340px) and (min-width:601px){header.top .btn.exp{padding:8px 14px;font-size:14px}}
 .tabs{display:flex;gap:4px;padding:5px;background:var(--field);border:1px solid var(--line);border-radius:18px;flex-wrap:wrap}
 .tab{border:0;background:none;color:#d4d7de;border-radius:14px;padding:8px 18px;font:500 16px var(--font-d)}
 .tab:hover:not(:disabled):not(.on){background:var(--panel2)}
@@ -156,7 +168,7 @@ h1,h2,h3{font-family:var(--font-d);margin:0;letter-spacing:.005em;text-wrap:bala
   .party{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}
   .mon{grid-template-columns:1fr;gap:18px;container-type:inline-size}
   .addmon{min-height:96px;align-self:start}
-  .list{position:sticky;top:12px;max-height:calc(100vh - 24px)}
+  .list{position:sticky;top:78px;max-height:calc(100vh - 90px)}
 }
 @container (max-width:560px){
   .cw.hasT .cmb{padding-left:68px}
@@ -251,12 +263,10 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .kv{display:flex;gap:18px;flex-wrap:wrap}
 .kv div{display:grid}
 .kv small{color:var(--mute)}
-.prof{padding:14px;margin-bottom:12px}
-.prof input,.prof select{padding:7px 12px;border:1px solid var(--line2);border-radius:10px;background:var(--field)}
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom,0px));background:#f1f2f6;color:#12151d;padding:10px 18px;border-radius:12px;font-size:13px;max-width:90vw;z-index:20;box-shadow:0 6px 24px rgba(0,0,0,.4)}
 
 /* movimento: 300ms, cubic-bezier(0.91,0,0.09,1) */
-.btn,.tab,.cb,.sg,.it,.cmb,.lvl,.chip,.addmon,.mon,.hpin input,.chk input,.filters select,.filters input,.cx,.seg,.tabs,.prof input,.prof select{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),opacity var(--dur) var(--ease),filter var(--dur) var(--ease)}
+.btn,.tab,.cb,.sg,.it,.cmb,.lvl,.chip,.addmon,.mon,.hpin input,.chk input,.filters select,.filters input,.cx,.seg,.tabs{transition:background-color var(--dur) var(--ease),border-color var(--dur) var(--ease),color var(--dur) var(--ease),box-shadow var(--dur) var(--ease),opacity var(--dur) var(--ease),filter var(--dur) var(--ease)}
 .btn:active,.cb:active,.sg:active,.tab:active:not(:disabled){transform:scale(.97)}
 .btn,.cb,.sg,.tab{transition-property:background-color,border-color,color,box-shadow,opacity,filter,transform}
 @keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -265,7 +275,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 #v-load:not([hidden]),#v-ed:not([hidden]){animation:fade var(--dur) var(--ease) both}
 #v-load .col,.req{animation:rise var(--dur) var(--ease) both}.req{animation-delay:60ms}
 .det.in>*,.mon,.addmon{animation:rise var(--dur) var(--ease) both}
-.drawer:not([hidden]),.prof:not([hidden]){animation:rise var(--dur) var(--ease) both}
+.drawer:not([hidden]){animation:rise var(--dur) var(--ease) both}
 .checks:not([hidden]),#goRow:not([hidden]){animation:rise var(--dur) var(--ease) both}
 .toast:not([hidden]){animation:pop var(--dur) var(--ease) both}
 .hpbar.drag i,.hpbar.drag .thumb{transition:none}
@@ -314,9 +324,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .mn img,.mn svg{display:block;max-width:100%;max-height:100%;width:34px;height:32px;object-fit:contain}
   .mn:disabled{opacity:.55;cursor:default}
   .mn.on::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:#8b5cf6}
-  /* barra superiore: niente schede, solo Profili e riepilogo */
-  #v-ed .tabs{display:none}
-  #v-ed .nav{display:none}
+  /* barra superiore: niente schede (si naviga dalla barra in basso), solo riepilogo */
+  header.top .tabs{display:none!important}
   #v-ed .stats{flex-wrap:nowrap;overflow-x:auto;gap:18px;white-space:nowrap;scrollbar-width:none;margin-bottom:14px}
   #v-ed .stats::-webkit-scrollbar{display:none}
   /* ricerca ed elenco a comparsa */
@@ -336,9 +345,9 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   #v-ed .dh{gap:10px 12px;margin-bottom:10px}
   #v-ed .dh h2{font:700 24px/1.15 var(--font-b)}
   #v-ed .dh .cls{font:400 18px/1.2 var(--font-b);opacity:.5;color:#fff;margin-top:0}
-  #v-ed .dh .seg{flex:1 1 100%;margin-left:0;padding:4px 6px;gap:8px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:9px;align-items:center}
-  #v-ed .dh .seg .sg{flex:1;text-align:center;padding:6.5px 9px;font:400 13.1px/normal var(--font-b);border-radius:19px;color:#fff}
-  #v-ed .dh .seg .sg[aria-pressed="true"]{font-weight:700;background:#474252}
+  /* selettore Singolo/Doppio: stesse misure del PC (stessi colori e raggi; altezza 60px e font 16px, poco meno del PC), a tutta larghezza */
+  #v-ed .dh .seg{flex:1 1 100%;margin-left:0;height:60px;box-sizing:border-box;align-items:stretch}
+  #v-ed .dh .seg .sg{flex:1 1 0;min-width:0;justify-content:center;text-align:center;padding:0 10px;font:600 16px var(--font-d)}
   #v-ed .dh .rm{margin-left:0;font:400 13px var(--font-b)}
   #v-ed .sh{font:600 16px/normal var(--font-b);color:#dfdfdf;margin:22px 0 12px}
   #v-ed .sh .ct{opacity:.5;margin-left:6px}
@@ -549,12 +558,63 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkgrid .pkf{height:42px;padding:0 12px;border-radius:12px;gap:8px}
 .pkgrid .pkf span{font-size:14px}
 .pkgrid .pkf input{font:600 16px var(--font-b)}
+/* Gerarchia: statistiche base in evidenza, EV yield più discreto */
+.pkmain{font-size:18px;color:#fff;align-items:center}
+.pktot{font:500 13px var(--font-b);opacity:.7}
+.pktot b{font:700 20px var(--font-b);color:#fff;opacity:1;margin-left:4px}
+.pkgrid.pkstat{max-width:640px;gap:14px}
+.pkstwrap{display:flex;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.pkstwrap .pkgrid.pkstat{flex:1 1 440px;min-width:0}
+.pkradar{flex:0 0 230px;width:230px}
+.pkradar svg{display:block;width:100%;height:auto;overflow:visible}
+.pkradar .rg polygon{fill:none;stroke:rgba(223,223,223,.18);stroke-width:1}
+.pkradar .rg line{stroke:rgba(223,223,223,.12);stroke-width:1}
+.pkradar .rp{fill:rgba(124,92,240,.35);stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.pkradar .rd{fill:#fff}
+.pkradar .rl{font:600 10px var(--font-b);fill:rgba(223,223,223,.6)}
+.pkradar .rv{font:700 12px var(--font-b);fill:#fff}
+.pkv{position:relative;display:block;width:100%;min-width:0}
+.pkmax{display:none;position:absolute;left:0;top:0;font:700 26px/1 var(--font-b);font-style:normal;pointer-events:none;white-space:nowrap}
+.pkmax u{visibility:hidden;text-decoration:none}
+.pkmax small{font:500 15px var(--font-b);opacity:.5;margin-left:2px}
+.pkf.sbx:focus-within .pkmax{display:block}
+.pkgrid .pkf.sbx{position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:72px;padding:0 14px 6px;border-radius:14px;overflow:hidden}
+.pkgrid .pkf.sbx span{font-size:13px;opacity:.7;letter-spacing:.02em}
+.pkgrid .pkf.sbx input{font:700 26px/1 var(--font-b);text-align:left}
+.sbx .sbtk{position:absolute;left:0;right:0;bottom:0;height:18px;cursor:ew-resize;touch-action:none;z-index:2}
+.sbx .sbar{pointer-events:none;position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--bc);border-radius:0 3px 0 0;transition:width .15s,background .15s,height .12s}
+.sbx:has(.sbtk:hover) .sbar,.sbx.sbdrag .sbar{height:8px}
+.sbx.sbdrag .sbar{transition:background .15s,height .12s}
+@media(max-width:600px){
+  .pkgrid.pkstat{gap:10px}
+  .pkradar{flex:0 0 auto;width:min(260px,100%);margin:6px auto 0}
+  .pkgrid .pkf.sbx{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:66px;padding:0 12px 6px}
+  .pkgrid .pkf.sbx input{text-align:left;font-size:22px}
+  .pkmax{font-size:22px}.pkmax small{font-size:13px}
+  .pkgrid .pkf.sbx span{font-size:11px}
+}
+.pkminor{font-size:18px;color:#fff;align-items:center;margin-top:28px}
 /* Tab Pokémon ridisegnate (forme e misure nuove, colori originali) */
 .pktabs{width:fit-content;max-width:100%;gap:4px;padding:5px;margin:24px 0;border-radius:14px}
 .pktab{height:46px;padding:0 20px;border-radius:10px;font:650 14px var(--font-b)}
 @media(max-width:680px){
 .pktabs{margin:17px 0;overflow-x:auto}
-.pktab{height:37px;padding:0 11px;font-size:12px}
+.pktabs{width:100%;box-sizing:border-box}
+.pktab{height:44px;padding:0 6px;font-size:14px;flex:1 1 auto;justify-content:center}
+}
+/* Design concentrico: raggio interno = raggio esterno − (padding + bordo) */
+.tabs .tab{border-radius:12px}               /* 18 − (5+1) */
+.seg .sg,.dh .seg .sg{border-radius:10px}    /* 16 − (5+1) */
+.seg.sm .sg{border-radius:9px}               /* 14 − (4+1) */
+.pktabs .pktab{border-radius:8px}            /* 14 − (5+1) */
+.items .it{border-radius:9px}                /* 16 − (6+1) */
+.evpick{border-radius:23px}                  /* campo interno 12 + (10+1) */
+.hpbar{border-radius:6px}.hpbar i{border-radius:6px 0 0 6px}   /* barra a pillola: metà dell'altezza */
+.cap{border-radius:4px}
+@media(max-width:600px){
+  #v-ed .list .items .it{border-radius:10px} /* 16 − 6 */
+  .mn{border-radius:17px}                    /* barra a pillola: metà dell'altezza */
+  #v-ed .hpbar{border-radius:5px}#v-ed .hpbar i{border-radius:5px 0 0 5px}
 }
 </style>
 
@@ -562,6 +622,13 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 <header class="top">
   <svg class="logo" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 82"><defs><linearGradient id="lg1" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="70"><stop offset="0" stop-color="#FFB303"/><stop offset=".45" stop-color="#FE9A02"/><stop offset="1" stop-color="#FD5A02"/></linearGradient></defs><path fill-rule="evenodd" fill="#000" d="M65.9 78.9C65.2 78.8 64.2 78.6 63.7 78.5C63.1 78.3 62.3 78.1 61.7 78.0C61.2 77.9 60.4 77.7 60.0 77.5C59.5 77.3 58.6 76.9 58.0 76.6C53.9 74.7 50.2 71.2 47.7 66.9C46.8 65.6 46.9 65.6 46.4 62.3C46.1 60.1 46.0 59.3 46.0 57.3C46.0 54.4 45.8 51.2 45.6 50.9C45.4 50.4 45.3 50.6 44.7 51.8C44.1 53.0 44.1 53.0 44.0 55.1C43.9 56.9 43.8 57.3 43.5 58.4C43.3 59.2 43.1 60.1 43.0 61.1C42.7 64.1 42.1 66.4 41.3 67.0C40.1 67.8 41.1 67.8 28.5 67.8C22.2 67.8 17.0 67.7 16.8 67.7C15.1 67.3 14.2 66.0 13.9 63.4C13.8 62.5 13.6 61.4 13.4 60.9C13.3 60.3 13.1 59.4 13.0 58.9C12.9 58.3 12.7 57.3 12.5 56.6C12.2 55.7 12.1 55.1 12.0 53.7C11.9 52.2 11.8 51.7 11.5 50.7C11.3 50.0 11.1 49.1 11.0 48.3C10.9 47.6 10.7 46.7 10.6 46.2C10.5 45.7 10.3 44.8 10.1 44.1C10.0 43.5 9.7 42.2 9.5 41.4C9.3 40.5 9.1 39.2 9.0 38.5C8.9 37.6 8.8 36.8 8.5 36.0C8.2 35.2 8.1 34.6 8.0 33.3C7.9 32.1 7.8 31.4 7.5 30.5C7.3 29.8 7.1 28.7 6.9 28.0C6.8 27.3 6.6 26.1 6.4 25.4C6.3 24.8 6.1 23.7 6.0 23.1C5.9 22.5 5.7 21.4 5.5 20.7C5.2 19.9 5.1 18.9 5.0 18.0C4.9 17.0 4.8 16.2 4.5 15.3C4.3 14.7 4.0 13.3 3.9 12.3C3.7 11.4 3.5 10.2 3.4 9.9C3.3 9.5 3.1 8.6 3.0 7.8C2.8 7.1 2.6 6.2 2.5 5.7C2.0 4.1 2.3 3.1 3.3 2.5C3.8 2.3 4.3 2.3 14.8 2.3L25.7 2.3L26.4 2.8C26.8 3.1 27.2 3.3 27.5 3.3C27.7 3.3 28.3 3.0 28.8 2.8L29.7 2.3L40.6 2.3C53.0 2.2 52.2 2.2 52.7 3.3C53.1 3.9 53.0 5.0 52.6 6.4C52.5 6.8 52.3 7.7 52.2 8.4C52.0 10.2 51.8 11.5 51.4 12.5C51.2 13.2 51.1 13.9 51.0 15.2C50.9 16.5 50.8 17.1 50.5 18.1C49.9 19.9 50.0 21.0 50.6 21.0C50.8 21.0 51.5 20.4 52.3 19.7C53.8 18.4 56.7 16.4 57.5 16.1C57.7 16.0 58.4 15.8 58.9 15.5C61.7 14.3 74.4 13.6 77.3 14.6C78.0 14.8 78.6 15.0 78.7 15.0C78.8 15.0 79.3 15.2 79.8 15.5C80.3 15.7 80.9 16.0 81.2 16.1C82.4 16.5 85.5 18.1 86.4 18.9C88.1 20.2 90.5 23.6 91.1 25.4C91.2 25.8 91.4 26.3 91.6 26.6C92.0 27.3 92.7 30.0 92.9 31.4C93.1 33.9 93.1 42.3 92.8 42.8C92.3 43.8 91.8 44.1 90.5 44.3C88.8 44.5 88.7 45.3 90.2 46.9C90.8 47.5 92.2 49.9 92.6 50.8C93.3 52.8 93.6 56.7 93.3 59.6C93.2 60.3 93.1 61.8 93.0 63.0C92.8 66.1 92.4 67.2 90.4 70.3C89.1 72.3 88.5 72.9 86.5 74.4C84.6 75.8 83.1 76.7 81.8 77.0C81.3 77.2 80.8 77.4 80.6 77.5C80.3 77.6 79.7 77.9 79.0 78.0C78.4 78.2 77.6 78.5 77.2 78.6C76.8 78.7 76.1 78.9 75.6 79.0C74.2 79.2 67.4 79.1 65.9 78.9ZM46.7 47.3C48.0 46.3 48.1 45.4 47.2 44.4C46.4 43.7 45.9 44.2 45.6 46.0C45.2 47.8 45.5 48.2 46.7 47.3ZM67.8 19.6C68.0 19.4 67.7 19.2 67.1 19.2C66.5 19.1 65.9 19.3 65.9 19.5C65.9 19.9 67.5 20.0 67.8 19.6ZM23.0 7.7C23.5 7.6 23.5 7.4 23.0 7.3C22.6 7.1 10.9 7.1 10.4 7.2C10.1 7.3 10.0 7.7 10.3 7.8C10.8 7.9 22.6 7.9 23.0 7.7ZM44.9 7.7C45.3 7.2 44.9 7.2 38.3 7.2C34.8 7.1 31.8 7.1 31.5 7.2C31.1 7.3 31.0 7.7 31.3 7.8C31.9 7.9 44.7 7.8 44.9 7.7Z"/><path fill-rule="evenodd" fill="#fff" d="M69.8 74.7C66.0 74.3 61.9 73.4 60.4 72.7C59.4 72.2 57.1 70.8 56.2 70.2C53.8 68.5 51.3 64.9 51.0 62.7C50.8 60.8 50.6 59.1 50.6 57.8C50.6 56.9 50.5 55.9 50.4 55.1C49.7 51.5 50.4 50.5 54.0 50.7C55.9 50.8 56.5 50.7 56.6 50.2C56.7 49.7 56.4 49.3 54.8 48.1C52.9 46.7 52.6 46.4 51.7 44.9C50.3 42.5 49.6 40.0 49.6 37.6C49.5 32.4 53.0 25.5 56.7 23.4C60.0 21.5 62.3 20.7 64.8 20.5C65.6 20.4 66.5 20.3 66.6 20.3C67.2 20.2 71.9 20.1 73.6 20.2C75.6 20.4 76.9 20.8 80.1 22.3C84.2 24.2 85.8 25.8 86.7 28.4C86.8 28.8 87.1 29.5 87.4 30.0C87.8 30.8 87.9 31.3 88.1 32.3C88.2 33.0 88.4 34.3 88.5 35.3C89.0 38.4 88.8 40.5 88.1 41.2C87.6 41.8 87.0 41.9 83.8 41.9C79.5 42.0 79.5 42.2 82.5 45.1C86.1 48.6 87.3 50.1 88.2 52.4C89.2 54.9 89.3 56.7 88.9 59.8C88.7 60.7 88.5 62.1 88.4 62.9C87.8 67.3 85.3 70.6 81.4 72.2C80.9 72.4 79.9 72.8 79.1 73.1C76.2 74.4 72.4 75.0 69.8 74.7ZM19.4 61.1C18.9 61.0 18.4 60.6 18.1 60.2C17.8 59.7 17.1 56.7 16.7 54.5C16.6 53.7 16.4 52.8 16.3 52.4C16.2 52.1 16.1 51.3 16.0 50.6C15.9 50.0 15.7 48.6 15.4 47.7C15.2 46.6 15.0 45.5 14.9 44.8C14.9 44.0 14.7 42.9 14.4 41.9C14.2 41.0 13.9 39.5 13.8 38.5C13.6 37.5 13.4 36.1 13.2 35.4C12.8 33.7 12.1 30.2 12.0 28.9C11.9 28.3 11.7 27.2 11.5 26.5C11.3 25.8 11.1 25.1 11.1 24.9C11.1 24.2 10.7 21.9 10.4 20.5C10.2 19.7 9.9 18.4 9.8 17.6C9.7 16.8 9.5 15.6 9.3 14.9C9.2 14.2 9.0 13.3 8.9 12.9C8.9 12.4 8.7 11.7 8.6 11.2C8.2 9.5 8.4 8.8 9.6 8.2C10.3 7.9 23.0 7.9 23.9 8.2C25.0 8.6 25.8 9.8 26.0 11.4C26.1 11.9 26.2 12.6 26.2 12.9C26.3 13.2 26.5 14.4 26.6 15.5C26.9 17.8 27.0 18.3 27.3 18.6C28.2 19.6 29.0 17.0 29.0 13.6C29.0 13.1 29.1 12.3 29.2 11.8C29.3 11.3 29.4 10.6 29.4 10.2C29.5 9.5 29.9 8.7 30.4 8.3C30.8 8.1 30.9 8.1 37.8 8.0C45.3 8.0 45.5 8.0 46.2 8.6C47.1 9.4 47.2 10.4 46.7 13.3C46.3 15.8 45.8 18.1 45.6 19.2C45.5 19.9 45.3 20.9 45.2 21.4C45.0 23.3 44.7 24.9 44.4 26.2C44.3 26.9 44.1 28.0 44.0 28.7C43.9 29.4 43.9 30.1 43.8 30.1C43.7 30.3 43.0 34.4 43.0 34.9C43.0 35.2 42.9 35.7 42.8 36.1C42.7 36.4 42.5 37.7 42.3 38.9C42.1 40.1 41.8 41.7 41.6 42.5C41.2 44.1 41.0 45.7 41.0 47.0C41.0 47.6 40.9 48.2 40.6 49.1C40.4 49.7 40.2 50.7 40.1 51.2C40.0 51.7 39.8 53.0 39.6 54.2C39.4 55.4 39.2 56.9 39.1 57.7C38.8 59.7 38.4 60.5 37.2 60.9C36.7 61.1 20.3 61.3 19.4 61.1ZM65.7 56.9C65.8 56.5 65.6 56.0 65.3 55.9C64.9 55.8 64.7 56.4 64.9 56.9C65.1 57.3 65.4 57.4 65.7 56.9ZM56.9 56.6C57.0 56.2 56.8 55.8 56.4 55.8C56.0 55.7 55.7 56.3 55.9 56.6C56.1 57.0 56.7 57.0 56.9 56.6ZM22.3 56.0C22.7 55.8 22.6 55.4 21.9 55.1C21.1 54.7 20.9 54.8 20.9 55.2C20.9 55.8 21.7 56.3 22.3 56.0ZM34.9 55.8C35.3 55.5 35.3 55.1 35.0 54.9C34.8 54.7 33.7 55.2 33.6 55.5C33.5 56.1 34.4 56.3 34.9 55.8Z"/><path fill-rule="evenodd" fill="url(#lg1)" d="M67.3 70.6C65.9 70.5 64.2 70.1 62.5 69.5C59.7 68.6 57.2 66.7 55.9 64.4C54.6 62.2 54.1 60.2 54.1 57.6C54.1 53.8 53.6 54.1 60.6 54.1C67.5 54.1 67.2 53.9 67.2 57.8C67.2 60.1 67.2 60.2 67.5 60.9C69.0 64.1 72.6 63.6 72.6 60.2C72.6 56.1 71.6 53.9 69.0 52.6C68.5 52.3 67.5 51.8 66.9 51.4C66.2 51.0 65.2 50.4 64.5 50.0C63.8 49.6 63.0 49.1 62.7 48.9C62.3 48.6 61.1 47.7 59.9 46.9C54.6 43.2 54.0 42.2 53.7 37.1C53.3 30.0 58.3 24.6 65.9 23.9C73.4 23.2 79.1 25.0 82.2 29.1C83.2 30.3 83.4 30.8 84.1 32.8C85.0 35.5 85.1 36.8 84.4 37.5C83.9 38.0 83.7 38.0 77.8 38.0C72.8 37.9 72.6 37.9 72.3 37.7C71.6 37.2 71.5 36.7 71.4 34.9C71.3 32.8 71.0 32.3 70.0 31.7C69.1 31.1 67.8 31.7 67.0 33.2C66.7 33.8 66.7 36.1 67.1 36.8C67.7 38.2 70.3 40.1 73.0 41.4C75.7 42.6 75.9 42.7 76.9 43.5C83.2 48.2 86.0 52.5 85.7 57.2C85.5 62.1 83.9 65.4 80.7 67.8C77.7 70.0 72.7 71.1 67.3 70.6ZM21.0 57.5C20.2 57.2 20.0 56.7 19.6 54.8C19.5 54.0 19.2 52.5 19.0 51.4C18.8 50.4 18.4 48.5 18.2 47.1C18.0 45.8 17.6 44.1 17.5 43.4C17.3 42.7 17.1 41.5 16.9 40.7C16.8 39.9 16.5 38.2 16.3 37.1C15.8 34.3 15.3 31.8 15.1 30.7C15.0 30.2 14.8 29.1 14.6 28.3C14.4 27.4 14.1 25.9 14.0 25.0C13.9 24.0 13.7 22.9 13.6 22.5C13.5 22.1 13.2 21.0 13.1 19.9C12.9 18.9 12.6 17.2 12.4 16.1C11.9 13.6 12.0 13.0 12.9 12.7C13.5 12.5 21.8 12.6 22.2 12.8C23.0 13.3 23.2 14.0 23.9 18.7C24.1 20.2 24.4 21.8 24.5 22.4C24.6 23.0 24.9 24.5 25.1 25.7C25.2 27.0 25.5 28.6 25.6 29.3C26.1 31.7 26.4 33.6 26.7 36.2C27.2 40.1 27.3 40.6 28.2 40.6C28.9 40.6 29.1 39.9 29.4 36.3C29.8 32.3 30.1 30.5 30.4 28.9C30.6 27.6 30.7 26.8 31.1 23.9C31.2 23.0 31.4 21.5 31.6 20.6C31.7 19.8 32.0 17.9 32.2 16.5C32.6 12.4 32.4 12.6 38.0 12.6C42.3 12.6 42.6 12.7 43.0 13.3C43.3 13.6 43.3 14.7 43.1 15.7C42.8 16.6 42.3 19.8 42.1 21.9C41.9 22.7 41.7 24.1 41.5 25.0C41.3 26.0 41.0 27.6 40.9 28.7C40.7 29.7 40.5 31.2 40.3 32.0C40.1 32.9 39.9 34.2 39.8 35.1C39.1 39.7 38.8 41.2 38.6 42.6C38.4 43.4 38.1 45.0 37.9 46.2C37.8 47.5 37.5 48.9 37.4 49.5C37.2 50.1 37.0 51.7 36.7 53.1C36.2 56.6 36.1 57.0 35.2 57.4C34.7 57.7 21.6 57.7 21.0 57.5Z"/></svg>
   <span class="brand"><span class="bl">Platinum Trainer Editor</span><span class="bs">PTE</span></span>
+  <nav class="tabs" aria-label="Editor">
+    <button class="tab on" id="tTr" aria-current="page">Trainer Editor</button>
+    <button class="tab" id="tPk" title="Pokémon Editor">Pokémon Editor</button>
+    <button class="tab" disabled title="Non ancora disponibile">Encounter Editor</button>
+    <button class="tab" disabled title="Non ancora disponibile">Moves Editor</button>
+    <button class="tab" disabled title="Non ancora disponibile">Items Editor</button>
+  </nav>
   <span class="grow"></span>
   <button class="btn ghost" id="hAgain" hidden>Scegli un'altra ROM</button>
   <button class="btn pri exp" id="bPatch" hidden>Esporta ROM</button>
@@ -595,35 +662,12 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 
 <!-- STEP 2 -->
 <section id="v-ed" hidden>
-  <div class="nav">
-    <nav class="tabs" aria-label="Editor">
-      <button class="tab on" id="tTr" aria-current="page">Trainer Editor</button>
-      <button class="tab" id="tPk" title="Pokémon Editor">Pokémon Editor</button>
-      <button class="tab" disabled title="Non ancora disponibile">Encounter Editor</button>
-      <button class="tab" disabled title="Non ancora disponibile">Moves Editor</button>
-      <button class="tab" disabled title="Non ancora disponibile">Items Editor</button>
-    </nav>
-    <span class="grow"></span>
-    <button class="btn sm" id="bProf">Profili</button>
-  </div>
   <div class="stats" aria-label="Riepilogo">
     <span><b id="sT">0</b>Allenatori</span>
     <span><b id="sP">0</b>Pokémon</span>
     <span><b id="sCT">0</b>Allenatori modificati</span>
     <span><b id="sCP">0</b>Pokémon modificati</span>
     <span><b id="sCap">0</b>Codice aggiunto (byte)</span>
-  </div>
-  <div class="card prof" id="prof" hidden>
-    <div class="acts">
-      <input id="pname" placeholder="Nome profilo">
-      <button class="btn sm" id="pSave">Salva nel browser</button>
-      <select id="pSel"></select>
-      <button class="btn sm" id="pLoad">Carica</button>
-      <button class="btn sm" id="pExp">Esporta JSON</button>
-      <button class="btn sm" id="pImp">Importa JSON…</button>
-      <input type="file" id="pFile" accept=".json" hidden>
-      <button class="btn sm" id="pReset">Azzera tutto</button>
-    </div>
   </div>
   <div class="ed" id="edT">
     <div class="card list">
@@ -674,9 +718,9 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
     <div id="dChecks" style="display:grid;gap:8px"></div>
     <div class="acts">
       <button class="btn" id="bGen">Genera e controlla</button>
-      <button class="btn pri" id="bIps" disabled>Patch ARM9 IPS (zip)</button>
       <button class="btn pri" id="bRom" disabled>ROM patchata (zip)</button>
-      <button class="btn pri" id="bData" disabled>File allenatori per DSPRE (zip)</button>
+      <button class="btn" id="bLog" disabled>Genera Changelog (txt)</button>
+      <button class="btn" id="bData" disabled>File allenatori per DSPRE (zip)</button>
     </div>
     <div class="note" id="dNote"></div>
   </div>
@@ -1081,7 +1125,7 @@ function openEditor(){
   const cls=[...new Map(S.trainers.map(t=>[t.clsId,t.cls])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"it"));
   $("fc").innerHTML='<option value="">Tutte le classi</option>'+cls.map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join("");
   $("sT").textContent=S.trainers.length;$("sP").textContent=S.trainers.reduce((a,t)=>a+t.mons.length,0);
-  refreshProfiles();renderList();stats();
+  renderList();stats();
   if(!S.sel)select(S.trainers[0].id);
   setView(S.view||"tr");
 }
@@ -1505,23 +1549,25 @@ function renderPkDet(){
   const asel=n=>{const v=r[22+n];
     if(pcAb&&S.lab&&S.lab.abilities)return `<span class="cw${v?" has":""}"><input class="cmb pkcmb${v?"":" none"}" type="text" list="dl-abilities" data-pk="a${n}" data-v="${v}" value="${esc(S.lab.abilities.get(v)||(v?"Abilità "+v:""))}" placeholder="-----" autocomplete="off" aria-label="Abilità ${n+1}"><button type="button" class="cx" tabindex="-1" aria-label="Svuota il campo (nessuna abilità)" title="Svuota il campo">×</button></span>`;
     return `<select data-pk="a${n}" class="${v?"":"none"}" aria-label="Abilità ${n+1}"><option value="0"${v?"":" selected"}>-----</option>`+abIds.map(a=>`<option value="${a}"${a===v?" selected":""}>${esc(T.abilities[a])}</option>`).join("")+(v&&!abIds.includes(v)?`<option value="${v}" selected>Abilità ${v}</option>`:"")+"</select>"};
-  const fld=(key,lab,val,max)=>`<label class="pkf"><span>${lab}</span><input type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${val}" data-pk="${key}" data-max="${max}" aria-label="${lab}"></label>`;
+  const fld=(key,lab,val,max,cl="")=>`<label class="pkf${cl}"><span>${lab}</span>${cl?`<span class="pkv">`:""}<input type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${val}" data-pk="${key}" data-max="${max}" aria-label="${lab}">${cl?`<em class="pkmax"><u>${val}</u><small>/${max}</small></em></span>`:""}</label>`;
+  const barCol=v=>"hsl("+Math.round(Math.min(v,180)/180*120)+",70%,52%)";
+  const sfld=(key,lab,val)=>`<label class="pkf sbx" style="--w:${Math.min(100,val/255*100)}%;--bc:${barCol(val)}"><span>${lab}</span><span class="pkv"><input type="number" inputmode="numeric" min="0" max="255" step="1" value="${val}" data-pk="${key}" data-max="255" aria-label="${lab}"><em class="pkmax"><u>${val}</u><small>/255</small></em></span><i class="sbar"></i><i class="sbtk" aria-hidden="true"></i></label>`;
   $("pdet").innerHTML=`
    <div class="pkh">${sprite(pkSprite(i),i>493?i:0)}<h2>${i>493?esc(S.texts.species[PK_FORM[i][0]]||"#"+PK_FORM[i][0])+` <small class="pkfm">(${esc(PK_FORM[i][1])})</small>`:esc(pkName(i))}</h2><div class="pkt">${tsel(0)}${tsel(1)}</div>
      ${pkMod(i)?'<span class="mod2">modificato</span>':""}<button class="pkz rst" id="pkRst">Resetta questo Pokémon</button></div>
    <div class="pkab pksec"><div><h3>ABILITÀ 1</h3>${asel(0)}</div><div><h3>ABILITÀ 2</h3>${asel(1)}</div></div>
-   <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}"${k==="other"?' disabled title="Prossimamente"':""}>${l}</button>`).join("")}</div>
-   <div class="pktabbody" role="tabpanel">${tab==="evo"?pkEvoHtml(i):tab==="tm"?pkTmHtml(i,r):tab==="learn"?pkLearnHtml(i):tab==="other"?'<p class="pnote">Nessuna altra impostazione disponibile per ora.</p>':`<h3 class="pks">STATISTICHE BASE <small id="pkTot">${tot}</small></h3>
-   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("s"+k,l,r[k],255)).join("")}</div>
-   <h3 class="pks pksec">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
-   <div class="pkgrid">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3)).join("")}</div>`}</div>`;
+   <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.filter(([k])=>k!=="other").map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}"${k==="other"?' disabled title="Prossimamente"':""}>${l}</button>`).join("")}</div>
+   <div class="pktabbody" role="tabpanel">${tab==="evo"?pkEvoHtml(i):tab==="tm"?pkTmHtml(i,r):tab==="learn"?pkLearnHtml(i):tab==="other"?'<p class="pnote">Nessuna altra impostazione disponibile per ora.</p>':`<h3 class="pks pkmain">STATISTICHE BASE <span class="pktot">Totale <b id="pkTot">${tot}</b></span></h3>
+   <div class="pkstwrap"><div class="pkgrid pkstat">${PK_STATS.map(([l,k])=>sfld("s"+k,l,r[k])).join("")}</div><div class="pkradar" id="pkRadar">${pkRadarHtml(r)}</div></div>
+   <h3 class="pks pksec pkminor">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
+   <div class="pkgrid pkstat pkev">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3," sbx")).join("")}</div>`}</div>`;
   const ip=document.querySelector("#pdet .evpick input");if(ip)ip.focus();
 }
 function pkSelect(i){S.pkSel=i;S.evEdit=null;renderPkList();renderPkDet()}
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
   S.view=v; const pk=v==="pk";
-  $("edT").hidden=pk; $("edP").hidden=!pk; document.querySelector("#v-ed .stats").hidden=pk; $("bProf").hidden=pk; if(pk)$("prof").hidden=true;
+  $("edT").hidden=pk; $("edP").hidden=!pk; document.querySelector("#v-ed .stats").hidden=pk;
   $("tTr").classList.toggle("on",!pk); $("tPk").classList.toggle("on",pk);
   $("tTr").toggleAttribute("aria-current",!pk); $("tPk").toggleAttribute("aria-current",pk);
   $("mTr").classList.toggle("on",!pk); $("mPk").classList.toggle("on",pk);
@@ -1712,7 +1758,8 @@ function renderDrawer(){
   $("dTable").innerHTML=e.length?`<tr><th>Allenatore</th><th>ID</th><th>Slot</th><th>Pokémon</th><th>HP iniziali</th><th>Stato</th></tr>`+e.map(x=>`<tr><td>${esc(x.t.name||"(senza nome)")}</td><td class="mono">${x.id}</td><td>${x.slot+1}</td><td>${esc(S.texts.species[x.m.species]||"")} Lv. ${x.m.level}</td><td>${x.hpShown}%</td><td>${statusName(x.st)}</td></tr>`).join(""):`<tr><td class="note">Nessuna condizione impostata.</td></tr>`;
   const D=S.trainers.filter(dataDirty);
   $("dData").innerHTML=D.length?`<tr><th>Allenatore</th><th>ID</th><th>Squadra</th><th>Doppio</th><th>File</th></tr>`+D.map(t=>`<tr><td>${esc(t.name||"(senza nome)")}</td><td class="mono">${t.id}</td><td>${t.mons.map(m=>esc(S.texts.species[m.species]||"?")+" Lv."+m.level).join(", ")}</td><td>${t.double?(t.paired?"in coppia":"da solo"):"no"}</td><td class="mono">${String(t.id).padStart(4,"0")}</td></tr>`).join(""):`<tr><td class="note">Nessun allenatore con dati modificati.</td></tr>`;
-  $("dChecks").innerHTML="";$("bIps").disabled=true;$("bRom").disabled=true;$("bData").disabled=true;$("dNote").textContent="";
+  $("dChecks").innerHTML="";$("bRom").disabled=true;$("bData").disabled=true;$("dNote").textContent="";
+  $("bLog").disabled=!hasChanges();
 }
 function generate(){
   const list=curList(),solo=soloIds(),out=[];
@@ -1755,8 +1802,8 @@ function generate(){
   }
   S.gen=okA?{list,solo,a:S.arm9}:null;
   $("dChecks").innerHTML=out.join("");
-  $("bIps").disabled=!okA||list.length>0||solo.length>0||S.useSyn;$("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);
-  $("dNote").textContent=(okA||(D.length&&okD))?"Scegli cosa salvare. La ROM patchata contiene tutto: codice (overlay sintetico di DSPRE, o ARM9 se manca la patch) e dati degli allenatori. La patch IPS non è disponibile quando ci sono condizioni (i dati stanno nella ROM). I file per DSPRE servono se preferisci modificare le cartelle estratte.":"Controllo non superato: non salvare nulla.";
+  $("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);
+  $("dNote").textContent=(okA||(D.length&&okD))?"Scegli cosa salvare. La ROM patchata contiene tutto: codice (overlay sintetico di DSPRE, o ARM9 se manca la patch) e dati degli allenatori. I file per DSPRE servono se preferisci modificare le cartelle estratte. Il changelog è un file di testo con l'elenco di tutte le modifiche.":"Controllo non superato: non salvare nulla.";
 }
 /* zip senza compressione */
 function zipMany(files){
@@ -1786,7 +1833,7 @@ const getDl=async()=>{try{return await claude.use("downloads")}catch(e){return n
 // versione locale/desktop (Chrome, Edge, Electron): finestra di Windows per scegliere nome e cartella. Va chiamata subito al clic, prima del lavoro lungo.
 async function askWhere(filename){
   if(typeof window.showSaveFilePicker!=="function"||await getDl())return null;
-  const ext=(filename.split(".").pop()||"").toLowerCase(),mime={zip:"application/zip",ips:"application/octet-stream",nds:"application/octet-stream"}[ext]||"application/octet-stream";
+  const ext=(filename.split(".").pop()||"").toLowerCase(),mime={zip:"application/zip",txt:"text/plain",ips:"application/octet-stream",nds:"application/octet-stream"}[ext]||"application/octet-stream";
   try{return await window.showSaveFilePicker({suggestedName:filename,types:[{description:"File "+ext.toUpperCase(),accept:{[mime]:["."+ext]}}]})}
   catch(e){return e&&e.name==="AbortError"?"cancel":null}
 }
@@ -1804,19 +1851,109 @@ async function save(filename,data,handle){
   try{const r=await dl.save({filename,data});toast(r.status==="saved"?"File salvato.":"File consegnato.")}
   catch(e){toast(e&&e.code==="declined"?"Salvataggio annullato.":"Salvataggio non riuscito: "+(e&&e.message||e))}
 }
-function ipsParts(list,solo,a){
-  const r=buildRegion(list,solo),recs=[[a+HOOK_OFF,r.blk]];
-  SITES.forEach((s,i)=>{const f=r.sites.find(x=>x[0]===i);recs.push([a+s.off,Uint8Array.from(f?blBytes(s.addr,f[1]):s.orig)])});
-  const parts=[new TextEncoder().encode("PATCH")];
-  for(const[off,b]of recs){if(off>0xFFFFFF||off===0x454F46)throw new Error("offset non supportato da IPS");parts.push(Uint8Array.from([off>>16,(off>>8)&255,off&255,b.length>>8,b.length&255]),b)}
-  parts.push(new TextEncoder().encode("EOF"));return parts;
-}
 const base=()=>S.name.replace(/\.[^.]+$/,"");
-async function saveIps(){
-  if(!S.gen)return;const hh=await askWhere("condizioni_allenatori_patch.zip");if(hh==="cancel"){toast("Salvataggio annullato.");return}const parts=ipsParts(S.gen.list,S.gen.solo,S.gen.a),len=parts.reduce((n,p)=>n+p.length,0);
-  const ips=new Uint8Array(len);let o=0;for(const p of parts){ips.set(p,o);o+=p.length}
-  const readme=new TextEncoder().encode("Patch IPS per Pokémon Platino (USA): HP e stato iniziali, lotta doppia da soli.\r\nApplicala alla stessa ROM che hai caricato nell'app (stesso file, stessa dimensione).\r\nPokémon con condizioni: "+S.gen.list.length+"\r\nAllenatori in doppio da soli: "+S.gen.solo.length+"\r\n");
-  await save("condizioni_allenatori_patch.zip",zipMany([["condizioni_allenatori.ips",ips],["LEGGIMI.txt",readme]]),hh);
+/* ---------- changelog: elenco leggibile di tutte le modifiche ---------- */
+const hasChanges=()=>S.trainers.some(nModTrainer)||(S.pk?pkDirty().length>0:false);
+function changelogText(){
+  const T=S.texts;
+  const sp=i=>T.species[i]||("#"+i),mv=i=>i?((T.moves&&T.moves[i])||"Mossa "+i):"—",it=i=>i?((T.items&&T.items[i])||"Strumento "+i):"nessuno",ab=i=>i?((T.abilities&&T.abilities[i])||"Abilità "+i):"nessuna";
+  const ty=v=>(TYPES[v]||["Tipo "+v])[0];
+  const mon=(s,f)=>sp(s)+((TR_FORMS[s]&&f&&TR_FORMS[s][f])?" ("+TR_FORMS[s][f]+")":"");
+  const now=new Date(),pad=n=>String(n).padStart(2,"0");
+  const W=64,BAR="═".repeat(W),LINE="─".repeat(W);
+  const I1="   ",I2="      ",I3="         ";
+  const row=(ind,lab,a,b)=>ind+lab.padEnd(22)+(b===undefined?a:a+"  →  "+b);
+  const list=(ind,lab,items,sign)=>{const o=[ind+lab];items.forEach(x=>o.push(ind+"  "+sign+" "+x));return o};
+  const out=[],sum=[];
+  // ---------- allenatori
+  const tr=S.trainers.filter(vanDiff).sort((a,b)=>a.id-b.id),tl=[];let slotN=0;
+  for(const t of tr){
+    const v=S.vanilla&&S.vanilla.get(t.id),o=JSON.parse(v||t.snap0),bm=o[0],ln=[];
+    const n=Math.max(bm.length,t.mons.length);
+    for(let k=0;k<n;k++){
+      const a=bm[k],b=t.mons[k];
+      if(!a){ln.push(I1+"Slot "+(k+1)+" · "+mon(b.species,b.form)+"  [NUOVO]",row(I2,"Livello",String(b.level)));slotN++;continue}
+      if(!b){ln.push(I1+"Slot "+(k+1)+" · "+mon(a[0],a[1])+"  [RIMOSSO]");slotN++;continue}
+      const c=[];
+      if(a[0]!==b.species||a[1]!==b.form)c.push(row(I2,"Specie",mon(a[0],a[1]),mon(b.species,b.form)));
+      if(a[2]!==b.level)c.push(row(I2,"Livello",String(a[2]),String(b.level)));
+      if(a[3]!==b.item)c.push(row(I2,"Strumento",it(a[3]),it(b.item)));
+      const ma=a[4]==="d"?defaultMoves({species:a[0],form:a[1],level:a[2]}):a[4],mb=b.def?defaultMoves(b):b.moves;
+      if(ma.join()!==mb.join()){const A=ma.filter(Boolean),B=mb.filter(Boolean),ad=B.filter(x=>!A.includes(x)),rm=A.filter(x=>!B.includes(x));
+        if(ad.length||rm.length){c.push(I2+"Mosse"+(b.def?" (ora quelle di default)":""));rm.forEach(x=>c.push(I3+"− "+mv(x)));ad.forEach(x=>c.push(I3+"+ "+mv(x)))}
+        else c.push(row(I2,"Mosse","ordine modificato"))}
+      if(a[5]!==b.iv)c.push(row(I2,"IV",String(a[5]),String(b.iv)));
+      if(c.length){ln.push(I1+"Slot "+(k+1)+" · "+mon(b.species,b.form),...c);slotN++}
+    }
+    if(o[1].join()!==t.items.join())ln.push(I1+"Strumenti dell'allenatore",row(I2,"Prima",o[1].filter(Boolean).map(it).join(", ")||"nessuno"),row(I2,"Ora",t.items.filter(Boolean).map(it).join(", ")||"nessuno"));
+    if(!!o[2]!==!!t.double)ln.push(row(I1,"Formato",o[2]?"doppio":"singolo",t.double?"doppio":"singolo"));
+    if(ln.length)tl.push("■ "+(t.name||"(senza nome)")+" — "+t.cls+"  (ID "+t.id+")",...ln,"");
+  }
+  if(tl.length){out.push(BAR,"  ALLENATORI  ·  "+tr.length+" modificat"+(tr.length===1?"o":"i"),BAR,"",...tl);sum.push(["Allenatori modificati",tr.length],["Pokémon cambiati negli allenatori",slotN])}
+  // ---------- condizioni
+  const en=entries();
+  if(en.length){
+    const byT=new Map();for(const e of en){if(!byT.has(e.id))byT.set(e.id,[]);byT.get(e.id).push(e)}
+    out.push(BAR,"  CONDIZIONI DEI POKÉMON  ·  "+en.length,BAR,"");
+    for(const[id,l]of [...byT].sort((a,b)=>a[0]-b[0])){
+      out.push("■ "+(l[0].t.name||"(senza nome)")+"  (ID "+id+")");
+      for(const e of l){const c=[];if(e.hp)c.push("HP "+e.hp+"%");if(e.st)c.push(statusName(e.st));if(e.sh)c.push("shiny");
+        out.push(I1+("Slot "+(e.slot+1)+" · "+mon(e.m.species,e.m.form)).padEnd(34)+c.join("  ·  "))}
+      out.push("");
+    }
+    sum.push(["Pokémon con condizioni",en.length]);
+  }
+  // ---------- Pokémon
+  const EVN=["HP","ATT","DIF","VEL","ATT. SP.","DIF. SP."];
+  const evoLines=b=>{const o=[];for(let k=0;k<7;k++){const m=u16(b,6*k),p=u16(b,6*k+2),t=u16(b,6*k+4);if(m)o.push(sp(t)+"  ["+(evoArrowLab(m,p)||(EVO_M[m]||["Metodo "+m])[0])+"]")}return o.length?o:["nessuna"]};
+  const GEN=v=>v===255?"senza genere":v===254?"solo femmina":v===0?"solo maschio":"soglia "+v+" ("+(Math.round((254-v)/254*1000)/10)+"% maschio)";
+  const GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"],EGG=["—","Mostro","Acqua 1","Coleottero","Volante","Campo","Folletto","Pianta","Umanoide","Acqua 3","Minerale","Amorfo","Acqua 2","Ditto","Drago","Non scova"];
+  const pl=[],pd=S.pk?pkDirty():[];
+  for(const i of pd){
+    const r=S.pk[i],b=(S.pkV&&S.pkV[i])||S.pk0[i],ln=[];
+    // statistiche base
+    const st=PK_STATS.filter(([,k])=>r[k]!==b[k]);
+    if(st.length){const bt=PK_STATS.reduce((a,[,k])=>a+b[k],0),rt=PK_STATS.reduce((a,[,k])=>a+r[k],0);
+      ln.push(I1+"Statistiche base");st.forEach(([nm,k])=>ln.push(row(I2,nm,String(b[k]),String(r[k]))));ln.push(row(I2,"Totale",String(bt),String(rt)))}
+    // tipi, abilità, EV
+    if(r[6]!==b[6]||r[7]!==b[7])ln.push(row(I1,"Tipi",ty(b[6])+(b[7]!==b[6]?" / "+ty(b[7]):""),ty(r[6])+(r[7]!==r[6]?" / "+ty(r[7]):"")));
+    if(r[22]!==b[22]||r[23]!==b[23]){ln.push(I1+"Abilità");
+      for(let k=0;k<2;k++)if(r[22+k]!==b[22+k])ln.push(row(I2,"Abilità "+(k+1),ab(b[22+k]),ab(r[22+k])))}
+    const ev=[];for(let k=0;k<6;k++)if(pkEv(r,k)!==pkEv(b,k))ev.push(row(I2,EVN[k],String(pkEv(b,k)),String(pkEv(r,k))));
+    if(ev.length)ln.push(I1+"EV ottenuti",...ev);
+    // altri dati
+    const misc=[[8,"Tasso di cattura",x=>x],[9,"Esperienza base",x=>x],[16,"Rapporto di genere",GEN],[17,"Cicli di schiusa",x=>x],[18,"Amicizia base",x=>x],[19,"Crescita",x=>GROW[x]||x],[20,"Gruppo uova 1",x=>EGG[x]||x],[21,"Gruppo uova 2",x=>EGG[x]||x],[24,"Fuga (Parco Giochi)",x=>x],[25,"Colore / flip sprite",x=>x]];
+    const mo=[];for(const[k,nm,f]of misc)if(r[k]!==b[k])mo.push(row(I2,nm,String(f(b[k])),String(f(r[k]))));
+    for(const k of [12,14])if(u16(r,k)!==u16(b,k))mo.push(row(I2,"Strumento "+(k===12?"comune":"raro"),it(u16(b,k)),it(u16(r,k))));
+    const known=new Set([...Array(26).keys()]);for(let k=28;k<=40;k++)known.add(k);
+    for(let k=0;k<r.length;k++)if(!known.has(k)&&r[k]!==b[k])mo.push(row(I2,"Byte "+k,String(b[k]),String(r[k])));
+    if(mo.length)ln.push(I1+"Altri dati",...mo);
+    // TM/HM
+    if(S.tm){const ad=[],rm=[];for(let n=0;n<100;n++){const x=tmHas(b,n),y=tmHas(r,n),l=tmLabel(n)+"  "+pkTmMoveName(n);if(!x&&y)ad.push(l);if(x&&!y)rm.push(l)}
+      if(ad.length||rm.length){ln.push(I1+"TM / HM");rm.forEach(x=>ln.push(I2+"− "+x));ad.forEach(x=>ln.push(I2+"+ "+x))}}
+    // evoluzioni
+    if(S.evo&&S.evo[i]){const eb=(S.evoV&&S.evoV[i])||S.evo0[i];
+      if(!pkSame(S.evo[i],eb)){ln.push(I1+"Evoluzioni");evoLines(eb).forEach((x,k)=>ln.push((k?I3+"   ":I2+"Prima  ")+x));evoLines(S.evo[i]).forEach((x,k)=>ln.push((k?I3+"   ":I2+"Ora    ")+x))}}
+    // learnset
+    if(S.learn&&S.learn[i]){const lb=(S.learnV&&S.learnV[i])||S.learn0[i],k=x=>x[0]+":"+x[1],kb=new Set(lb.map(k)),kr=new Set(S.learn[i].map(k)),f=x=>("Liv. "+x[0]).padEnd(8)+mv(x[1]);
+      const ad=S.learn[i].filter(x=>!kb.has(k(x))).map(f),rm=lb.filter(x=>!kr.has(k(x))).map(f);
+      if(ad.length||rm.length){ln.push(I1+"Mosse per livello");rm.forEach(x=>ln.push(I2+"− "+x));ad.forEach(x=>ln.push(I2+"+ "+x))}
+      else if(!learnSame(lb,S.learn[i]))ln.push(row(I1,"Mosse per livello","ordine modificato"))}
+    if(ln.length)pl.push("■ "+pkName(i)+"  (ID "+i+")",...ln,"");
+  }
+  if(pl.length){out.push(BAR,"  POKÉMON  ·  "+pd.length+" modificat"+(pd.length===1?"o":"i"),BAR,"",...pl);sum.push(["Pokémon modificati",pd.length])}
+  // ---------- intestazione
+  const head=[BAR,"  CHANGELOG  ·  "+(S.name||"ROM"),BAR,
+    "  Generato il "+pad(now.getDate())+"/"+pad(now.getMonth()+1)+"/"+now.getFullYear()+" alle "+pad(now.getHours())+":"+pad(now.getMinutes()),
+    "  Confronto con: "+(S.vanilla?"dati originali di Pokémon Platino":"la ROM caricata (dati originali non disponibili)"),""];
+  if(sum.length){head.push("RIEPILOGO",LINE);sum.forEach(([l,n])=>head.push("  "+l.padEnd(36,".")+" "+n));head.push("")}
+  else head.push("Nessuna modifica rispetto all'originale.","");
+  return head.concat(out).join("\r\n").replace(/(\r\n){3,}/g,"\r\n\r\n").trimEnd()+"\r\n";
+}
+async function saveLog(){
+  if(!hasChanges()){toast("Nessuna modifica da elencare.");return}
+  const hh=await askWhere(base()+"_changelog.txt");if(hh==="cancel"){toast("Salvataggio annullato.");return}
+  await save(base()+"_changelog.txt",new TextEncoder().encode("﻿"+changelogText()),hh);
 }
 async function saveRom(){
   if(!S.gen)return;const hh=await askWhere(base()+"_patched.zip");if(hh==="cancel"){toast("Salvataggio annullato.");return}
@@ -1835,28 +1972,6 @@ async function saveData(){
   files.push(["LEGGIMI.txt",readme]);
   await save("allenatori_modificati.zip",zipMany(files),hh);
 }
-
-/* ---------- profili ---------- */
-function profileObj(){return{app:"platino-trainer-conditions",version:2,game:"CPUE",entries:entries().map(e=>({id:e.id,slot:e.slot,hp:e.hpShown,status:e.st,shiny:e.sh?1:0})),
-  trainers:S.trainers.filter(dataDirty).map(t=>({id:t.id,double:t.double,items:t.items,mons:t.mons.map(m=>({species:m.species,form:m.form,level:m.level,item:m.item,def:!!m.def,moves:m.moves,iv:m.iv,seal:m.seal}))}))}}
-function applyProfile(p){
-  if(!p||p.app!=="platino-trainer-conditions"||!Array.isArray(p.entries))throw new Error("file non valido");
-  S.trainers.forEach(resetTrainer);
-  let skip=0;
-  for(const d of (p.trainers||[])){
-    const t=S.trainers.find(x=>x.id===d.id);if(!t||!Array.isArray(d.mons)||!d.mons.length||d.mons.length>6){skip++;continue}
-    t.mons=d.mons.map(m=>({species:m.species|0,form:m.form|0,level:m.level|0,item:m.item|0,moves:[0,1,2,3].map(k=>(m.moves&&m.moves[k])|0),def:m.def===undefined?![0,1,2,3].some(k=>(m.moves&&m.moves[k])|0):!!m.def,iv:m.iv|0,seal:m.seal|0}));
-    t.items=[0,1,2,3].map(k=>(d.items&&d.items[k])|0); if(!t.paired)t.double=!!d.double;
-  }
-  S.cfg=new Map();
-  for(const e of p.entries){const t=S.trainers.find(x=>x.id===e.id);if(!t||e.slot>=t.mons.length){skip++;continue}
-    const c={hp:Math.min(100,Math.max(1,e.hp|0))||100,st:e.status|0,sh:e.shiny?1:0};if(isMod(c)){S.cfg.set(key(e.id,e.slot),c)}}
-  if(usedBytes()>REGION){S.cfg=new Map();skip+=1;toast("Il profilo non entra nello spazio disponibile: condizioni non caricate.")}
-  S.gen=null;renderList();renderDet();stats();renderDrawer();
-  toast(skip?"Profilo caricato, "+skip+" voci ignorate.":"Profilo caricato.");
-}
-function profs(){try{return JSON.parse(localStorage.getItem("ptc-profiles")||"{}")}catch(e){return{}}}
-function refreshProfiles(){const P=profs(),k=Object.keys(P);$("pSel").innerHTML=k.length?k.map(n=>`<option>${esc(n)}</option>`).join(""):'<option value="">Nessun profilo salvato</option>'}
 
 /* ---------- eventi ---------- */
 $("pick").onclick=()=>$("file").click();
@@ -1897,7 +2012,26 @@ $("pitems").onclick=e=>{const b=e.target.closest(".it");if(b)pkSelect(+b.dataset
   $("pq").addEventListener("focus",open);$("psw").addEventListener("click",open);
   $("pitems").addEventListener("click",e=>{if(e.target.closest(".it")){close();scrollTo(0,0)}});
   $("pq").addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("pq").blur()}})})();
-function pkRefresh(full){renderPkList();if(full)renderPkDet();else{const t=$("pkTot");if(t)t.textContent=PK_STATS.reduce((a,[,k])=>a+S.pk[S.pkSel][k],0);const m=document.querySelector("#pdet .mod2"),mod=pkMod(S.pkSel);if(!!m!==mod)renderPkDet()}}
+function pkRadarHtml(r){
+  const ord=[["HP",0,160],["ATT",1,160],["DIF",2,160],["VEL",3,160],["DIF. SP.",5,160],["ATT. SP.",4,160]],C=120,R=78,n=6;
+  const pt=(i,f)=>{const a=-Math.PI/2+i*2*Math.PI/n;return [C+Math.cos(a)*R*f,C+Math.sin(a)*R*f]};
+  const ring=f=>ord.map((_,i)=>pt(i,f).map(x=>x.toFixed(1)).join(",")).join(" ");
+  const poly=ord.map(([,k,M],i)=>pt(i,Math.min(1,r[k]/M)).map(x=>x.toFixed(1)).join(",")).join(" ");
+  const ax=ord.map((_,i)=>{const [x,y]=pt(i,1);return `<line x1="${C}" y1="${C}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}"/>`}).join("");
+  const lb=ord.map(([l],i)=>{const [x,y]=pt(i,1.3),an=Math.abs(x-C)<4?"middle":x>C?"start":"end";
+    return `<text x="${x.toFixed(1)}" y="${(y+3).toFixed(1)}" text-anchor="${an}" class="rl">${l}</text>`}).join("");
+  return `<svg viewBox="0 12 240 216" role="img" aria-label="Grafico statistiche base"><g class="rg"><polygon points="${ring(1)}"/><polygon points="${ring(.5)}"/>${ax}</g><polygon class="rp" points="${poly}"/>${ord.map(([,k,M],i)=>{const [x,y]=pt(i,Math.min(1,r[k]/M));return `<circle class="rd" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5"/>`}).join("")}${lb}</svg>`}
+function pkRefresh(full){renderPkList();if(full)renderPkDet();else{const t=$("pkTot");if(t)t.textContent=PK_STATS.reduce((a,[,k])=>a+S.pk[S.pkSel][k],0);PK_STATS.forEach(([,k])=>{const e=document.querySelector(`#pdet .sbx input[data-pk="s${k}"]`);if(e){const v=S.pk[S.pkSel][k],l=e.closest(".sbx");l.style.setProperty("--w",Math.min(100,v/255*100)+"%");l.style.setProperty("--bc","hsl("+Math.round(Math.min(v,180)/180*120)+",70%,52%)")}});const rd=$("pkRadar");if(rd)rd.innerHTML=pkRadarHtml(S.pk[S.pkSel]);const m=document.querySelector("#pdet .mod2"),mod=pkMod(S.pkSel);if(!!m!==mod){const ae=document.activeElement,k=ae&&ae.dataset&&ae.dataset.pk&&ae.tagName==="INPUT"?ae.dataset.pk:null;renderPkDet();if(k){const n=document.querySelector(`#pdet input[data-pk="${k}"]`);if(n){n.focus();try{n.setSelectionRange(n.value.length,n.value.length)}catch(_){}}}}}}
+$("pdet").addEventListener("pointerdown",e=>{const tk=e.target.closest&&e.target.closest(".sbtk");if(!tk||e.button>0)return;e.preventDefault();
+  const key=tk.parentElement.querySelector("input").dataset.pk;
+  const get=()=>document.querySelector(`#pdet input[data-pk="${key}"]`);
+  const set=ev=>{const inp=get();if(!inp)return;const lab=inp.closest(".sbx"),r=lab.getBoundingClientRect();
+    const v=Math.round(Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width))*255);lab.classList.add("sbdrag");
+    inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));const u=lab.querySelector(".pkv u");if(u)u.textContent=v};
+  set(e);
+  const mv=ev=>set(ev),up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);const l=get();if(l)l.closest(".sbx").classList.remove("sbdrag")};
+  addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
+["input","focusin"].forEach(t=>$("pdet").addEventListener(t,e=>{const u=e.target.closest&&e.target.closest(".pkv")?.querySelector("u");if(u)u.textContent=e.target.value}));
 $("pdet").addEventListener("input",e=>{
   const el=e.target; if(!el.dataset||!el.dataset.pk||el.tagName!=="INPUT")return;
   if(el.classList.contains("cmb")){if((!e.inputType||e.inputType==="insertReplacementText")&&S.rev.abilities.has(el.value.trim().toLowerCase()))el.dispatchEvent(new Event("change",{bubbles:true}));return}
@@ -2087,15 +2221,8 @@ $("det").addEventListener("keydown",e=>{const bar=e.target.closest&&e.target.clo
   const cur=+bar.getAttribute("aria-valuenow"),st=e.shiftKey?10:1;let v=null;
   if(e.key==="ArrowRight"||e.key==="ArrowUp")v=cur+st;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")v=cur-st;else if(e.key==="Home")v=1;else if(e.key==="End")v=100;
   if(v===null)return;e.preventDefault();v=Math.min(100,Math.max(1,v));hpPaint(bar,v);hpCommit(bar,v)});
-$("bProf").onclick=()=>{$("prof").hidden=!$("prof").hidden};
-$("pSave").onclick=()=>{const n=$("pname").value.trim();if(!n){toast("Scrivi un nome per il profilo.");return}const P=profs();P[n]=profileObj();try{localStorage.setItem("ptc-profiles",JSON.stringify(P));refreshProfiles();toast("Profilo salvato nel browser.")}catch(e){toast("Il browser non permette di salvare i profili. Usa Esporta JSON.")}};
-$("pLoad").onclick=()=>{const P=profs(),n=$("pSel").value;if(P[n])applyProfile(P[n]);else toast("Nessun profilo da caricare.")};
-$("pExp").onclick=()=>save("profilo_condizioni.json",JSON.stringify(profileObj(),null,2));
-$("pImp").onclick=()=>$("pFile").click();
-$("pFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{applyProfile(JSON.parse(await f.text()))}catch(err){toast("Profilo non valido: "+err.message)}e.target.value=""};
-$("pReset").onclick=()=>{S.trainers.forEach(resetTrainer);S.cfg=new Map();S.gen=null;renderList();renderDet();stats();renderDrawer();toast("Tutte le modifiche sono state azzerate.")};
 $("bPatch").onclick=()=>{const d=$("drawer");d.hidden=!d.hidden;if(!d.hidden){setStep(3);renderDrawer();d.scrollIntoView({behavior:"smooth",block:"nearest"})}else setStep(2)};
-$("bGen").onclick=generate;$("bIps").onclick=saveIps;$("bRom").onclick=saveRom;$("bData").onclick=saveData;
+$("bGen").onclick=generate;$("bRom").onclick=saveRom;$("bData").onclick=saveData;$("bLog").onclick=saveLog;
 setStep(1);
 /* fallback per i browser senza :open: segue l'apertura del menu a mano */
 if(!(window.CSS&&CSS.supports&&CSS.supports("selector(:open)"))){
