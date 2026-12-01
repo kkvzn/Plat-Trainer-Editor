@@ -550,6 +550,135 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .tmadd{flex-direction:column;align-items:stretch}
   .tmadd .cw{flex:none;min-width:0}
 }
+
+/* Allineamento delle sezioni Pokémon su mobile: Evoluzioni, TM/HM e Learnset seguono il sistema visivo di Statistiche */
+@media(max-width:680px){
+  #edP .pks,
+  #edP .pks.pkmain,
+  #edP .pks.pkminor{
+    display:flex;
+    align-items:center;
+    gap:8px;
+    margin:0 0 12px;
+    color:#fff;
+    font:700 18px/1.2 var(--font-b);
+    letter-spacing:0;
+  }
+  #edP .pks small{font:400 13px var(--font-b);opacity:.55}
+  #edP .pksec{margin-top:24px}
+
+  /* contenitori e spaziature uniformi */
+  #edP .pkevo,
+  #edP .pktm{display:grid;gap:12px;min-width:0}
+  #edP .evtop{gap:10px;margin:0 0 12px}
+  #edP .evlist{gap:10px;margin:0 0 12px}
+  #edP .evrow,
+  #edP .evrow.hasrd{
+    padding:14px;
+    padding-top:48px;
+    gap:10px;
+    background:#18181b;
+    border:1px solid rgba(223,223,223,.2);
+    border-radius:14px;
+  }
+  #edP .evrow .evx{top:8px;right:8px}
+  #edP .evs{gap:10px}
+  #edP .evcs{gap:8px}
+  #edP .evc{height:42px;border-radius:12px;padding:0 10px}
+  #edP .evc>span:first-child{font-size:11px}
+  #edP .evc select,#edP .evc input{font-size:15px}
+
+  /* input e controlli con la stessa altezza dei campi Statistiche */
+  #edP .evr{
+    grid-template-columns:minmax(0,1fr) auto;
+    gap:10px;
+    padding:14px;
+    background:#18181b;
+    border:1px solid rgba(223,223,223,.2);
+    border-radius:14px;
+  }
+  #edP .evr>.evf:first-child{grid-column:1}
+  #edP .evr>.evf:not(:first-child){grid-column:1/-1}
+  #edP .evr .evx{grid-column:2;grid-row:1;align-self:end}
+  #edP .evr select,#edP .evr input[type=number],#edP .evr input.cmb,
+  #edP .lsr input.cmb,#edP .tmadd .cmb{
+    height:42px;
+    border-radius:12px;
+    background-color:#18181b;
+    border:1px solid rgba(223,223,223,.2);
+    color:#fff;
+    font:500 14px var(--font-b);
+  }
+  #edP .evf>span:first-child{font:600 12px var(--font-b);color:#dfdfdf;opacity:.55}
+
+  /* TM/HM: griglia e chip con superfici, bordi e raggi coerenti */
+  #edP .pktm h4{
+    margin:8px 0 0;
+    font:700 14px/1.2 var(--font-b);
+    color:#dfdfdf;
+  }
+  #edP .tmg{grid-template-columns:1fr;gap:8px;max-width:none}
+  #edP .tmg.miss{max-height:260px;padding:0 3px 0 0;margin:0}
+  #edP .tmg.miss+h4{margin-top:8px}
+  #edP .tmc{
+    min-height:42px;
+    padding:8px 12px;
+    gap:9px;
+    border:1px solid rgba(223,223,223,.2);
+    border-left:3px solid var(--tc);
+    border-radius:12px;
+    background:#18181b;
+    font:500 13px var(--font-b);
+  }
+  #edP .tmc b{font-size:11px}
+  #edP .tmadd{display:flex;flex-direction:column;align-items:stretch;gap:10px;margin:0;max-width:none}
+  #edP .tmadd .cw{flex:none;min-width:0;width:100%}
+  #edP .pkline{padding:10px 12px;border:1px solid rgba(223,223,223,.2);border-radius:12px;background:#18181b}
+
+  /* Learnset: ogni riga diventa una card compatta come i campi delle Statistiche */
+  #edP .evl.lsl2{gap:8px;margin:0 0 2px}
+  #edP .lsr{
+    grid-template-columns:76px minmax(0,1fr) 34px;
+    gap:8px;
+    align-items:center;
+    padding:10px;
+    background:#18181b;
+    border:1px solid rgba(223,223,223,.2);
+    border-radius:14px;
+  }
+  #edP .lsr .pkf{
+    height:42px;
+    min-width:0;
+    padding:0 10px;
+    gap:6px;
+    border:1px solid rgba(223,223,223,.2);
+    border-radius:12px;
+    background:#212428;
+  }
+  #edP .lsr .pkf span{font-size:11px}
+  #edP .lsr .pkf input{font:600 16px var(--font-b);text-align:left}
+  #edP .lsr .evf{min-width:0;gap:0}
+  #edP .lsr .evf .cw{width:100%;min-width:0}
+  #edP .lsr .evf .cmb{
+    width:100%;
+    min-width:0;
+    height:42px;
+    padding:0 28px 0 10px;
+    border:1px solid rgba(223,223,223,.2);
+    border-radius:12px;
+    background-color:#212428;
+    font:500 13px var(--font-b);
+  }
+  #edP .lsr .evx{
+    position:static;
+    width:34px;
+    height:34px;
+    padding:0;
+    border-radius:10px;
+    font-size:18px;
+  }
+}
+
 /* Box statistiche base / EV yield: stessa dimensione dei box del Learnset */
 .pkgrid .pkf{height:42px;padding:0 12px;border-radius:12px;gap:8px}
 .pkgrid .pkf span{font-size:14px}
