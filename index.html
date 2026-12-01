@@ -99,8 +99,6 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .tab:hover:not(:disabled):not(.on){background:var(--panel2)}
 .tab.on{background:var(--accent);color:var(--accent-fg);font-weight:600}
 .tab:disabled{opacity:.55;cursor:default}
-.stats{display:flex;gap:6px 22px;flex-wrap:wrap;margin-bottom:14px;color:var(--mute);font-size:12.5px}
-.stats span b{color:var(--fg);font:600 14px var(--font-d);font-variant-numeric:tabular-nums;margin-right:4px}
 
 /* editor */
 .ed{display:grid;grid-template-columns:340px minmax(0,1fr);gap:16px;align-items:start}
@@ -292,7 +290,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   #v-load .drop{padding:24px 8px;border:1px dashed rgba(223,223,223,.7);border-radius:12px;background:rgba(22,26,34,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
   #v-load .drop h1{font:500 24px/normal var(--font-d);color:#dfdfdf;margin:0 0 20px}
   #v-load .drop p{font:400 16px/normal var(--font-d);color:#dfdfdf;opacity:.5;max-width:none;margin:0 0 20px}
-  #v-load #pick{position:relative;font:700 13.27px/normal var(--font-d);color:#dfdfdf;padding:5.5px 12px;border-radius:9px;background:linear-gradient(103deg,#46288F 6.3%,#5536A1 50.5%,#2A165B 96.4%)}
+  #v-load #pick{position:relative}
   #v-load #pick::after{content:"";position:absolute;inset:-9px -6px}
   #v-load .req{padding:24px 8px;border:1px solid rgba(223,223,223,.3);border-radius:21px;background:rgba(22,26,34,.9);-webkit-backdrop-filter:none;backdrop-filter:none}
   #v-load .req h2{font:500 20px/normal var(--font-d);color:#dfdfdf;text-align:center;margin:0 0 20px}
@@ -326,8 +324,6 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .mn.on::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:#8b5cf6}
   /* barra superiore: niente schede (si naviga dalla barra in basso), solo riepilogo */
   header.top .tabs{display:none!important}
-  #v-ed .stats{flex-wrap:nowrap;overflow-x:auto;gap:18px;white-space:nowrap;scrollbar-width:none;margin-bottom:14px}
-  #v-ed .stats::-webkit-scrollbar{display:none}
   /* ricerca ed elenco a comparsa */
   #v-ed .ed{gap:12px}
   #v-ed .list{background:none;border:0;min-height:0;max-height:none;overflow:visible;position:static}
@@ -625,6 +621,11 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   #v-ed .list{position:sticky;top:76px}
   #v-ed .list .items{max-height:calc(100vh - 230px)}
 }
+/* barra degli HP in stile Pokémon Platino: bordo scuro, binario chiaro, riempimento a due toni */
+.hprow .hpbar,#v-ed .hprow .hpbar{box-sizing:border-box;height:16px;margin:0 4px 0 34px;border:2px solid #3b4254;border-radius:3px;background:linear-gradient(#fbfbfd 0 50%,#dcdde4 50%);box-shadow:inset 0 0 0 1px #f4f4f8,0 1px 0 rgba(0,0,0,.35)}
+.hprow .hpbar i,#v-ed .hprow .hpbar i{border-radius:1px 0 0 1px;box-shadow:inset 0 -1px 0 rgba(0,0,0,.18)}
+.hprow .hpbar::before{content:"HP";pointer-events:none;position:absolute;left:-34px;top:50%;transform:translateY(-50%);font:700 12px/1 var(--font-b);letter-spacing:.5px;color:#e9ebf2;text-shadow:1px 1px 0 #20232e}
+.hprow .hpbar .thumb{height:24px;margin-top:-12px;width:5px;border-radius:2px;box-shadow:0 0 0 2px #12151d}
 </style>
 
 <div class="wrap">
@@ -671,13 +672,6 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 
 <!-- STEP 2 -->
 <section id="v-ed" hidden>
-  <div class="stats" aria-label="Riepilogo">
-    <span><b id="sT">0</b>Allenatori</span>
-    <span><b id="sP">0</b>Pokémon</span>
-    <span><b id="sCT">0</b>Allenatori modificati</span>
-    <span><b id="sCP">0</b>Pokémon modificati</span>
-    <span><b id="sCap">0</b>Codice aggiunto (byte)</span>
-  </div>
   <div class="ed" id="edT">
     <div class="card list">
       <div class="filters">
@@ -1134,17 +1128,11 @@ function openEditor(){
   $("v-load").hidden=true;$("v-ed").hidden=false;$("hAgain").hidden=false;$("bPatch").hidden=false;setStep(2);scrollTo(0,0);
   const cls=[...new Map(S.trainers.map(t=>[t.clsId,t.cls])).entries()].sort((a,b)=>a[1].localeCompare(b[1],"it"));
   $("fc").innerHTML='<option value="">Tutte le classi</option>'+cls.map(([i,n])=>`<option value="${i}">${esc(n)}</option>`).join("");
-  $("sT").textContent=S.trainers.length;$("sP").textContent=S.trainers.reduce((a,t)=>a+t.mons.length,0);
-  renderList();stats();
+  renderList();
   if(!S.sel)select(S.trainers[0].id);
   setView(S.view||"tr");
 }
-function stats(){
-  $("sT").textContent=S.trainers.length;$("sP").textContent=S.trainers.reduce((a,t)=>a+t.mons.length,0);
-  $("sCT").textContent=S.trainers.filter(nModTrainer).length;
-  $("sCP").textContent=entries().length;
-  const u=usedBytes();$("sCap").textContent=S.useSyn?String(u):(u>REGION?"—":u)+"/"+REGION;
-}
+function stats(){}
 /* ---------- posizione degli allenatori (Platino USA): personaggi con script 3000-4999 nei file evento delle mappe ---------- */
 /* ID allenatore = script - 2999. Mappa -> luogo: tabella header nell'ARM9 (0xE601C, 593 record da 24 byte; ID file eventi a +16, nome luogo a +18). */
 function readTrainerLocs(rom,fs,arm9,names){
@@ -1218,7 +1206,7 @@ function sprite(sp,form){
   if(sp<1||sp>493)return `<div class="spr none">#${sp}</div>`;
   const c=(sp-1)%24,r=Math.floor((sp-1)/24);return `<div class="spr" style="background-position:-${c*80}px -${r*80}px" role="img" aria-label="Sprite specie ${sp}"></div>`;
 }
-const hpColor=p=>p>50?"var(--ok)":p>20?"var(--par)":"var(--bad)";
+const hpColor=p=>p>50?"linear-gradient(#80f8b0 0 50%,#18c060 50%)":p>20?"linear-gradient(#f8f078 0 50%,#d8a810 50%)":"linear-gradient(#f89880 0 50%,#c83c3c 50%)"; /* verde / giallo / rosso come nella barra degli HP di Platino */
 const TYPES={0:["Normale","#A8A77A"],1:["Lotta","#C22E28"],2:["Volante","#A98FF3"],3:["Veleno","#A33EA1"],4:["Terra","#E2BF65"],5:["Roccia","#B6A136"],6:["Coleott","#A6B91A"],7:["Spettro","#735797"],8:["Acciaio","#B7B7CE"],9:["???","#68A090"],10:["Fuoco","#EE8130"],11:["Acqua","#6390F0"],12:["Erba","#7AC74C"],13:["Elettro","#F7D02C"],14:["Psico","#F95587"],15:["Ghiaccio","#96D9D6"],16:["Drago","#6F35FC"],17:["Buio","#705746"]};
 const typeBadge=mv=>{const ty=S.mtype&&mv?TYPES[S.mtype[mv]]:null;return ty?`<span class="tb" style="--tc:${ty[1]}" title="Tipo: ${ty[0]}">${ty[0]}</span>`:""};
 const PH={species:"Inserisci specie",items:"Inserisci strumento",moves:"Inserisci mossa"};
@@ -1578,7 +1566,7 @@ function pkSelect(i){S.pkSel=i;S.evEdit=null;renderPkList();renderPkDet()}
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
   S.view=v; const pk=v==="pk";
-  $("edT").hidden=pk; $("edP").hidden=!pk; document.querySelector("#v-ed .stats").hidden=pk;
+  $("edT").hidden=pk; $("edP").hidden=!pk;
   $("tTr").classList.toggle("on",!pk); $("tPk").classList.toggle("on",pk);
   $("tTr").toggleAttribute("aria-current",!pk); $("tPk").toggleAttribute("aria-current",pk);
   $("mTr").classList.toggle("on",!pk); $("mPk").classList.toggle("on",pk);
@@ -1767,10 +1755,10 @@ function renderDrawer(){
   const e=entries(),solo=soloIds(),u=usedBytes();
   $("dCount").textContent=e.length;$("dSolo").textContent=solo.length;$("dCap").textContent=S.useSyn?(u?u+" byte (overlay)":"nessuno"):(u>REGION?"troppi":u)+" / "+REGION;$("dBar").style.width=S.useSyn?(u?"3%":"0%"):Math.min(100,u/REGION*100)+"%";
   $("dTable").innerHTML=e.length?`<tr><th>Allenatore</th><th>ID</th><th>Slot</th><th>Pokémon</th><th>HP iniziali</th><th>Stato</th></tr>`+e.map(x=>`<tr><td>${esc(x.t.name||"(senza nome)")}</td><td class="mono">${x.id}</td><td>${x.slot+1}</td><td>${esc(S.texts.species[x.m.species]||"")} Lv. ${x.m.level}</td><td>${x.hpShown}%</td><td>${statusName(x.st)}</td></tr>`).join(""):`<tr><td class="note">Nessuna condizione impostata.</td></tr>`;
-  const D=S.trainers.filter(dataDirty);
+  const D=S.trainers.filter(vanDiff);
   $("dData").innerHTML=D.length?`<tr><th>Allenatore</th><th>ID</th><th>Squadra</th><th>Doppio</th><th>File</th></tr>`+D.map(t=>`<tr><td>${esc(t.name||"(senza nome)")}</td><td class="mono">${t.id}</td><td>${t.mons.map(m=>esc(S.texts.species[m.species]||"?")+" Lv."+m.level).join(", ")}</td><td>${t.double?(t.paired?"in coppia":"da solo"):"no"}</td><td class="mono">${String(t.id).padStart(4,"0")}</td></tr>`).join(""):`<tr><td class="note">Nessun allenatore con dati modificati.</td></tr>`;
   $("dChecks").innerHTML="";$("bRom").disabled=true;$("bData").disabled=true;$("dNote").textContent="";
-  $("bLog").disabled=!hasChanges();
+  $("bLog").disabled=true;
 }
 function generate(){
   const list=curList(),solo=soloIds(),out=[];
@@ -1803,7 +1791,7 @@ function generate(){
     }
     okA=same&&outside;
   }
-  const D=S.trainers.filter(dataDirty);
+  const D=S.trainers.filter(vanDiff);
   if(D.length){
     const errs=[];for(const t of D){for(const e of validateTrainer(t))errs.push((t.name||("ID "+t.id))+": "+e)}
     const hard=errs.filter(x=>!x.includes("funziona meglio"));
@@ -1813,7 +1801,7 @@ function generate(){
   }
   S.gen=okA?{list,solo,a:S.arm9}:null;
   $("dChecks").innerHTML=out.join("");
-  $("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);
+  $("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);$("bLog").disabled=!hasChanges();
   $("dNote").textContent=(okA||(D.length&&okD))?"Scegli cosa salvare. La ROM patchata contiene tutto: codice (overlay sintetico di DSPRE, o ARM9 se manca la patch) e dati degli allenatori. I file per DSPRE servono se preferisci modificare le cartelle estratte. Il changelog è un file di testo con l'elenco di tutte le modifiche.":"Controllo non superato: non salvare nulla.";
 }
 /* zip senza compressione */
@@ -1975,7 +1963,7 @@ async function saveRom(){
   $("dNote").textContent="Dentro lo zip trovi "+name+". La ROM originale non è stata modificata.";
 }
 async function saveData(){
-  const D=S.trainers.filter(dataDirty);if(!D.length)return;
+  const D=S.trainers.filter(vanDiff);if(!D.length)return;
   const hh=await askWhere("allenatori_modificati.zip");if(hh==="cancel"){toast("Salvataggio annullato.");return}
   const files=[];
   for(const t of D){const f=trainerFiles(t),n=String(t.id).padStart(4,"0");files.push(["trainerProperties/"+n,f.hdr],["trainerParty/"+n,f.party])}
