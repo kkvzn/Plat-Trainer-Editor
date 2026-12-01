@@ -93,7 +93,7 @@ header.top .btn.exp{padding:9px 16px}
 header.top .brand,header.top .btn{white-space:nowrap}
 body:has(#v-ed:not([hidden])) header.top .brand .bl{display:none}
 body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
-@media(max-width:1340px) and (min-width:601px){header.top .btn.exp{padding:8px 14px;font-size:14px}}
+@media(max-width:1340px) and (min-width:1025px){header.top .btn.exp{padding:8px 14px;font-size:14px}}
 .tabs{display:flex;gap:4px;padding:5px;background:var(--field);border:1px solid var(--line);border-radius:18px;flex-wrap:wrap}
 .tab{border:0;background:none;color:#d4d7de;border-radius:14px;padding:8px 18px;font:500 16px var(--font-d)}
 .tab:hover:not(:disabled):not(.on){background:var(--panel2)}
@@ -137,7 +137,7 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .it.hasS .c{grid-column:2;grid-row:2}.it.hasS .cnt{grid-column:3;grid-row:2}
 .dtl{display:flex;align-items:center;gap:12px;min-width:0}
 .dtl .dsp{width:80px;height:80px;flex:none}
-@media(max-width:600px){.dtl .dsp{width:64px;height:64px}}
+@media(max-width:1024px){.dtl .dsp{width:64px;height:64px}}
 .dh h2{font-size:36px;font-weight:700;line-height:1.1}
 .dh .cls{color:var(--mute);font:500 20px var(--font-d);margin-top:2px}
 .rm{margin-left:auto}
@@ -281,7 +281,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .hpbar.drag i,.hpbar.drag .thumb{transition:none}
 /* schermata di caricamento su telefono (design Figma «MOBILE: Upload ROM») */
 .mob{display:none}
-@media(max-width:600px){
+@media(max-width:1024px){
   .dsk{display:none}.mob{display:inline}
   body:has(#v-load:not([hidden])){background:var(--bg);padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
   body:has(#v-load:not([hidden])) header.top{background:var(--bg);gap:11px;padding-block:25px 20px;margin-top:-16px}
@@ -304,7 +304,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 }
 /* editor degli allenatori su telefono (design Figma «MOBILE: Trainer Editor») */
 .bs,.mnav,.mfade{display:none}
-@media(max-width:600px){
+@media(max-width:1024px){
   body:has(#v-ed:not([hidden])){padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px));padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
   /* intestazione */
   body:has(#v-ed:not([hidden])) header.top{flex-wrap:nowrap;gap:8px;padding-block:9px 18px;position:sticky;top:0;z-index:60;background:var(--bg);box-shadow:0 0 0 100vmax var(--bg);clip-path:inset(0 -100vmax)}
@@ -414,13 +414,13 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pks small{font:400 13px var(--font-b);opacity:.5}
 .pks+.pkgrid,.pks+.pkab{margin-bottom:0}
 .pksec{margin-top:32px}
-.pkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:600px}
+.pkgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;max-width:1024px}
 .pkf{display:flex;align-items:center;gap:10px;padding:12px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:14px;min-width:0;cursor:text}
 .pkf:focus-within{border-color:var(--accent)}
 .pkf span{font:600 13px var(--font-b);color:#dfdfdf;opacity:.5;white-space:nowrap}
 .pkf input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.2 var(--font-b);-moz-appearance:textfield;appearance:textfield}
 .pkf input::-webkit-inner-spin-button{opacity:.55}
-.pkab{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:24px;max-width:600px}
+.pkab{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:24px;max-width:1024px}
 .pkab h3{font:700 16px var(--font-b);color:#dfdfdf;margin:0 0 12px}
 .pkab select{width:100%;height:46px;appearance:none;-webkit-appearance:none;border:1px solid rgba(223,223,223,.2);border-radius:14px;background:#18181b var(--chev) no-repeat right 14px center;padding:0 34px 0 14px;font:600 14px var(--font-b);text-transform:uppercase;color:#dfdfdf}
 .pkab select.none{opacity:.5}
@@ -490,7 +490,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .evc .cw .cmb{width:100%;height:36px;padding:0 22px 0 0}
 .evrow{position:relative}
 .evrow .evx{flex:none}
-@media (max-width:600px){.evrow .evx{position:absolute;top:8px;right:8px;grid-column:auto;grid-row:auto;align-self:auto;width:32px;height:32px;font-size:18px;border-radius:10px;z-index:2}.evrow,.evrow.hasrd{padding-top:56px}.pktabs{margin:20px 0}.pktab{height:40px;padding:0 14px;font-size:14px}.evrow,.evrow.hasrd{grid-template-columns:minmax(0,1fr);gap:12px}.evrow.hasrd .evrd{grid-row:auto;grid-column:auto;width:190px;height:auto}.evs{gap:10px}.evs .spr{zoom:.9}}
+@media (max-width:1024px){.evrow .evx{position:absolute;top:8px;right:8px;grid-column:auto;grid-row:auto;align-self:auto;width:32px;height:32px;font-size:18px;border-radius:10px;z-index:2}.evrow,.evrow.hasrd{padding-top:56px}.pktabs{margin:20px 0}.pktab{height:40px;padding:0 14px;font-size:14px}.evrow,.evrow.hasrd{grid-template-columns:minmax(0,1fr);gap:12px}.evrow.hasrd .evrd{grid-row:auto;grid-column:auto;width:190px;height:auto}.evs{gap:10px}.evs .spr{zoom:.9}}
 .lsr{align-items:center;padding:0}
 .lsr .evf>span:first-child{display:none}
 .lsr .pkf{height:42px;padding:0 12px;border-radius:12px;gap:8px}
@@ -519,7 +519,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .tmadd .cw:focus-within .cmb{border-color:var(--accent)}
 .pkline{display:flex;align-items:center;gap:8px;font:500 13px var(--font-b);color:#dfdfdf;cursor:pointer}
 .pkline small{opacity:.55}
-@media(max-width:600px){
+@media(max-width:1024px){
   .pkh{flex-direction:column;align-items:flex-start;gap:10px;padding-right:0}
   .pkt{display:flex;gap:10px}
   .pkh h2{font-size:24px}
@@ -585,7 +585,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .sbx .sbar{pointer-events:none;position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--bc);border-radius:0 3px 0 0;transition:width .15s,background .15s,height .12s}
 .sbx:has(.sbtk:hover) .sbar,.sbx.sbdrag .sbar{height:8px}
 .sbx.sbdrag .sbar{transition:background .15s,height .12s}
-@media(max-width:600px){
+@media(max-width:1024px){
   .pkgrid.pkstat{gap:10px}
   .pkradar{flex:0 0 auto;width:min(260px,100%);margin:6px auto 0}
   .pkgrid .pkf.sbx{flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:66px;padding:0 12px 6px}
@@ -611,10 +611,19 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .evpick{border-radius:23px}                  /* campo interno 12 + (10+1) */
 .hpbar{border-radius:6px}.hpbar i{border-radius:6px 0 0 6px}   /* barra a pillola: metà dell'altezza */
 .cap{border-radius:4px}
-@media(max-width:600px){
+@media(max-width:1024px){
   #v-ed .list .items .it{border-radius:10px} /* 16 − 6 */
   .mn{border-radius:17px}                    /* barra a pillola: metà dell'altezza */
   #v-ed .hpbar{border-radius:5px}#v-ed .hpbar i{border-radius:5px 0 0 5px}
+}
+/* schermi medi (861–1024px): layout mobile, ma con l'elenco sempre visibile a sinistra; sotto gli 861px resta il layout mobile standard */
+@media(min-width:861px) and (max-width:1024px){
+  #v-ed .ed{grid-template-columns:320px minmax(0,1fr)}
+  #v-ed .list .items{display:block;max-height:calc(100vh - 230px);min-height:240px}
+  #v-ed .filters .two{display:flex}
+  #v-ed.pick .det{display:block}
+  #v-ed .list{position:sticky;top:76px}
+  #v-ed .list .items{max-height:calc(100vh - 230px)}
 }
 </style>
 
@@ -1545,7 +1554,7 @@ function renderPkDet(){
     return `<select class="tsel" data-pk="t${n}" aria-label="Tipo ${n+1}" style="--tc:${col}">`+PK_TYPES.concat(PK_TYPES.includes(v)?[]:[v]).map(t=>`<option value="${t}"${t===v?" selected":""}>${esc((TYPES[t]||["Tipo "+t])[0])}</option>`).join("")+"</select>"};
   const abIds=[];for(let a=1;a<(T.abilities||[]).length;a++)if(T.abilities[a]&&T.abilities[a]!=="-")abIds.push(a);
   abIds.sort((a,b)=>T.abilities[a].localeCompare(T.abilities[b],"it"));
-  const pcAb=!matchMedia("(max-width:600px)").matches;
+  const pcAb=!matchMedia("(max-width:1024px)").matches;
   const asel=n=>{const v=r[22+n];
     if(pcAb&&S.lab&&S.lab.abilities)return `<span class="cw${v?" has":""}"><input class="cmb pkcmb${v?"":" none"}" type="text" list="dl-abilities" data-pk="a${n}" data-v="${v}" value="${esc(S.lab.abilities.get(v)||(v?"Abilità "+v:""))}" placeholder="-----" autocomplete="off" aria-label="Abilità ${n+1}"><button type="button" class="cx" tabindex="-1" aria-label="Svuota il campo (nessuna abilità)" title="Svuota il campo">×</button></span>`;
     return `<select data-pk="a${n}" class="${v?"":"none"}" aria-label="Abilità ${n+1}"><option value="0"${v?"":" selected"}>-----</option>`+abIds.map(a=>`<option value="${a}"${a===v?" selected":""}>${esc(T.abilities[a])}</option>`).join("")+(v&&!abIds.includes(v)?`<option value="${v}" selected>Abilità ${v}</option>`:"")+"</select>"};
@@ -2055,7 +2064,7 @@ $("pdet").addEventListener("focusin",e=>{const el=e.target;if(el.classList&&el.c
 $("pdet").addEventListener("focusout",e=>{const el=e.target;if(el.classList&&el.classList.contains("pkcmb")){
   if(el.value===""&&el.dataset.prev)el.value=el.dataset.prev;
   el.classList.remove("keep");if(el.dataset.ph!==undefined)el.placeholder=el.dataset.ph}});
-matchMedia("(max-width:600px)").addEventListener("change",()=>{if(S.view==="pk"&&S.pkSel!=null)renderPkDet()});
+matchMedia("(max-width:1024px)").addEventListener("change",()=>{if(S.view==="pk"&&S.pkSel!=null)renderPkDet()});
 $("pdet").addEventListener("input",e=>{const el=e.target;
   if(el.dataset&&el.dataset.pktm&&(!e.inputType||e.inputType==="insertReplacementText")&&pkTmRev.has(el.value.trim().toLowerCase()))el.dispatchEvent(new Event("change",{bubbles:true}))});
 function pkTmDo(n,on,fromCombo){
