@@ -638,7 +638,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   /* Learnset: ogni riga diventa una card compatta come i campi delle Statistiche */
   #edP .evl.lsl2{gap:8px;margin:0 0 2px}
   #edP .lsr{
-    grid-template-columns:76px minmax(0,1fr) 34px;
+    grid-template-columns:minmax(0,1fr) 34px;
+    grid-template-rows:auto auto;
     gap:8px;
     align-items:center;
     padding:10px;
@@ -646,6 +647,11 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
     border:1px solid rgba(223,223,223,.2);
     border-radius:14px;
   }
+  /* La riga della mossa occupa tutta la larghezza: il badge del tipo
+     resta separato dal testo e non copre più il nome della mossa. */
+  #edP .lsr .lsl{grid-column:1;grid-row:1;width:76px}
+  #edP .lsr .evx{grid-column:2;grid-row:1}
+  #edP .lsr .lsm{grid-column:1/-1;grid-row:2;width:100%}
   #edP .lsr .pkf{
     height:42px;
     min-width:0;
@@ -663,7 +669,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
     width:100%;
     min-width:0;
     height:42px;
-    padding:0 28px 0 10px;
+    padding:0 28px 0 80px;
     border:1px solid rgba(223,223,223,.2);
     border-radius:12px;
     background-color:#212428;
