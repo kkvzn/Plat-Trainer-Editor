@@ -63,19 +63,19 @@ select.is-open{background-image:var(--chev-up)!important}
 .formsel:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .nup{color:#ff6b6b}.ndn{color:#5aa9ff}
 @supports (appearance:base-select){
-.natw .natsel,.natsel::picker(select){appearance:base-select}
-.natw .natsel{width:auto;field-sizing:content;min-height:0;display:inline-flex;align-items:center;white-space:nowrap;padding:0 24px 0 10px;background-position:right 8px center;font-size:12px}
-.natsel selectedcontent{white-space:pre}.natsel selectedcontent .dst{display:none}
-.natsel::picker-icon{display:none}
-.natsel::picker(select){margin-top:4px;padding:4px;max-height:320px;overflow-y:auto;border:1px solid rgba(223,223,223,.2);border-radius:12px;background:#18181b;color:#dfdfdf}
-.natsel option{display:block;min-height:0;padding:0 10px;line-height:30px;white-space:nowrap;border-radius:8px;background:transparent}
-.natsel option::checkmark{display:none}
-.natsel option:checked{background:#2a2c31}
-.natsel option:hover,.natsel option:focus-visible{background:#34363c}
+.natw .natsel.rich,.natsel.rich::picker(select){appearance:base-select}
+.natw .natsel.rich{width:auto;field-sizing:content;min-height:0;display:inline-flex;align-items:center;white-space:nowrap;padding:0 24px 0 10px;background-position:right 8px center;font-size:12px}
+.natsel.rich selectedcontent{white-space:pre}.natsel.rich selectedcontent .dst{display:none}
+.natsel.rich::picker-icon{display:none}
+.natsel.rich::picker(select){margin-top:4px;padding:4px;max-height:320px;overflow-y:auto;border:1px solid rgba(223,223,223,.2);border-radius:12px;background:#18181b;color:#dfdfdf}
+.natsel.rich option{display:block;min-height:0;padding:0 10px;line-height:30px;white-space:nowrap;border-radius:8px;background:transparent}
+.natsel.rich option::checkmark{display:none}
+.natsel.rich option:checked{background:#2a2c31}
+.natsel.rich option:hover,.natsel.rich option:focus-visible{background:#34363c}
 }
 .natw{min-width:0}.natw .formsel:not(.natsel){width:172px;text-overflow:ellipsis}@supports (field-sizing:content){.natw .formsel:not(.natsel){width:auto;field-sizing:content}}
-/* select nativo (browser senza menu personalizzabile, es. iPhone): larghezza sufficiente per il testo, senza field-sizing */
-@supports not (appearance:base-select){.natw .natsel{width:auto;min-width:176px;max-width:100%;field-sizing:fixed;text-overflow:ellipsis;font-size:13px}}
+/* select nativo (touch e browser senza menu personalizzabile): larghezza sufficiente per il testo, senza field-sizing */
+.natw .natsel.plain{width:auto;min-width:176px;max-width:100%;text-overflow:ellipsis;font-size:13px}
 .formsel option{background:#18181b;color:#dfdfdf}
 .logo{display:block;height:42px;width:auto;aspect-ratio:96/82}
 img.logo,.mn img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -1653,11 +1653,11 @@ function natSel(t,m,c,i){
   if(!S.useSyn)return "";
   const v=hasNat(c)?c.nat:-1,d=defNature(t,m);
   // select personalizzabile (menu con colori) solo dove il browser lo supporta; altrove (iPhone, Firefox...) select nativo con testo semplice
-  const rich=!!(window.CSS&&CSS.supports&&CSS.supports("appearance","base-select"));
+  const rich=!!(window.CSS&&CSS.supports&&CSS.supports("appearance","base-select")&&matchMedia("(hover:hover) and (pointer:fine)").matches);   // menu colorato solo con mouse; su touch sempre select nativo
   const plain=h=>h.replace(/<[^>]*>/g,"");
   const lab=k=>rich?natHtml(k):plain(natHtml(k));
   const defLab=d===null?"Default":rich?natHtml(d).replace(/ .*/,x=>`<span class="dst">${x}</span>`)+" (Default)":plain(natHtml(d).replace(/ .*/,""))+" (Default)";
-  return `<span class="natw"><span class="t">Natura</span><select class="formsel natsel" data-nat aria-label="Natura del Pokémon dello slot ${i+1}" title="Natura: se la imposti, il Pokémon la avrà sempre (con Default decide il gioco)">${rich?"<button type=\"button\"><selectedcontent></selectedcontent></button>":""}<option value=""${v<0?" selected":""}>${defLab}</option>${NAT_ORDER.map(k=>`<option value="${k}"${v===k?" selected":""}>${lab(k)}</option>`).join("")}</select></span>`;
+  return `<span class="natw"><span class="t">Natura</span><select class="formsel natsel ${rich?"rich":"plain"}" data-nat aria-label="Natura del Pokémon dello slot ${i+1}" title="Natura: se la imposti, il Pokémon la avrà sempre (con Default decide il gioco)">${rich?"<button type=\"button\"><selectedcontent></selectedcontent></button>":""}<option value=""${v<0?" selected":""}>${defLab}</option>${NAT_ORDER.map(k=>`<option value="${k}"${v===k?" selected":""}>${lab(k)}</option>`).join("")}</select></span>`;
 }
 function formSel(m,i){
   const L=TR_FORMS[m.species];if(!L)return "";
