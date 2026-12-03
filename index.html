@@ -51,7 +51,7 @@ body:has(#v-ed:not([hidden])) header.top{position:sticky;top:0;z-index:60;backgr
 .abrow:empty{display:none}
 /* PC: abilità dopo la Natura (con il menu Forma, su una riga sotto); mobile: abilità su una riga sopra a Natura e Forma */
 .abrow .ab{order:3}.abrow [data-f="form"]~.ab{flex-basis:100%}
-@media (max-width:700px){.abrow .ab{order:-1;flex-basis:100%}}
+@media (max-width:700px){.abrow .ab{order:-1;flex-basis:100%}#v-ed .abrow{row-gap:12px}}
 .abrow{margin-top:-6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 /* freccetta in su quando il menu è aperto (select) o il campo di ricerca è attivo */
 @supports selector(:open){select:open{background-image:var(--chev-up)!important}}
@@ -603,6 +603,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   }
   #edP .pks small{font:400 13px var(--font-b);opacity:.55}
   #edP .pksec{margin-top:24px}
+  #edP .pks.pkminor.pksec{margin-top:24px}   /* EV Yield: stessa distanza dalla sezione sopra (prima la regola .pks azzerava il margine) */
 
   /* contenitori e spaziature uniformi */
   #edP .pkevo,
