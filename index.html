@@ -76,6 +76,9 @@ select.is-open{background-image:var(--chev-up)!important}
 .natw{min-width:0}.natw .formsel:not(.natsel){width:172px;text-overflow:ellipsis}@supports (field-sizing:content){.natw .formsel:not(.natsel){width:auto;field-sizing:content}}
 /* select nativo (touch e browser senza menu personalizzabile): larghezza sufficiente per il testo, senza field-sizing */
 .natw .natsel.plain{width:auto;min-width:176px;max-width:100%;text-overflow:ellipsis;font-size:13px}
+/* su touch il select nativo non può colorare il testo: la scelta chiusa è nascosta e ridisegnata sopra con i colori (+ rosso, − blu); l'elenco nativo resta normale */
+.natbox{position:relative;display:flex;min-width:0;max-width:100%}.natw .natsel.plain{color:transparent}.natw .natsel.plain option{color:#dfdfdf}
+.natov{position:absolute;left:15px;right:34px;top:0;height:34px;line-height:34px;font:500 13px/34px var(--font-d);color:#cfd2d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .formsel option{background:#18181b;color:#dfdfdf}
 .logo{display:block;height:42px;width:auto;aspect-ratio:96/82}
 img.logo,.mn img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -1657,7 +1660,7 @@ function natSel(t,m,c,i){
   const plain=h=>h.replace(/<[^>]*>/g,"");
   const lab=k=>rich?natHtml(k):plain(natHtml(k));
   const defLab=d===null?"Default":rich?natHtml(d).replace(/ .*/,x=>`<span class="dst">${x}</span>`)+" (Default)":plain(natHtml(d).replace(/ .*/,""))+" (Default)";
-  return `<span class="natw"><span class="t">Natura</span><select class="formsel natsel ${rich?"rich":"plain"}" data-nat aria-label="Natura del Pokémon dello slot ${i+1}" title="Natura: se la imposti, il Pokémon la avrà sempre (con Default decide il gioco)">${rich?"<button type=\"button\"><selectedcontent></selectedcontent></button>":""}<option value=""${v<0?" selected":""}>${defLab}</option>${NAT_ORDER.map(k=>`<option value="${k}"${v===k?" selected":""}>${lab(k)}</option>`).join("")}</select></span>`;
+  return `<span class="natw"><span class="t">Natura</span><span class="natbox"><select class="formsel natsel ${rich?"rich":"plain"}" data-nat aria-label="Natura del Pokémon dello slot ${i+1}" title="Natura: se la imposti, il Pokémon la avrà sempre (con Default decide il gioco)">${rich?"<button type=\"button\"><selectedcontent></selectedcontent></button>":""}<option value=""${v<0?" selected":""}>${defLab}</option>${NAT_ORDER.map(k=>`<option value="${k}"${v===k?" selected":""}>${lab(k)}</option>`).join("")}</select>${rich?"":`<span class="natov" aria-hidden="true">${v>=0?natHtml(v):(d===null?"Default":natHtml(d).replace(/ .*/,"")+" (Default)")}</span>`}</span></span>`;
 }
 function formSel(m,i){
   const L=TR_FORMS[m.species];if(!L)return "";
