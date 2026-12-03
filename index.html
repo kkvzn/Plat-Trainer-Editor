@@ -225,6 +225,11 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .mrow .cw{flex:1 1 180px}
 .spr{zoom:1.2;flex:none;margin-block:-14px 4px;width:80px;height:80px;background-image:url(sprites.png);background-size:1920px 1680px;background-repeat:no-repeat;image-rendering:pixelated}
+.spr.shiny:not(.form){background-image:url(sprites-shiny.png)}
+.spr.form.shiny-form {
+  background-image: url("sprites-shiny-forms.png") !important;
+  background-size: 3680px 80px !important;
+}
 .spr.none{background:var(--panel2);display:grid;place-items:center;color:var(--mute);font:12px var(--font-m)}
 .ab{font:500 13.5px var(--font-d);text-transform:uppercase;letter-spacing:.02em}.ab .k{color:var(--mute);margin-right:6px}
 .lvl{width:72px;padding:8px 8px 8px 12px;border:0;border-radius:12px;background:var(--field);font-weight:600}
@@ -1467,10 +1472,29 @@ function renderList(){
 }
 function select(id){S.sel=id;renderList();renderDet()}
 const FORM_ORDER=[496,497,498,499,500,501,502,503,504,505,506,507,"412:1","412:2","422:1","423:1","351:1","351:2","351:3",...Array.from({length:27},(_,i)=>"201:"+(i+1))];
-function sprite(sp,form){
-  if(form){const k=FORM_ORDER.indexOf(form);if(k>=0)return `<div class="spr form" style="background-position:-${k*80}px 0" role="img" aria-label="Sprite ${esc(typeof form==="number"?pkName(form):pkName(+String(form).split(":")[0]))}"></div>`}
-  if(sp<1||sp>493)return `<div class="spr none">#${sp}</div>`;
-  const c=(sp-1)%24,r=Math.floor((sp-1)/24);return `<div class="spr" style="background-position:-${c*80}px -${r*80}px" role="img" aria-label="Sprite specie ${sp}"></div>`;
+function sprite(sp,form,shiny=false){
+  if(form){
+    const k=FORM_ORDER.indexOf(form);
+    if(k>=0){
+      return `<div class="spr form${shiny?" shiny-form":""}"
+        style="background-position:-${k*80}px 0"
+        role="img"
+        aria-label="Sprite ${shiny?"Shiny ":""}${esc(typeof form==="number"?pkName(form):pkName(+String(form).split(":")[0]))}">
+      </div>`;
+    }
+  }
+
+  if(sp<1||sp>493)
+    return `<div class="spr none">#${sp}</div>`;
+
+  const c=(sp-1)%24;
+  const r=Math.floor((sp-1)/24);
+
+  return `<div class="spr${shiny?" shiny":""}"
+    style="background-position:-${c*80}px -${r*80}px"
+    role="img"
+    aria-label="Sprite ${shiny?"Shiny ":""}specie ${sp}">
+  </div>`;
 }
 const hpColor=p=>p>50?"linear-gradient(#80f8b0 0 50%,#18c060 50%)":p>20?"linear-gradient(#f8f078 0 50%,#d8a810 50%)":"linear-gradient(#f89880 0 50%,#c83c3c 50%)"; /* verde / giallo / rosso come nella barra degli HP di Platino */
 const TYPES={0:["Normale","#A8A77A"],1:["Lotta","#C22E28"],2:["Volante","#A98FF3"],3:["Veleno","#A33EA1"],4:["Terra","#E2BF65"],5:["Roccia","#B6A136"],6:["Coleott","#A6B91A"],7:["Spettro","#735797"],8:["Acciaio","#B7B7CE"],9:["???","#68A090"],10:["Fuoco","#EE8130"],11:["Acqua","#6390F0"],12:["Erba","#7AC74C"],13:["Elettro","#F7D02C"],14:["Psico","#F95587"],15:["Ghiaccio","#96D9D6"],16:["Drago","#6F35FC"],17:["Buio","#705746"]};
