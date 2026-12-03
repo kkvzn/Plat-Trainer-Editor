@@ -980,8 +980,8 @@ const ISITES = [
   {off:0x7978C, addr:0x0207978C, orig:[0xfb,0xf7,0xd0,0xf9]}
 ];
 const IV_CODE = hexb("f8b51d9b00f011f8f8bdf8b50d9b00f00cf8f8bdf8b50e9b00f007f8f8bdf8b50f9b00f002f8f8bd00bf774606460093124b984712486843000c800000198069c000009940180f4a0f4b1188994214d0814201d00832f8e7556846241f2028400090301c211c6a46084b98476d0901344c2cf3d3301c064b98473847314b0702ed04000000843c02ffff0000314b07028d410702"), IV_PTR = 132, IV_STUB = 10;
-const IV_NAMES = ["PS","Att","Dif","Vel","Att. Sp.","Dif. Sp."];
-// ordine di visualizzazione (PS, Att, Dif, Att. Sp., Dif. Sp., Vel); i valori restano nell'ordine del gioco
+const IV_NAMES = ["HP","Att","Dif","Vel","Att. Sp.","Dif. Sp."];
+// ordine di visualizzazione (HP, Att, Dif, Att. Sp., Dif. Sp., Vel); i valori restano nell'ordine del gioco
 const IV_ORDER = [0,1,2,4,5,3];
 const hasIv = c => c && Array.isArray(c.iv) && c.iv.length === 6;
 function ivBlock(list, base){
