@@ -1925,7 +1925,7 @@ new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","hidden"]});
 addEventListener("load",segSyncAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segSyncAll);
 const PK_GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"];
-const PK_EGGG=[[1,"Mostro"],[2,"Acqua 1"],[3,"Coleottero"],[4,"Volante"],[5,"Campo"],[6,"Folletto"],[7,"Pianta"],[8,"Umanoide"],[9,"Acqua 3"],[10,"Minerale"],[11,"Amorfo"],[12,"Acqua 2"],[13,"Ditto"],[14,"Drago"],[15,"Non scova"]];
+const PK_EGGG=[[1,"Mostro"],[2,"Acqua 1"],[3,"Coleottero"],[4,"Volante"],[5,"Campo"],[6,"Folletto"],[7,"Pianta"],[8,"Umanoide"],[9,"Acqua 3"],[10,"Minerale"],[11,"Amorfo"],[12,"Acqua 2"],[13,"Ditto"],[14,"Drago"],[15,"Sconosc."]];
 const PK_COLORS=["Rosso","Blu","Giallo","Verde","Nero","Marrone","Viola","Grigio","Bianco","Rosa"];
 const PK_GEND=[[0,"Solo maschio"],[31,"87,5% ♂ / 12,5% ♀"],[63,"75% ♂ / 25% ♀"],[127,"50% ♂ / 50% ♀"],[191,"25% ♂ / 75% ♀"],[223,"12,5% ♂ / 87,5% ♀"],[254,"Solo femmina"],[255,"Senza genere"]];
 const pkSteps=c=>(c+1)*255;
@@ -2348,7 +2348,7 @@ function changelogText(){
   const EVN=["HP","ATT","DIF","VEL","ATT. SP.","DIF. SP."];
   const evoLines=b=>{const o=[];for(let k=0;k<7;k++){const m=u16(b,6*k),p=u16(b,6*k+2),t=u16(b,6*k+4);if(m)o.push(sp(t)+"  ["+(evoArrowLab(m,p)||(EVO_M[m]||["Metodo "+m])[0])+"]")}return o.length?o:["nessuna"]};
   const GEN=v=>v===255?"senza genere":v===254?"solo femmina":v===0?"solo maschio":"soglia "+v+" ("+(Math.round((256-v)/256*1000)/10)+"% maschio)";
-  const GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"],EGG=["—","Mostro","Acqua 1","Coleottero","Volante","Campo","Folletto","Pianta","Umanoide","Acqua 3","Minerale","Amorfo","Acqua 2","Ditto","Drago","Non scova"];
+  const GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"],EGG=["—","Mostro","Acqua 1","Coleottero","Volante","Campo","Folletto","Pianta","Umanoide","Acqua 3","Minerale","Amorfo","Acqua 2","Ditto","Drago","Sconosc."];
   const pl=[],pd=S.pk?pkDirty():[];
   for(const i of pd){
     const r=S.pk[i],b=(S.pkV&&S.pkV[i])||S.pk0[i],ln=[];
