@@ -230,10 +230,10 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .mtop .cw.sp{flex:0 1 190px}
 .mrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
 .mrow .cw{flex:1 1 180px}
-.spr{zoom:1.2;flex:none;margin-block:-14px 4px;width:80px;height:80px;background-image:url(sprites.png);background-size:1920px 1680px;background-repeat:no-repeat;image-rendering:pixelated}
-.spr.shiny:not(.form){background-image:url(sprites-shiny.png)}
+.spr{zoom:1.2;flex:none;margin-block:-14px 4px;width:80px;height:80px;background-image:url(sprites.webp);background-size:1920px 1680px;background-repeat:no-repeat;image-rendering:pixelated}
+.spr.shiny:not(.form){background-image:url(sprites-shiny.webp)}
 .spr.form.shiny-form {
-  background-image: url("sprites-shiny-forms.png") !important;
+  background-image: url("sprites-shiny-forms.webp") !important;
   background-size: 3680px 80px !important;
 }
 .spr.none{background:var(--panel2);display:grid;place-items:center;color:var(--mute);font:12px var(--font-m)}
@@ -1939,6 +1939,7 @@ document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.clo
 document.addEventListener("mouseout",e=>{const b=e.target.closest&&e.target.closest(".pkinfo");if(b&&matchMedia("(hover:hover)").matches&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#pktip")))pkTipHide()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")pkTipHide()});
 addEventListener("scroll",e=>{if(e.target.closest&&e.target.closest(".pktabs"))return;pkTipHide()},true);addEventListener("resize",pkTipHide);
+addEventListener("load",()=>{const go=()=>["sprites-shiny.webp","sprites-shiny-forms.webp"].forEach(u=>{new Image().src=u});setTimeout(go,1200)});
 let segQ=0;
 function segSyncAll(){cancelAnimationFrame(segQ);segQ=requestAnimationFrame(()=>document.querySelectorAll(".tabs,.seg").forEach(b=>segPlace(b,false)))}
 new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList.contains("segind"))&&!(m.addedNodes.length&&[...m.addedNodes].every(n=>n.classList&&n.classList.contains("segind")))))segSyncAll()})
