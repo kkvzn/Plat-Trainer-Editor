@@ -468,6 +468,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkoth .pkf input{text-align:right;font:600 16px var(--font-b)}
 .pksteps{font-style:normal;order:2;margin-left:auto;margin-right:10px;white-space:nowrap}.pksteps small{font:500 12px var(--font-b);color:#dfdfdf;opacity:.55}
 .pkoth .pkf:has(.pksteps) input{width:56px;flex:none;order:3}
+.pkoth .pkf span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
 .pkro{cursor:default;justify-content:space-between}
 .pkro b{font:600 15px var(--font-b);color:#fff;text-align:right}
 .gprev{max-width:640px;margin-top:16px}
@@ -522,6 +523,13 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .segind{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:10px;background:#474252;pointer-events:none;transition:transform .38s cubic-bezier(.65,0,.35,1),width .38s cubic-bezier(.65,0,.35,1),height .38s cubic-bezier(.65,0,.35,1)}
 .tabs>.segind{background:var(--accent)}
 .segind.nt{transition:none}
+.pkinfo{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #6b7080;background:none;color:#aeb3c2;font:600 11px/1 var(--font-b);cursor:help;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.pkinfo:hover,.pkinfo:focus-visible{color:#fff;border-color:#fff}
+#pktip{position:fixed;z-index:60;background:#1c1f2a;border:1px solid #3a3f50;border-radius:14px;padding:14px 16px;color:#dfdfdf;font:400 13px/1.45 var(--font-b);box-shadow:0 10px 30px #0008}
+#pktip b{color:#fff;font:600 14px var(--font-b)}
+#pktip p{margin:8px 0 0}
+#pktip table{border-collapse:collapse;margin-top:8px;width:100%}
+#pktip td{padding:3px 0;border-top:1px solid #2c3040}#pktip td:first-child{width:44px;color:#fff;font-weight:600}
 @media(prefers-reduced-motion:reduce){.segind{transition:none}}
 .pktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .evtop{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px}
@@ -1919,18 +1927,39 @@ function segPlace(bar,snap,from){
   put(act.offsetLeft,act.offsetTop,act.offsetWidth,act.offsetHeight);
   if(snap){ind.getBoundingClientRect();ind.classList.remove("nt")}
 }
+const pkTipEl=document.createElement("div");pkTipEl.id="pktip";pkTipEl.setAttribute("role","tooltip");pkTipEl.hidden=true;document.body.appendChild(pkTipEl);
+let pkTipFor=null;
+function pkTipHide(){pkTipEl.hidden=true;pkTipFor=null}
+function pkTipShow(btn){pkTipEl.innerHTML=PK_TIPS[btn.dataset.tip]||"";pkTipEl.hidden=false;pkTipFor=btn;
+  const b=btn.getBoundingClientRect(),w=Math.min(300,innerWidth-24);pkTipEl.style.width=w+"px";
+  let x=Math.min(Math.max(12,b.left+b.width/2-w/2),innerWidth-w-12),h=pkTipEl.offsetHeight,y=b.bottom+8;
+  if(y+h>innerHeight-8&&b.top-h-8>8)y=b.top-h-8;pkTipEl.style.left=x+"px";pkTipEl.style.top=y+"px"}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".pkinfo");if(b){e.preventDefault();e.stopPropagation();pkTipFor===b?pkTipHide():pkTipShow(b);return}if(!e.target.closest("#pktip"))pkTipHide()},true);
+document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest(".pkinfo");if(b&&matchMedia("(hover:hover)").matches&&pkTipFor!==b)pkTipShow(b)});
+document.addEventListener("mouseout",e=>{const b=e.target.closest&&e.target.closest(".pkinfo");if(b&&matchMedia("(hover:hover)").matches&&!(e.relatedTarget&&e.relatedTarget.closest&&e.relatedTarget.closest("#pktip")))pkTipHide()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")pkTipHide()});
+addEventListener("scroll",e=>{if(e.target.closest&&e.target.closest(".pktabs"))return;pkTipHide()},true);addEventListener("resize",pkTipHide);
 let segQ=0;
 function segSyncAll(){cancelAnimationFrame(segQ);segQ=requestAnimationFrame(()=>document.querySelectorAll(".tabs,.seg").forEach(b=>segPlace(b,false)))}
 new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList.contains("segind"))&&!(m.addedNodes.length&&[...m.addedNodes].every(n=>n.classList&&n.classList.contains("segind")))))segSyncAll()})
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","hidden"]});
 addEventListener("load",segSyncAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segSyncAll);
 const PK_GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"];
+const PK_GROWXP=[1000000,600000,1640000,1059860,800000,1250000];
+const PK_GROWOPTS=PK_GROW.map((t,k)=>[k,t]).sort((a,b)=>PK_GROWXP[a[0]]-PK_GROWXP[b[0]]);
 const PK_EGGG=[[1,"Mostro"],[2,"Acqua 1"],[3,"Coleottero"],[4,"Volante"],[5,"Campo"],[6,"Folletto"],[7,"Pianta"],[8,"Umanoide"],[9,"Acqua 3"],[10,"Minerale"],[11,"Amorfo"],[12,"Acqua 2"],[13,"Ditto"],[14,"Drago"],[15,"Sconosc."]];
 const PK_COLORS=["Rosso","Blu","Giallo","Verde","Nero","Marrone","Viola","Grigio","Bianco","Rosa"];
-const PK_GEND=[[0,"Solo maschio"],[31,"87,5% ♂ / 12,5% ♀"],[63,"75% ♂ / 25% ♀"],[127,"50% ♂ / 50% ♀"],[191,"25% ♂ / 75% ♀"],[223,"12,5% ♂ / 87,5% ♀"],[254,"Solo femmina"],[255,"Senza genere"]];
+const pkPct=x=>(Math.round(x*10)/10).toLocaleString("it-IT")+"%";
+const pkGP=v=>{const f=v===254?100:v===0?0:v/256*100;return "♂ "+pkPct(100-f)+" / ♀ "+pkPct(f)};
+const PK_GEND=[[0,"Solo maschio"],[31,0],[63,0],[127,0],[191,0],[225,0],[254,"Solo femmina"],[255,"Senza genere"]].map(([v,t])=>[v,t||pkGP(v)]);
+const PK_TIPS={
+ catch:`<b>Tasso di cattura</b> (0–255)<p>Indica quanto è facile catturare il Pokémon. Più il valore è alto, più è facile; più è basso, più è difficile. Con 0 è praticamente impossibile da catturare.</p>`,
+ exp:`<b>Esperienza base</b> (0–255)<p>Indica quanta esperienza ottiene chi lo sconfigge. Più il valore è alto, più esperienza viene data; più è basso, meno ne viene data. L'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p>`};
+const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
+const pkCatchD=v=>v===0?"Non catturabile":pkTier(v,[[200,"Molto facile"],[120,"Facile"],[60,"Media"],[30,"Difficile"],[1,"Molto difficile"]]);
+const pkExpD=v=>pkTier(v,[[221,"Molto alta"],[181,"Alta"],[121,"Media"],[61,"Bassa"],[0,"Molto bassa"]]);
 const pkSteps=c=>(c+1)*255;
 const pkFmt=n=>n.toLocaleString("it-IT");
-const pkPct=x=>(Math.round(x*10)/10).toLocaleString("it-IT")+"%";
 function pkGendHtml(g){
   if(g===255)return '<span class="gbar gnone"></span><span class="gtx">Senza genere</span>';
   const f=g===254?100:g===0?0:g/256*100,m=100-f;
@@ -1943,13 +1972,13 @@ function pkHatchOf(i){
 function pkOtherHtml(i,r){
   const sel=(key,lab,val,opts)=>{const has=opts.some(([v])=>v===val);
     return `<label class="pkf pkfs"><span>${lab}</span><select class="formsel" data-pk="${key}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}${has?"":`<option value="${val}" selected>Valore ${val}</option>`}</select></label>`};
-  const nf=(key,lab,val,max,extra="")=>`<label class="pkf"><span>${lab}</span><input type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${val}" data-pk="${key}" data-max="${max}" aria-label="${lab}">${extra}</label>`;
+  const nf=(key,lab,val,max,extra="",tip="")=>`<label class="pkf"><span>${lab}${tip?`<button type="button" class="pkinfo" data-tip="${tip}" aria-label="Cos'è: ${lab}">i</button>`:""}</span><input type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${val}" data-pk="${key}" data-max="${max}" aria-label="${lab}">${extra}</label>`;
   const g=r[16],preset=PK_GEND.some(([v])=>v===g);
   const gopts=PK_GEND.concat(preset?[]:[[g,"Personalizzato ("+g+")"]]);
   const hr=pkHatchOf(i),eg=r[20]===15&&r[21]===15;
   const hatch=eg?"Non può schiudere uova":(hr===i?esc(pkName(i)):esc(pkName(hr)));
   return `<h3 class="pks pkmain">CATTURA E CRESCITA</h3>
-   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255)}${nf("o9","Esperienza base",r[9],255)}${sel("o19","Curva di crescita",r[19],PK_GROW.map((t,k)=>[k,t]))}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
+   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255,`<em class="pksteps" id="pkCatchD"><small>${pkCatchD(r[8])}</small></em>`,"catch")}${nf("o9","Esperienza base",r[9],255,`<em class="pksteps" id="pkExpD"><small>${pkExpD(r[9])}</small></em>`,"exp")}${sel("o19","Curva di crescita",r[19],PK_GROWOPTS)}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
    <h3 class="pks pksec pkminor">UOVA</h3>
    <div class="pkgrid pkoth">${sel("o20","Gruppo uova 1",r[20],[[0,"Nessuno"]].concat(PK_EGGG))}${sel("o21","Gruppo uova 2",r[21],[[0,"Nessuno"]].concat(PK_EGGG))}
     ${nf("o17","Cicli di schiusa",r[17],255,`<em class="pksteps" id="pkSteps"><small>≈ ${pkFmt(pkSteps(r[17]))} passi</small></em>`)}
@@ -2480,7 +2509,8 @@ $("pdet").addEventListener("input",e=>{
   const max=+el.dataset.max, v=parseInt(el.value,10); if(isNaN(v))return;
   pkSet(S.pkSel,el.dataset.pk,Math.min(max,Math.max(0,v))); pkRefresh(false);
   if(S.pkTab==="other"){const r=S.pk[S.pkSel],a=$("pkSteps"),gp=$("pkGen");
-    if(a)a.innerHTML="<small>≈ "+pkFmt(pkSteps(r[17]))+" passi</small>";if(gp)gp.innerHTML=pkGendHtml(r[16])}
+    const cd=$("pkCatchD"),ed=$("pkExpD");if(cd)cd.innerHTML="<small>"+pkCatchD(r[8])+"</small>";if(ed)ed.innerHTML="<small>"+pkExpD(r[9])+"</small>";
+    if(a&&el.dataset.pk==="o17")a.innerHTML="<small>≈ "+pkFmt(pkSteps(r[17]))+" passi</small>";if(gp)gp.innerHTML=pkGendHtml(r[16])}
 });
 $("pdet").addEventListener("change",e=>{
   const el=e.target; if(!el.dataset||!el.dataset.pk)return;
