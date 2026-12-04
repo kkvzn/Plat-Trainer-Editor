@@ -22,7 +22,7 @@ Platinum Trainer Editor is a tool designed to edit trainer data and battle condi
 
 **Pokémon Editor**
 
-- Base stats (with radar chart), types, abilities and EV yield.
+- Base stats, types, abilities and EV yield.
 - Evolutions, TM/HM compatibility and learnsets.
 - Still a work in progress; the "Other" tab is not available yet.
 
