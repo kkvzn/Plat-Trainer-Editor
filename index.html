@@ -363,7 +363,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .mn{position:relative;display:grid;place-items:center;width:40px;height:34px;padding:0;border:0;background:none;border-radius:12px}
   .mn img,.mn svg{display:block;max-width:100%;max-height:100%;width:34px;height:32px;object-fit:contain}
   .mn:disabled{opacity:.55;cursor:default}
-  .mn.on::after{content:"";position:absolute;left:50%;bottom:-8px;width:16px;height:3px;margin-left:-8px;border-radius:3px;background:#8b5cf6}
+  .navline{position:absolute;left:0;top:0;width:16px;height:3px;border-radius:3px;background:#8b5cf6;pointer-events:none;transition:transform .38s cubic-bezier(.65,0,.35,1)}
+  .navline.nt{transition:none}
   /* barra superiore: niente schede (si naviga dalla barra in basso), solo riepilogo */
   header.top .tabs{display:none!important}
   /* ricerca ed elenco a comparsa */
@@ -530,7 +531,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 #pktip p{margin:8px 0 0}
 #pktip table{border-collapse:collapse;margin-top:8px;width:100%}
 #pktip td{padding:3px 0;border-top:1px solid #2c3040}#pktip td:first-child{width:44px;color:#fff;font-weight:600}
-@media(prefers-reduced-motion:reduce){.segind{transition:none}}
+@media(prefers-reduced-motion:reduce){.segind,.navline{transition:none}}
 .pktab:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .evtop{display:flex;align-items:center;flex-wrap:wrap;gap:12px 20px;margin:0 0 20px}
 .evline{display:inline-flex;width:fit-content;max-width:100%;margin:0;font:700 13.5px var(--font-b);cursor:pointer}
@@ -550,6 +551,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .evpen{position:absolute;top:-10px;right:-10px;width:28px;height:28px;border-radius:50%;background:#2a2d3a;border:1px solid rgba(223,223,223,.3);display:grid;place-items:center;color:#fff}
 .evpick{position:absolute;top:calc(100% + 10px);left:0;z-index:20;width:260px;padding:10px;background:#1b1f2a;border:1px solid rgba(223,223,223,.25);border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.55)}
 .evpick .cw{display:block}
+@media(max-width:680px){.evpick{left:auto;right:0;width:min(260px,calc(100vw - 48px))}}
 .evpick .cmb{width:100%;height:42px;box-sizing:border-box;border:1px solid rgba(223,223,223,.2);border-radius:12px;background-color:#18181b;color:#dfdfdf;padding:0 34px 0 12px;font:500 14px var(--font-b)}
 .evic{display:block;width:24px;height:24px;opacity:.7;image-rendering:pixelated}
 .evar{display:block;width:64px;height:8px}
@@ -789,7 +791,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkgrid .pkf.sbx{position:relative;flex-direction:column;align-items:flex-start;justify-content:center;gap:2px;height:72px;padding:0 14px 6px;border-radius:14px;overflow:hidden}
 .pkgrid .pkf.sbx span{font-size:13px;opacity:.7;letter-spacing:.02em}
 .pkgrid .pkf.sbx input{font:700 26px/1 var(--font-b);text-align:left}
-.sbx .sbtk{position:absolute;left:0;right:0;bottom:0;height:18px;cursor:ew-resize;touch-action:none;z-index:2}
+.sbx .sbtk{position:absolute;left:0;right:0;bottom:0;height:18px;cursor:ew-resize;touch-action:pan-y;z-index:2}
 .sbx .sbar{pointer-events:none;position:absolute;left:0;bottom:0;height:5px;width:var(--w);background:var(--bc);border-radius:0 3px 0 0;transition:width .15s,background .15s,height .12s}
 .sbx:has(.sbtk:hover) .sbar,.sbx.sbdrag .sbar{height:8px}
 .sbx.sbdrag .sbar{transition:background .15s,height .12s}
@@ -1941,10 +1943,10 @@ document.addEventListener("keydown",e=>{if(e.key==="Escape")pkTipHide()});
 addEventListener("scroll",e=>{if(e.target.closest&&e.target.closest(".pktabs"))return;pkTipHide()},true);addEventListener("resize",pkTipHide);
 addEventListener("load",()=>{const go=()=>["sprites-shiny.webp","sprites-shiny-forms.webp"].forEach(u=>{new Image().src=u});setTimeout(go,1200)});
 let segQ=0;
-function segSyncAll(){cancelAnimationFrame(segQ);segQ=requestAnimationFrame(()=>document.querySelectorAll(".tabs,.seg").forEach(b=>segPlace(b,false)))}
+function segSyncAll(){cancelAnimationFrame(segQ);segQ=requestAnimationFrame(()=>{document.querySelectorAll(".tabs,.seg").forEach(b=>segPlace(b,false));navPlace(false)})}
 new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList.contains("segind"))&&!(m.addedNodes.length&&[...m.addedNodes].every(n=>n.classList&&n.classList.contains("segind")))))segSyncAll()})
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","hidden"]});
-addEventListener("load",segSyncAll);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segSyncAll);
+addEventListener("load",()=>{segSyncAll();navPlace(true)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segSyncAll);
 const PK_GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"];
 const PK_GROWXP=[1000000,600000,1640000,1059860,800000,1250000];
 const PK_GROWOPTS=PK_GROW.map((t,k)=>[k,t]).sort((a,b)=>PK_GROWXP[a[0]]-PK_GROWXP[b[0]]);
@@ -2011,7 +2013,7 @@ function renderPkDet(){
    <div class="pkstwrap"><div class="pkgrid pkstat">${PK_STATS.map(([l,k])=>sfld("s"+k,l,r[k])).join("")}</div><div class="pkradar" id="pkRadar">${pkRadarHtml(r)}</div></div>
    <h3 class="pks pksec pkminor">EV YIELD <button class="pkz" id="pkZero">Azzera EV di tutti i Pokémon</button></h3>
    <div class="pkgrid pkstat pkev">${PK_STATS.map(([l,k])=>fld("e"+k,l,pkEv(r,k),3," sbx")).join("")}</div>`}</div>`;
-  const ip=document.querySelector("#pdet .evpick input");if(ip)ip.focus();
+  const ip=document.querySelector("#pdet .evpick input");if(ip){ip.focus({preventScroll:true});const pk=ip.closest(".evpick");if(pk)pk.scrollIntoView({block:"nearest",inline:"nearest"})}
   const bar=document.querySelector("#pdet .pktabs"),on=bar&&bar.querySelector(".on");
   if(bar&&on){const prev=S.pkInd;S.pkInd=null;segPlace(bar,false,prev)}
   if(bar&&on){bar.scrollLeft=S.pkTabsX||0;const b=bar.getBoundingClientRect(),o=on.getBoundingClientRect();
@@ -2019,6 +2021,14 @@ function renderPkDet(){
     if(d)bar.scrollTo({left:bar.scrollLeft+d,behavior:"smooth"})}
 }
 function pkSelect(i){S.pkSel=i;S.evEdit=null;renderPkList();renderPkDet()}
+function navPlace(snap){
+  const nav=document.querySelector(".mnav"),act=nav&&nav.querySelector(".mn.on");if(!act||!nav.offsetWidth)return;
+  let ln=nav.querySelector(".navline");
+  if(!ln){ln=document.createElement("i");ln.className="navline nt";nav.prepend(ln);snap=true;new ResizeObserver(es=>{const c=es[0].contentRect,o=nav._sz;nav._sz={w:c.width,h:c.height};if(o&&Math.abs(c.width-o.w)>.5)navPlace(false)}).observe(nav)}
+  if(snap)ln.classList.add("nt");
+  ln.style.transform="translate("+(act.offsetLeft+act.offsetWidth/2-8)+"px,"+(act.offsetTop+act.offsetHeight+5)+"px)";
+  if(snap){ln.getBoundingClientRect();ln.classList.remove("nt")}
+}
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
   S.view=v; const pk=v==="pk";
@@ -2029,6 +2039,7 @@ function setView(v){
   $("mTr").toggleAttribute("aria-current",!pk); $("mPk").toggleAttribute("aria-current",pk);
   $("tPk").disabled=!S.pk; $("mPk").disabled=!S.pk;
   $("v-ed").classList.remove("pick");
+  navPlace(false);
   if(pk){renderPkList();if(!S.pkSel)S.pkSel=PK_IDS[0];renderPkDet();const s=$("pitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
 }
 // scrittura nella ROM: i record hanno sempre 44 byte, si cambiano solo quelli modificati, sul posto
@@ -2500,8 +2511,14 @@ $("pdet").addEventListener("pointerdown",e=>{const tk=e.target.closest&&e.target
   const set=ev=>{const inp=get();if(!inp)return;const lab=inp.closest(".sbx"),r=lab.getBoundingClientRect();
     const v=Math.round(Math.min(1,Math.max(0,(ev.clientX-r.left)/r.width))*255);lab.classList.add("sbdrag");
     inp.value=v;inp.dispatchEvent(new Event("input",{bubbles:true}));const u=lab.querySelector(".pkv u");if(u)u.textContent=v};
-  set(e);
-  const mv=ev=>set(ev),up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);const l=get();if(l)l.closest(".sbx").classList.remove("sbdrag")};
+  /* touch: un semplice tocco o uno scorrimento verticale non cambia il valore; serve un trascinamento orizzontale deciso */
+  const touch=e.pointerType!=="mouse",x0=e.clientX,y0=e.clientY;let on=!touch;
+  if(on)set(e);
+  const mv=ev=>{if(!on){const dx=Math.abs(ev.clientX-x0),dy=Math.abs(ev.clientY-y0);
+      if(dy>10&&dy>dx){up();return}
+      if(dx<12||dx<dy*1.5)return;on=true}
+    set(ev)};
+  const up=()=>{removeEventListener("pointermove",mv);removeEventListener("pointerup",up);removeEventListener("pointercancel",up);const l=get();if(l)l.closest(".sbx").classList.remove("sbdrag")};
   addEventListener("pointermove",mv);addEventListener("pointerup",up);addEventListener("pointercancel",up)});
 ["input","focusin"].forEach(t=>$("pdet").addEventListener(t,e=>{const u=e.target.closest&&e.target.closest(".pkv")?.querySelector("u");if(u)u.textContent=e.target.value}));
 $("pdet").addEventListener("input",e=>{
