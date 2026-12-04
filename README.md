@@ -10,15 +10,30 @@ Platinum Trainer Editor is a tool designed to edit trainer data and battle condi
 
 ## Features
 
-- **Trainer Editor** – Browse and edit trainers from Pokémon Platinum.
-- **Pokémon Editor** - Still work in progress.
-- **Trainer Teams** – Modify Pokémon assigned to each trainer.
-- **Pokémon Conditions** – Configure battle conditions such as starting HP and status conditions.
+**Trainers**
+
+- **Trainer Editor** – Browse and edit trainers from Pokémon Platinum, with search and filtering by name, class, Pokémon, held items and moves.
+- **Trainer Teams** – Change species, forms, levels, held items and moves of every Pokémon a trainer uses. Trainer AI flags and bag items are editable too.
+- **Nature** – Choose the Nature of each trainer Pokémon, or leave it on *Default*.
+- **IVs** – Set custom IVs for each trainer Pokémon.
+- **Shiny** – Make any trainer Pokémon shiny.
+- **Pokémon Conditions** – Starting HP and status conditions.
 - **Battle Settings** – Manage single and double battle configurations.
-- **Search and Filtering** – Find trainers by name, class, Pokémon, held items, and moves.
+
+**Pokémon Editor**
+
+- Base stats (with radar chart), types, abilities and EV yield.
+- Evolutions, TM/HM compatibility and learnsets.
+- Still a work in progress; the "Other" tab is not available yet.
+
+**Export and compatibility**
+
+- **ROM Export** – Generate a modified Pokémon Platinum ROM directly in your browser. The Nature, IV, shiny, HP and status code is injected into DSPRE's synthetic overlay (the editor looks for free space on its own), so it does not conflict with other overlay patches.
+- **DSPRE Compatibility** – Export modified trainer data files for use with DSPRE. Trainer data stays valid and readable in DSPRE (Nature and IVs are not shown there, since they live in the injected tables).
+- **Changelog** – Download a readable text list of every change you made.
 - **JSON Import and Export** – Export and import trainer data for easier editing and backup.
-- **DSPRE Compatibility** – Export modified trainer data files for use with DSPRE.
-- **ROM Export** – Generate a modified Pokémon Platinum ROM directly in your browser.
+- **Reloading a patched ROM** – Natures, IVs, shiny, HP and status already in a ROM patched by this editor are read back when you load it again.
+- **Mobile friendly** – The layout adapts to phones and tablets.
 - **Local Processing** – Your ROM is processed locally and is never uploaded to a server.
 
 ## Requirements
@@ -34,7 +49,7 @@ The synthetic overlay functionality requires the ARM9 expansion. If the required
 1. Open the [online editor](https://kkvzn.github.io/Plat-Trainer-Editor/).
 2. Select your Pokémon Platinum (USA) ROM.
 3. Browse the trainer list and select a trainer.
-4. Edit the trainer's Pokémon and battle conditions.
+4. Edit the trainer's Pokémon: species, level, item, moves, Nature, IVs, shiny and starting HP/status.
 5. Export the modified ROM or the trainer data files for DSPRE.
 6. Test your modified ROM in an emulator.
 
@@ -69,7 +84,9 @@ For macOS and Linux, run the appropriate Electron Builder command on the target 
 
 The trainer editing and ROM export workflow is functional and has been tested with melonDS.
 
-The project is still under development. Additional trainer editing features and improvements may be introduced in future releases.
+Nature and IV support has been checked by emulating the game's own party-building routine with the patched code, using the real trainer data of Pokémon Platinum (USA): the Nature and IVs chosen in the editor reach the right trainer and the right Pokémon slot. Checking the final stats in a real game is still recommended for important changes (for example, a level 100 Pokémon with distinct IVs makes every stat distinguishable).
+
+The project is still under development. Additional features and improvements may be introduced in future releases.
 
 ## Future Plans
 

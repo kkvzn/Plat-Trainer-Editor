@@ -910,8 +910,6 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
       <button class="btn" id="bGen">Genera e controlla</button>
       <button class="btn pri" id="bRom" disabled>ROM patchata (zip)</button>
       <button class="btn" id="bLog" disabled>Genera Changelog (txt)</button>
-      <button class="btn" id="bPw" disabled title="File calc_overrides.json da mettere nella cartella del progetto di Pokeweb (con la modifica a trpok.rb), così Natura e IV restano a ogni Sync Data to Calc">File per Pokeweb (json)</button>
-      <button class="btn" id="bCalc" disabled title="Script da incollare nella console del calcolatore di danni (Dynamic Calc) per vedere Natura e IV impostati qui">Script per il calcolatore</button>
       <button class="btn" id="bData" disabled>File allenatori per DSPRE (zip)</button>
     </div>
     <div class="note" id="dNote"></div>
@@ -955,7 +953,6 @@ const NSITES = [
 ];
 const NAT_CODE = hexb("0e181799f44600f018f8398860470e180799f44600f011f8109860470e180899f44600f00af8398860470e180999f44600f003f81398604700bf23486843000c800000198069c00040182049204b0a889a4237d0824201d00431f8e74988320e10235a43101c3202120e0b235a4380183204120e06235a4380183206120e8018144b021c5a43120c19235a43801a192800d31938091a00d51931152041430e4b0a1c5a43120c19235a43891a192900d3193909027018b04203d219221202521ab01a061c704700bfed04000000883c02ffff00003d0a00003d0a0000"), NAT_PTR = 204, NAT_STUB = 14;
 const NATURES = ["Ardita","Schiva","Audace","Decisa","Birbona","Sicura","Docile","Placida","Scaltra","Fiacca","Timida","Lesta","Seria","Allegra","Ingenua","Modesta","Mite","Quieta","Ritrosa","Ardente","Calma","Gentile","Vivace","Cauta","Furba"];
-const NAT_EN = ["Hardy","Lonely","Brave","Adamant","Naughty","Bold","Docile","Relaxed","Impish","Lax","Timid","Hasty","Serious","Jolly","Naive","Modest","Mild","Quiet","Bashful","Rash","Calm","Gentle","Sassy","Careful","Quirky"];
 const NAT_ST = ["Att","Dif","Vel","Att. Sp.","Dif. Sp."];
 const natLabel = n => { const u = Math.floor(n/5), d = n%5; return NATURES[n] + (u===d ? " (neutra)" : " (+" + NAT_ST[u] + " −" + NAT_ST[d] + ")") };
 function natBlock(list, base){
@@ -2098,24 +2095,6 @@ function patchedRom(list,solo,withData){
   return applyPk(applyData(rom));
 }
 const statusName=v=>(STATUSES.find(s=>s.v===v)||{label:"Stato 0x"+v.toString(16)}).label;
-// script per Dynamic Calc (setdex[specie][«Lvl N Allenatore»] = {tr_id, sub_index, nature, ivs:{hp,at,df,sa,sd,sp}}): sovrascrive Natura e IV dei Pokémon modificati
-function calcScript(){
-  const o={};
-  for(const t of S.trainers)t.mons.forEach((m,i)=>{const c=S.cfg.get(key(t.id,i));if(!hasNat(c)&&!hasIv(c))return;o[t.id+":"+i]=[hasNat(c)?NAT_EN[c.nat]:null,hasIv(c)?c.iv:null]});
-  return `// Natura e IV impostati con Plat Trainer Editor. Incolla nella console del calcolatore (F12 > Console), poi riseleziona l'allenatore.
-(function(o,N0){var K=["hp","at","df","sa","sd","sp"],n=0;for(var sp in setdex)for(var nm in setdex[sp]){var s=setdex[sp][nm],id=s.tr_id>=N0?s.tr_id-N0:s.tr_id,e=o[id+":"+s.sub_index];if(!e)continue;if(e[0])s.nature=e[0];if(e[1]){s.ivs={};K.forEach(function(k,j){s.ivs[k]=e[1][j]})}n++}console.log(n+" set aggiornati")})(${JSON.stringify(o)},${S.N0});`;
-}
-function savePw(){
-  const sets={};
-  for(const t of S.trainers)t.mons.forEach((m,i)=>{const c=S.cfg.get(key(t.id,i));if(!hasNat(c)&&!hasIv(c))return;const e={};if(hasNat(c))e.nature=NAT_EN[c.nat];if(hasIv(c))e.ivs=c.iv.slice();sets[t.id+":"+i]=e});
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify({n0:S.N0,sets},null,1)],{type:"application/json"}));a.download="calc_overrides.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
-  toast("calc_overrides.json scaricato: mettilo nella cartella del progetto di Pokeweb.");
-}
-async function saveCalc(){
-  const t=calcScript();
-  try{await navigator.clipboard.writeText(t);toast("Script copiato: incollalo nella console del calcolatore.");return}catch(_){}
-  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([t],{type:"text/plain"}));a.download="script-calcolatore.txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);toast("Script scaricato come file di testo.");
-}
 function renderDrawer(){
   const e=entries(),solo=soloIds(),u=usedBytes();
   $("dCount").textContent=e.length;$("dSolo").textContent=solo.length;$("dCap").textContent=S.useSyn?(u?u+" byte (overlay)":"nessuno"):(u>REGION?"troppi":u)+" / "+REGION;$("dBar").style.width=S.useSyn?(u?"3%":"0%"):Math.min(100,u/REGION*100)+"%";
@@ -2123,7 +2102,7 @@ function renderDrawer(){
   const D=S.trainers.filter(vanDiff);
   $("dData").innerHTML=D.length?`<tr><th>Allenatore</th><th>ID</th><th>Squadra</th><th>Doppio</th><th>File</th></tr>`+D.map(t=>`<tr><td>${esc(t.name||"(senza nome)")}</td><td class="mono">${t.id}</td><td>${t.mons.map(m=>esc(S.texts.species[m.species]||"?")+" Lv."+m.level).join(", ")}</td><td>${t.double?(t.paired?"in coppia":"da solo"):"no"}</td><td class="mono">${String(t.id).padStart(4,"0")}</td></tr>`).join(""):`<tr><td class="note">Nessun allenatore con dati modificati.</td></tr>`;
   $("dChecks").innerHTML="";$("bRom").disabled=true;$("bData").disabled=true;$("dNote").textContent="";
-  $("bLog").disabled=true;$("bCalc").disabled=true;$("bPw").disabled=true;
+  $("bLog").disabled=true;
 }
 function generate(){
   const list=curList(),solo=soloIds(),out=[];
@@ -2174,7 +2153,7 @@ function generate(){
   }
   S.gen=okA?{list,solo,a:S.arm9}:null;
   $("dChecks").innerHTML=out.join("");
-  $("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);$("bLog").disabled=!hasChanges();$("bCalc").disabled=$("bPw").disabled=!(natList().length||ivList().length);
+  $("bRom").disabled=!okA;$("bData").disabled=!(D.length&&okD);$("bLog").disabled=!hasChanges();
   $("dNote").textContent=(okA||(D.length&&okD))?"Scegli cosa salvare. La ROM patchata contiene tutto: codice (overlay sintetico di DSPRE, o ARM9 se manca la patch) e dati degli allenatori. I file per DSPRE servono se preferisci modificare le cartelle estratte. Il changelog è un file di testo con l'elenco di tutte le modifiche.":"Controllo non superato: non salvare nulla.";
 }
 /* zip senza compressione */
@@ -2601,7 +2580,7 @@ $("det").addEventListener("keydown",e=>{const bar=e.target.closest&&e.target.clo
   if(e.key==="ArrowRight"||e.key==="ArrowUp")v=cur+st;else if(e.key==="ArrowLeft"||e.key==="ArrowDown")v=cur-st;else if(e.key==="Home")v=1;else if(e.key==="End")v=100;
   if(v===null)return;e.preventDefault();v=Math.min(100,Math.max(1,v));hpPaint(bar,v);hpCommit(bar,v)});
 $("bPatch").onclick=()=>{const d=$("drawer");d.hidden=!d.hidden;if(!d.hidden){setStep(3);renderDrawer();d.scrollIntoView({behavior:"smooth",block:"nearest"})}else setStep(2)};
-$("bGen").onclick=generate;$("bRom").onclick=saveRom;$("bData").onclick=saveData;$("bLog").onclick=saveLog;$("bCalc").onclick=saveCalc;$("bPw").onclick=savePw;
+$("bGen").onclick=generate;$("bRom").onclick=saveRom;$("bData").onclick=saveData;$("bLog").onclick=saveLog;
 setStep(1);
 /* fallback per i browser senza :open: segue l'apertura del menu a mano */
 if(!(window.CSS&&CSS.supports&&CSS.supports("selector(:open)"))){
