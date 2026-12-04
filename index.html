@@ -838,6 +838,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .hpm:hover{color:#fff}.hpm:focus-visible{outline:2px solid var(--accent);border-radius:4px}
 .hprow:has(.hpwrap){align-items:start;margin-bottom:0}.hprow:has(.hpwrap) .hpin{margin-top:-7px}
 #v-ed .mon>.mcol:first-child{gap:26px}#v-ed .mon .cond.sec+.sec{margin-top:0}
+#pkHatch{opacity: 0.5;}
 </style>
 
 <div class="wrap">
@@ -1953,11 +1954,9 @@ function pkOtherHtml(i,r){
    <div class="pkgrid pkoth">${sel("o20","Gruppo uova 1",r[20],[[0,"Nessuno"]].concat(PK_EGGG))}${sel("o21","Gruppo uova 2",r[21],[[0,"Nessuno"]].concat(PK_EGGG))}
     ${nf("o17","Cicli di schiusa",r[17],255,`<em class="pksteps" id="pkSteps"><small>≈ ${pkFmt(pkSteps(r[17]))} passi</small></em>`)}
     <div class="pkf pkro"><span>Si schiude in</span><b id="pkHatch">${hatch}</b></div></div>
-   <p class="pnote">Il risultato è la forma base della linea evolutiva (dalle evoluzioni salvate qui). Nel gioco alcuni baby dipendono dallo strumento tenuto dai genitori: quella regola non è nei dati e non si modifica da qui.</p>
    <h3 class="pks pksec pkminor">GENERE</h3>
    <div class="pkgrid pkoth pkgend">${sel("g","Rapporto di genere",g,gopts)}${nf("o16","Soglia (0–255)",g,255)}</div>
-   <div class="gprev" id="pkGen">${pkGendHtml(g)}</div>
-   <p class="pnote">Soglia: il Pokémon è femmina se il byte basso del suo PID è minore della soglia. 0 = solo maschio, 254 = solo femmina, 255 = senza genere.</p>`}
+   <div class="gprev" id="pkGen">${pkGendHtml(g)}</div>`}
 const PK_TABS=[["stat","Statistiche"],["evo","Evoluzioni"],["tm","TM/HM"],["learn","Learnset"],["other","Altro"]];
 function renderPkDet(){
   const i=S.pkSel,tab=S.pkTab||"stat"; if(!S.pk||!i||!S.pk[i])return;
