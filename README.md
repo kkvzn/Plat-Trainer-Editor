@@ -24,9 +24,11 @@ Platinum Trainer Editor is a tool designed to edit trainer data and battle condi
 
 - Base stats, types, abilities and EV yield.
 - Evolutions, TM/HM compatibility and learnsets.
-- Catch rate, base experience yield, growth curve and Pokédex color.
+- Catch rate, base experience yield, base friendship, growth curve and Pokédex color.
+- Held items of wild Pokémon (common and rare slot), with their chances.
 - Egg groups, hatch steps and the species an egg hatches into.
 - Gender ratio with a live ♂/♀ preview.
+- Info tooltips that briefly explain the less obvious fields.
 
 **Export and compatibility**
 
