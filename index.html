@@ -528,6 +528,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .segind.nt{transition:none}
 .pkinfo{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #6b7080;background:none;color:#aeb3c2;font:600 11px/1 var(--font-b);cursor:help;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .pkinfo:hover,.pkinfo:focus-visible{color:#fff;border-color:#fff}
+.pks .pkinfo{align-self:center}
 #pktip{position:fixed;z-index:60;background:#1c1f2a;border:1px solid #3a3f50;border-radius:14px;padding:14px 16px;color:#dfdfdf;font:400 13px/1.45 var(--font-b);box-shadow:0 10px 30px #0008}
 #pktip b{color:#fff;font:600 14px var(--font-b)}
 #pktip p{margin:8px 0 0}
@@ -1960,9 +1961,9 @@ const pkPct=x=>(Math.round(x*10)/10).toLocaleString("it-IT")+"%";
 const pkGP=v=>{const f=v===254?100:v===0?0:v/256*100;return "♂ "+pkPct(100-f)+" / ♀ "+pkPct(f)};
 const PK_GEND=[[0,"Solo maschio"],[31,0],[63,0],[127,0],[191,0],[225,0],[254,"Solo femmina"],[255,"Senza genere"]].map(([v,t])=>[v,t||pkGP(v)]);
 const PK_TIPS={
- catch:`<b>Tasso di cattura</b> (0–255)<p>Indica quanto è facile catturare il Pokémon. Più il valore è alto, più è facile; più è basso, più è difficile. Con 0 è praticamente impossibile da catturare.</p>`,
- friend:`<b>Amicizia base</b> (0–255)<p>Indica quanta amicizia ha il Pokémon quando lo ottieni. Più il valore è alto, più è già affezionato.</p>`,
- exp:`<b>Esperienza base</b> (0–255)<p>Indica quanta esperienza ottiene chi lo sconfigge. Più il valore è alto, più esperienza viene data; più è basso, meno ne viene data. L'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p>`};
+ main:`<p><b>Tasso di cattura</b> (0–255): quanto è facile catturare il Pokémon. Più è alto, più è facile; con 0 è praticamente impossibile.</p><p><b>Esperienza base</b> (0–255): quanta esperienza dà chi lo sconfigge. Più è alto, più ne dà; l'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p><p><b>Amicizia base</b> (0–255): quanta amicizia ha il Pokémon quando lo ottieni. Più è alta, più è già affezionato.</p>`,
+ held:`<p><b>Comune:</b> 50% di probabilità</p><p><b>Raro:</b> 5% di probabilità</p><p><b>Stesso strumento nei due slot:</b> 100%</p>`
+};
 const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
 const pkCatchD=v=>v===0?"Non catturabile":pkTier(v,[[200,"Molto facile"],[120,"Facile"],[60,"Media"],[30,"Difficile"],[1,"Molto difficile"]]);
 const pkExpD=v=>pkTier(v,[[221,"Molto alta"],[181,"Alta"],[121,"Media"],[61,"Bassa"],[0,"Molto bassa"]]);
@@ -1977,12 +1978,6 @@ function pkHatchOf(i){
   const fam=S.fam[i],tg=new Set();
   for(const x of fam){const b=S.evo&&S.evo[x];if(!b)continue;for(let k=0;k<7;k++){const m=u16(b,6*k),t=u16(b,6*k+4);if(m&&t)tg.add(t)}}
   const root=fam.filter(x=>!tg.has(x));return root.length===1?root[0]:i}
-function pkItemNote(r){const a=u16(r,12),b=u16(r,14);
-  if(!a&&!b)return "Nessuno strumento: il Pokémon selvatico non ne tiene.";
-  if(a&&a===b)return "I due strumenti sono uguali: lo tiene sempre (100%).";
-  if(a&&!b)return "Solo lo strumento comune: viene tenuto con il 50%.";
-  if(!a&&b)return "Solo lo strumento raro: viene tenuto con il 5%.";
-  return "Se sono diversi: lo strumento comune viene tenuto con il 50%, quello raro con il 5%.";}
 function pkOtherHtml(i,r){
   const sel=(key,lab,val,opts)=>{const has=opts.some(([v])=>v===val);
     return `<label class="pkf pkfs"><span>${lab}</span><select class="formsel" data-pk="${key}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}${has?"":`<option value="${val}" selected>Valore ${val}</option>`}</select></label>`};
@@ -1992,11 +1987,10 @@ function pkOtherHtml(i,r){
   const gopts=PK_GEND.concat(preset?[]:[[g,"Personalizzato ("+g+")"]]);
   const hr=pkHatchOf(i),eg=r[20]===15&&r[21]===15;
   const hatch=eg?"Non può schiudere uova":(hr===i?esc(pkName(i)):esc(pkName(hr)));
-  return `<h3 class="pks pkmain">CATTURA E CRESCITA</h3>
-   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255,`<em class="pksteps" id="pkCatchD"><small>${pkCatchD(r[8])}</small></em>`,"catch")}${nf("o9","Esperienza base",r[9],255,`<em class="pksteps" id="pkExpD"><small>${pkExpD(r[9])}</small></em>`,"exp")}${nf("o18","Amicizia base",r[18],255,"","friend")}${sel("o19","Curva di crescita",r[19],PK_GROWOPTS)}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
-   <h3 class="pks pksec pkminor">STRUMENTI TENUTI IN NATURA</h3>
+  return `<h3 class="pks pkmain">CATTURA E CRESCITA<button type="button" class="pkinfo" data-tip="main" aria-label="Cos'è: cattura e crescita">i</button></h3>
+   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255,`<em class="pksteps" id="pkCatchD"><small>${pkCatchD(r[8])}</small></em>`)}${nf("o9","Esperienza base",r[9],255,`<em class="pksteps" id="pkExpD"><small>${pkExpD(r[9])}</small></em>`)}${nf("o18","Amicizia base",r[18],255,"")}${sel("o19","Curva di crescita",r[19],PK_GROWOPTS)}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
+   <h3 class="pks pksec pkminor">STRUMENTI TENUTI IN NATURA<button type="button" class="pkinfo" data-tip="held" aria-label="Cos'è: strumenti tenuti in natura">i</button></h3>
    <div class="pkgrid pkoth pkitems">${itf(12,"Strumento comune",u16(r,12))}${itf(14,"Strumento raro",u16(r,14))}</div>
-   <p class="pnote" id="pkItemNote">${pkItemNote(r)}</p>
    <h3 class="pks pksec pkminor">UOVA</h3>
    <div class="pkgrid pkoth">${sel("o20","Gruppo uova 1",r[20],[[0,"Nessuno"]].concat(PK_EGGG))}${sel("o21","Gruppo uova 2",r[21],[[0,"Nessuno"]].concat(PK_EGGG))}
     ${nf("o17","Cicli di schiusa",r[17],255,`<em class="pksteps" id="pkSteps"><small>≈ ${pkFmt(pkSteps(r[17]))} passi</small></em>`)}
