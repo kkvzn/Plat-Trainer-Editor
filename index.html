@@ -57,14 +57,14 @@ body:has(#v-ed:not([hidden])) header.top{position:sticky;top:0;z-index:60;backgr
 @supports selector(:open){select:open{background-image:var(--chev-up)!important}}
 select.is-open{background-image:var(--chev-up)!important}
 .cmb:focus{background-image:var(--chev-up)}
-.formsel{appearance:none;-webkit-appearance:none;border:1px solid rgba(223,223,223,.2);border-radius:999px;background:#18181b var(--chev) no-repeat right 11px center;height:34px;padding:0 32px 0 14px;line-height:32px;font:500 13px var(--font-d);color:#cfd2d9;cursor:pointer;max-width:100%}
+.formsel{appearance:none;-webkit-appearance:none;border:1px solid rgba(223,223,223,.2);border-radius:999px;background:#18181b var(--chev) no-repeat right 11px center;height:34px;padding:0 32px 0 16px;line-height:32px;font:500 13px var(--font-d);color:#cfd2d9;cursor:pointer;max-width:100%}
 .ivrow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.ivc{display:flex;flex-direction:column;gap:4px;font:600 11px var(--font-b);color:var(--mute)}.ivc input{width:100%;box-sizing:border-box;padding:8px 6px;text-align:center;border:1px solid rgba(223,223,223,.2);border-radius:10px;background:#18181b;color:var(--fg);font:600 14px var(--font-b)}.ivs .note{margin-top:8px}
 .formsel:hover{border-color:rgba(223,223,223,.4)}
 .formsel:focus-visible{outline: none;}
 .nup{color:#ff6b6b}.ndn{color:#5aa9ff}
 @supports (appearance:base-select){
 .natw .natsel.rich,.natsel.rich::picker(select){appearance:base-select}
-.natw .natsel.rich{width:auto;field-sizing:content;min-height:0;display:inline-flex;align-items:center;white-space:nowrap;padding:0 24px 0 10px;background-position:right 8px center;font-size:12px}
+.natw .natsel.rich{width:auto;field-sizing:content;min-height:0;display:inline-flex;align-items:center;white-space:nowrap;padding:0 24px 0 16px;background-position:right 8px center;font-size:12px}
 .natsel.rich selectedcontent{white-space:pre}.natsel.rich selectedcontent .dst{display:none}
 .natsel.rich::picker-icon{display:none}
 .natsel.rich::picker(select){margin-top:4px;padding:4px;max-height:320px;overflow-y:auto;border:1px solid rgba(223,223,223,.2);border-radius:12px;background:#18181b;color:#dfdfdf}
@@ -78,7 +78,7 @@ select.is-open{background-image:var(--chev-up)!important}
 .natw .natsel.plain{width:auto;min-width:176px;max-width:100%;text-overflow:ellipsis;font-size:13px}
 /* su touch il select nativo non può colorare il testo: la scelta chiusa è nascosta e ridisegnata sopra con i colori (+ rosso, − blu); l'elenco nativo resta normale */
 .natbox{position:relative;display:flex;min-width:0;max-width:100%}.natw .natsel.plain{color:transparent}.natw .natsel.plain option{color:#dfdfdf}
-.natov{position:absolute;left:15px;right:34px;top:0;height:34px;line-height:34px;font:500 13px/34px var(--font-d);color:#cfd2d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.natov{position:absolute;left:17px;right:34px;top:0;height:34px;line-height:34px;font:500 13px/34px var(--font-d);color:#cfd2d9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .formsel option{background:#18181b;color:#dfdfdf}
 .logo{display:block;height:42px;width:auto;aspect-ratio:96/82}
 img.logo,.mn img{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
@@ -148,7 +148,7 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .filters .sw input{padding-right:38px}
 .sw.has .cx{display:grid}
 .filters .two{display:flex;gap:8px;flex-wrap:wrap;justify-content:space-between}
-.filters select{appearance:none;-webkit-appearance:none;border:1px solid rgba(223,223,223,.2);border-radius:999px;background:#18181b var(--chev) no-repeat right 11px center;height:34px;padding:0 32px 0 14px;line-height:32px;font-weight:600;font-size:13px;color:#cfd2d9;min-width:0;max-width:100%}
+.filters select{appearance:none;-webkit-appearance:none;border:1px solid rgba(223,223,223,.2);border-radius:999px;background:#18181b var(--chev) no-repeat right 11px center;height:34px;padding:0 32px 0 16px;line-height:32px;font-weight:600;font-size:13px;color:#cfd2d9;min-width:0;max-width:100%}
 .items{overflow:auto;flex:1;padding:0 6px 8px}
 .it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;padding:10px 12px;width:100%;text-align:left;background:none;border:0;border-left:3px solid transparent;border-radius:10px}
 .it:hover{background:var(--panel2)}
@@ -187,7 +187,7 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .mod2{background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:1px 9px;font-size:11.5px}
 .sh{font:600 17px var(--font-d);text-transform:uppercase;letter-spacing:.02em;margin:24px 0 12px;color:#eceef3}
 .sh .ct{color:var(--mute);font-weight:400;margin-left:8px}
-.foldb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;border-radius:8px;padding:2px 4px;margin:-2px -4px}
+.foldb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;border-radius:8px;padding:2px 8px;margin:-2px -8px}
 .foldb:hover{color:#fff}.foldb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .foldb .chev{margin-left:8px;color:var(--mute);transition:transform .18s}
 .foldb[aria-expanded="true"] .chev{transform:rotate(180deg)}
@@ -275,7 +275,7 @@ label.t{display:block;font:600 14px var(--font-d);letter-spacing:.03em;text-tran
 
 /* campi con elenco (specie, strumenti, mosse) */
 .cw{position:relative;display:block;min-width:0}
-.cmb{width:100%;min-width:0;padding:9px 34px 9px 14px;border:1px solid var(--line2);border-radius:12px;background:transparent var(--chev) no-repeat right 12px center;color:var(--fg);font:inherit}
+.cmb{width:100%;min-width:0;padding:9px 34px 9px 11px;border:1px solid var(--line2);border-radius:12px;background:transparent var(--chev) no-repeat right 12px center;color:var(--fg);font:inherit}
 .cmb[data-k="species"]{background-color:var(--field)}
 .cmb:disabled{opacity:.65;cursor:not-allowed;background-image:none}
 .cmb::placeholder{color:var(--mute);opacity:.6;font-style:italic}
@@ -407,8 +407,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   #v-ed .mtop{flex-wrap:nowrap;gap:8px}
   #v-ed .spr{zoom:1;margin:0 4px 0 0}
   #v-ed .mtop .cw.sp{flex:0 1 auto}
-  #v-ed .cmb[data-k="species"]{padding:12px 28px 12px 12px;border:0;border-radius:16px;background-color:#212428;font:600 16px var(--font-b)}
-  #v-ed .lvl{width:56px;padding:12px;border-radius:16px;background:#212428;font:400 16px var(--font-b)}
+  #v-ed .cmb[data-k="species"]{padding:12px 28px 12px 16px;border:0;border-radius:16px;background-color:#212428;font:600 16px var(--font-b)}
+  #v-ed .lvl{width:56px;padding:12px 12px 12px 16px;border-radius:16px;background:#212428;font:400 16px var(--font-b)}
   #v-ed .ab{font:400 14px var(--font-b)}.ab .k{opacity:.5;color:#fff}
   #v-ed .mrow .cw{flex:1 1 150px}
   #v-ed .mrow .cmb{padding:12px 28px 12px 12px;border:1px solid rgba(223,223,223,.2);border-radius:14px;background-color:#18181b;font-size:13px}
@@ -470,6 +470,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pksteps{font-style:normal;order:2;margin-left:auto;margin-right:10px;white-space:nowrap}.pksteps small{font:500 12px var(--font-b);color:#dfdfdf;opacity:.55}
 .pkoth .pkf:has(.pksteps) input{width:56px;flex:none;order:3}
 .pkoth .pkf span{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.pkfi .cw{flex:1;min-width:0;opacity:1!important}
+#edP .pkoth .pkfi .cmb{width:100%;height:100%;border:0;background:transparent;text-align:right;padding:0 4px 0 0;font:600 15px var(--font-b);color:#fff;outline:0}#edP .pkoth .pkfi .cw.has:focus-within .cmb{padding-right:34px}#edP .pkoth .pkfi .cmb::placeholder{color:#8d93a3;font-weight:500}
 .pkro{cursor:default;justify-content:space-between}
 .pkro b{font:600 15px var(--font-b);color:#fff;text-align:right}
 .gprev{max-width:640px;margin-top:16px}
@@ -848,6 +850,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .hpm:hover{color:#fff}.hpm:focus-visible{outline:2px solid var(--accent);border-radius:4px}
 .hprow:has(.hpwrap){align-items:start;margin-bottom:0}.hprow:has(.hpwrap) .hpin{margin-top:-7px}
 #v-ed .mon>.mcol:first-child{gap:26px}#v-ed .mon .cond.sec+.sec{margin-top:0}
+#v-ed .mon>.mcol:last-child{gap:16px}#v-ed .mon>.mcol:last-child .dm{margin-bottom:0}
+#v-ed .mon{row-gap:40px}
 #pkHatch{opacity: 0.5;}
 </style>
 
@@ -1591,7 +1595,6 @@ function monCard(t,m,i){
      </div>
    </div>
    <div class="mcol">
-     <label class="t" style="margin:0">Mosse</label>
      <div class="chk dm"><input type="checkbox" data-f="def" id="def${i}" ${m.def?"checked":""} ${S.learn||!m.def?"":"disabled"}><label for="def${i}"><b>Mosse di default</b> ${m.def&&!S.learn?'<span class="note">(tabella non trovata)</span>':""}</label></div>
      <div class="mv4">${(m.def?defaultMoves(m):m.moves).map((v,k)=>cmb("mv"+k,v,"moves","Mossa "+(k+1),m.def)).join("")}</div>
    </div></div>`;
@@ -1897,6 +1900,7 @@ function pkSet(i,k,val){
   const r=S.pk[i];
   if(k==="c"){r[25]=(r[25]&128)|(val&127);return}
   if(k==="g"){if(val>=0&&val<=255)r[16]=val;return}
+  if(k==="i12"||k==="i14"){const o=+k.slice(1);r[o]=val&255;r[o+1]=(val>>8)&255;return}
   const mo=/^o(\d+)$/.exec(k);if(mo){r[+mo[1]]=val&255;return}
   const m=/^([stae])(\d)$/.exec(k); if(!m)return; const n=+m[2];
   if(m[1]==="s")r[n]=val;
@@ -1957,6 +1961,7 @@ const pkGP=v=>{const f=v===254?100:v===0?0:v/256*100;return "♂ "+pkPct(100-f)+
 const PK_GEND=[[0,"Solo maschio"],[31,0],[63,0],[127,0],[191,0],[225,0],[254,"Solo femmina"],[255,"Senza genere"]].map(([v,t])=>[v,t||pkGP(v)]);
 const PK_TIPS={
  catch:`<b>Tasso di cattura</b> (0–255)<p>Indica quanto è facile catturare il Pokémon. Più il valore è alto, più è facile; più è basso, più è difficile. Con 0 è praticamente impossibile da catturare.</p>`,
+ friend:`<b>Amicizia base</b> (0–255)<p>Indica quanta amicizia ha il Pokémon quando lo ottieni. Più il valore è alto, più è già affezionato.</p>`,
  exp:`<b>Esperienza base</b> (0–255)<p>Indica quanta esperienza ottiene chi lo sconfigge. Più il valore è alto, più esperienza viene data; più è basso, meno ne viene data. L'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p>`};
 const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
 const pkCatchD=v=>v===0?"Non catturabile":pkTier(v,[[200,"Molto facile"],[120,"Facile"],[60,"Media"],[30,"Difficile"],[1,"Molto difficile"]]);
@@ -1972,16 +1977,26 @@ function pkHatchOf(i){
   const fam=S.fam[i],tg=new Set();
   for(const x of fam){const b=S.evo&&S.evo[x];if(!b)continue;for(let k=0;k<7;k++){const m=u16(b,6*k),t=u16(b,6*k+4);if(m&&t)tg.add(t)}}
   const root=fam.filter(x=>!tg.has(x));return root.length===1?root[0]:i}
+function pkItemNote(r){const a=u16(r,12),b=u16(r,14);
+  if(!a&&!b)return "Nessuno strumento: il Pokémon selvatico non ne tiene.";
+  if(a&&a===b)return "I due strumenti sono uguali: lo tiene sempre (100%).";
+  if(a&&!b)return "Solo lo strumento comune: viene tenuto con il 50%.";
+  if(!a&&b)return "Solo lo strumento raro: viene tenuto con il 5%.";
+  return "Se sono diversi: lo strumento comune viene tenuto con il 50%, quello raro con il 5%.";}
 function pkOtherHtml(i,r){
   const sel=(key,lab,val,opts)=>{const has=opts.some(([v])=>v===val);
     return `<label class="pkf pkfs"><span>${lab}</span><select class="formsel" data-pk="${key}" aria-label="${lab}">${opts.map(([v,t])=>`<option value="${v}"${v===val?" selected":""}>${esc(t)}</option>`).join("")}${has?"":`<option value="${val}" selected>Valore ${val}</option>`}</select></label>`};
   const nf=(key,lab,val,max,extra="",tip="")=>`<label class="pkf"><span>${lab}${tip?`<button type="button" class="pkinfo" data-tip="${tip}" aria-label="Cos'è: ${lab}">i</button>`:""}</span><input type="number" inputmode="numeric" min="0" max="${max}" step="1" value="${val}" data-pk="${key}" data-max="${max}" aria-label="${lab}">${extra}</label>`;
+  const itf=(o,lab,v)=>`<label class="pkf pkfi"><span>${lab}</span><span class="cw${v?" has":""}"><input class="cmb pkcmb" type="text" list="dl-items" data-pkit="${o}" value="${esc(evoLab("it",v))}" placeholder="Nessuno" autocomplete="off" aria-label="${lab}"><button type="button" class="cx" tabindex="-1" aria-label="Svuota il campo (nessuno strumento)" title="Svuota il campo">×</button></span></label>`;
   const g=r[16],preset=PK_GEND.some(([v])=>v===g);
   const gopts=PK_GEND.concat(preset?[]:[[g,"Personalizzato ("+g+")"]]);
   const hr=pkHatchOf(i),eg=r[20]===15&&r[21]===15;
   const hatch=eg?"Non può schiudere uova":(hr===i?esc(pkName(i)):esc(pkName(hr)));
   return `<h3 class="pks pkmain">CATTURA E CRESCITA</h3>
-   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255,`<em class="pksteps" id="pkCatchD"><small>${pkCatchD(r[8])}</small></em>`,"catch")}${nf("o9","Esperienza base",r[9],255,`<em class="pksteps" id="pkExpD"><small>${pkExpD(r[9])}</small></em>`,"exp")}${sel("o19","Curva di crescita",r[19],PK_GROWOPTS)}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
+   <div class="pkgrid pkoth">${nf("o8","Tasso di cattura",r[8],255,`<em class="pksteps" id="pkCatchD"><small>${pkCatchD(r[8])}</small></em>`,"catch")}${nf("o9","Esperienza base",r[9],255,`<em class="pksteps" id="pkExpD"><small>${pkExpD(r[9])}</small></em>`,"exp")}${nf("o18","Amicizia base",r[18],255,"","friend")}${sel("o19","Curva di crescita",r[19],PK_GROWOPTS)}${sel("c","Colore Pokédex",r[25]&127,PK_COLORS.map((t,k)=>[k,t]))}</div>
+   <h3 class="pks pksec pkminor">STRUMENTI TENUTI IN NATURA</h3>
+   <div class="pkgrid pkoth pkitems">${itf(12,"Strumento comune",u16(r,12))}${itf(14,"Strumento raro",u16(r,14))}</div>
+   <p class="pnote" id="pkItemNote">${pkItemNote(r)}</p>
    <h3 class="pks pksec pkminor">UOVA</h3>
    <div class="pkgrid pkoth">${sel("o20","Gruppo uova 1",r[20],[[0,"Nessuno"]].concat(PK_EGGG))}${sel("o21","Gruppo uova 2",r[21],[[0,"Nessuno"]].concat(PK_EGGG))}
     ${nf("o17","Cicli di schiusa",r[17],255,`<em class="pksteps" id="pkSteps"><small>≈ ${pkFmt(pkSteps(r[17]))} passi</small></em>`)}
@@ -2557,6 +2572,9 @@ function pkTmDo(n,on,fromCombo){
   if(fromCombo){const inp=document.querySelector("#pdet [data-pktm]");if(inp&&!inp.disabled)inp.focus()}
 }
 $("pdet").addEventListener("change",e=>{const el=e.target;
+  if(el.dataset&&el.dataset.pkit){const q=el.value.trim();let id=0;
+    if(q){id=S.rev&&S.rev.items?S.rev.items.get(q.toLowerCase()):undefined;if(id===undefined){toast("«"+q+"» non è nell'elenco: scegli uno strumento.");renderPkDet();return}}
+    pkSet(S.pkSel,"i"+el.dataset.pkit,id);pkRefresh(true);return}
   if(el.id==="pkLine"){S.pkLine=el.checked;return}
   if(!el.dataset||!el.dataset.pktm)return;
   const q=el.value.trim().toLowerCase();if(!q){return}
@@ -2564,7 +2582,7 @@ $("pdet").addEventListener("change",e=>{const el=e.target;
   if(n===undefined){toast("«"+el.value.trim()+"» non è tra le mosse che può ancora imparare: scegli una voce.");renderPkDet();return}
   pkTmDo(n,true,true)});
 $("pdet").addEventListener("input",e=>{const el=e.target;
-  if(el.dataset&&(el.dataset.lm!==undefined||el.dataset.ladd!==undefined)&&(!e.inputType||e.inputType==="insertReplacementText"))el.dispatchEvent(new Event("change",{bubbles:true}))});
+  if(el.dataset&&(el.dataset.lm!==undefined||el.dataset.ladd!==undefined||el.dataset.pkit!==undefined)&&(!e.inputType||e.inputType==="insertReplacementText"))el.dispatchEvent(new Event("change",{bubbles:true}))});
 $("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(!d||!S.learn||(d.ll===undefined&&d.lm===undefined&&d.ladd===undefined))return;
   const i=S.pkSel,L=S.learn[i];if(!L)return;
   const mvId=txt=>{const q=txt.trim().toLowerCase(),id=S.rev&&S.rev.moves&&S.rev.moves.get(q);return id>0?id:undefined};
@@ -2605,7 +2623,7 @@ $("pdet").addEventListener("click",e=>{
   const ta=e.target.closest("[data-tma]");if(ta){pkTmDo(+ta.dataset.tma,true);return}
   const tx=e.target.closest("[data-tmx]");if(tx){pkTmDo(+tx.dataset.tmx,false);return}
   const cx=e.target.closest(".cx");
-  if(cx&&cx.closest("#pdet")){const inp=cx.parentNode.querySelector(".cmb");pkSet(S.pkSel,inp.dataset.pk,0);pkRefresh(true);return}
+  if(cx&&cx.closest("#pdet")){const inp=cx.parentNode.querySelector(".cmb");pkSet(S.pkSel,inp.dataset.pkit?"i"+inp.dataset.pkit:inp.dataset.pk,0);pkRefresh(true);return}
   if(e.target.closest("#evReset")){const i=S.pkSel;if(!S.evo||!S.evo[i]||!evoMod(i))return;if(!confirm("Riportare le evoluzioni di questo Pokémon ai valori originali?"))return;S.evo[i].set((S.evoV&&S.evoV[i])||S.evo0[i]);S.evEdit=null;evoChanged(i);toast("Evoluzioni riportate ai valori "+(S.evoV&&S.evoV[i]?"originali del gioco.":"della ROM caricata."));return}
   if(e.target.closest("#pkRst")){if(!confirm("Riportare questo Pokémon ai valori originali? Le sue modifiche andranno perse."))return;const i=S.pkSel,src=(S.pkV&&S.pkV[i])||S.pk0[i];S.pk[i].set(src);if(S.evo&&S.evo[i]){S.evo[i].set((S.evoV&&S.evoV[i])||S.evo0[i]);S.fam=pkFamilies(S.evo)}if(S.learn&&S.learn[i])S.learn[i]=((S.learnV&&S.learnV[i])||S.learn0[i]).map(x=>x.slice());pkRefresh(true);toast("Pokémon riportato ai valori "+(S.pkV&&S.pkV[i]?"originali del gioco.":"della ROM caricata."))}
   else if(e.target.closest("#pkZero")){if(!confirm("Azzerare gli EV ottenuti da TUTTI i Pokémon?"))return;S.pk.forEach(r=>{r[10]=0;r[11]=0});pkRefresh(true);toast("EV azzerati per tutti i Pokémon.")}
