@@ -1987,7 +1987,7 @@ new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList
     for(const b of items(x.bar)){const dd=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(dd<bd){bd=dd;best=b}}
     x.ind.getBoundingClientRect();x.ind.classList.remove("nt");
     if(e.type==="pointercancel"||best===x.act){segPlace(x.bar,false);return}
-    lastDrag=0;best.click();
+    lastDrag=0;S.dragFrom={l:x.cur==null?x.l0:x.cur,w:x.w};best.click();S.dragFrom=null;
   };
   document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
   document.addEventListener("click",e=>{if(lastDrag&&Date.now()-lastDrag<350){e.stopPropagation();e.preventDefault()}},true);
@@ -2648,7 +2648,7 @@ $("pdet").addEventListener("change",e=>{const el=e.target,d=el.dataset;if(el.id=
     evoPut(b,k,4,16,id);evoChanged(i);toast("Evoluzione aggiunta: ora scegli metodo e livello.")}});
 $("pdet").addEventListener("keydown",e=>{if(e.key==="Escape"&&S.evEdit){S.evEdit=null;renderPkDet()}});
 $("pdet").addEventListener("click",e=>{
-  const tb=e.target.closest("[data-pktab]");if(tb){S.pkTabsX=tb.parentElement.scrollLeft;{const cur=tb.parentElement.querySelector(".on");S.pkInd=cur?{l:cur.offsetLeft,w:cur.offsetWidth}:null}S.pkTab=tb.dataset.pktab;S.evEdit=null;renderPkDet();return}
+  const tb=e.target.closest("[data-pktab]");if(tb){S.pkTabsX=tb.parentElement.scrollLeft;{const cur=tb.parentElement.querySelector(".on");S.pkInd=S.dragFrom||(cur?{l:cur.offsetLeft,w:cur.offsetWidth}:null);S.dragFrom=null}S.pkTab=tb.dataset.pktab;S.evEdit=null;renderPkDet();return}
   const ev=e.target.closest("[data-evedit]");if(ev){S.evEdit=S.evEdit===ev.dataset.evedit?null:ev.dataset.evedit;renderPkDet();return}
   if(S.evEdit&&!e.target.closest(".evpick")){S.evEdit=null;renderPkDet();return}
   const lx=e.target.closest("[data-lx]");if(lx&&S.learn){S.learn[S.pkSel].splice(+lx.dataset.lx,1);pkRefresh(true);return}
