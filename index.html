@@ -526,6 +526,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .segind{position:absolute;z-index:0;left:0;top:0;width:0;height:0;border-radius:10px;background:#474252;pointer-events:none;transition:transform .38s cubic-bezier(.65,0,.35,1),width .38s cubic-bezier(.65,0,.35,1),height .38s cubic-bezier(.65,0,.35,1)}
 .tabs>.segind{background:var(--accent)}
 .segind.nt{transition:none}
+.tabs>.on,.seg>.on,.pktabs>.on,.seg>[aria-pressed="true"]{touch-action:pan-y}
 .pkinfo{width:18px;height:18px;padding:0;border-radius:50%;border:1px solid #6b7080;background:none;color:#aeb3c2;font:600 11px/1 var(--font-b);cursor:help;flex:none;display:inline-flex;align-items:center;justify-content:center}
 .pkinfo:hover,.pkinfo:focus-visible{color:#fff;border-color:#fff}
 .pks .pkinfo{align-self:center}
@@ -1951,6 +1952,46 @@ let segQ=0;
 function segSyncAll(){cancelAnimationFrame(segQ);segQ=requestAnimationFrame(()=>{document.querySelectorAll(".tabs,.seg").forEach(b=>segPlace(b,false));navPlace(false)})}
 new MutationObserver(ms=>{if(ms.some(m=>!(m.target.classList&&m.target.classList.contains("segind"))&&!(m.addedNodes.length&&[...m.addedNodes].every(n=>n.classList&&n.classList.contains("segind")))))segSyncAll()})
   .observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:["class","aria-pressed","hidden"]});
+/* trascinamento dell'indicatore: si afferra la scheda attiva e si trascina sulle altre; al rilascio si seleziona quella più vicina */
+(()=>{
+  let d=null,lastDrag=0;
+  const items=bar=>[...bar.children].filter(b=>b.matches&&b.matches("button:not([disabled])"));
+  document.addEventListener("pointerdown",e=>{
+    if(e.button>0||!e.isPrimary)return;
+    const bar=e.target.closest&&e.target.closest(".tabs,.seg,.pktabs");if(!bar)return;
+    const act=bar.querySelector(":scope>.on,:scope>[aria-pressed=\"true\"]"),ind=bar.querySelector(":scope>.segind");
+    if(!act||!ind||!act.contains(e.target)||items(bar).length<2)return;
+    d={bar,act,ind,id:e.pointerId,x0:e.clientX,l0:act.offsetLeft,t0:act.offsetTop,w:act.offsetWidth,h:act.offsetHeight,moved:false};
+  });
+  document.addEventListener("pointermove",e=>{
+    if(!d||e.pointerId!==d.id)return;
+    const dx=e.clientX-d.x0;
+    if(!d.moved){
+      if(Math.abs(dx)<6)return;
+      d.moved=true;try{d.bar.setPointerCapture(e.pointerId)}catch(_){}
+      d.ind.classList.add("nt");d.bar.style.userSelect="none";d.bar.style.webkitUserSelect="none";
+    }
+    const its=items(d.bar),min=its[0].offsetLeft,max=its[its.length-1].offsetLeft+its[its.length-1].offsetWidth-d.w;
+    const l=Math.max(min,Math.min(max,d.l0+dx));d.cur=l;
+    d.ind.style.transform="translate("+l+"px,"+d.t0+"px)";
+    e.preventDefault();
+  });
+  const end=e=>{
+    if(!d||e.pointerId!==d.id)return;
+    const x=d;d=null;
+    if(!x.moved)return;
+    lastDrag=Date.now();x.bar.style.userSelect="";x.bar.style.webkitUserSelect="";
+    try{x.bar.releasePointerCapture(e.pointerId)}catch(_){}
+    const c=(x.cur==null?x.l0:x.cur)+x.w/2;
+    let best=x.act,bd=Infinity;
+    for(const b of items(x.bar)){const dd=Math.abs(b.offsetLeft+b.offsetWidth/2-c);if(dd<bd){bd=dd;best=b}}
+    x.ind.getBoundingClientRect();x.ind.classList.remove("nt");
+    if(e.type==="pointercancel"||best===x.act){segPlace(x.bar,false);return}
+    lastDrag=0;best.click();
+  };
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+  document.addEventListener("click",e=>{if(lastDrag&&Date.now()-lastDrag<350){e.stopPropagation();e.preventDefault()}},true);
+})();
 addEventListener("load",()=>{segSyncAll();navPlace(true)});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(segSyncAll);
 const PK_GROW=["Medio veloce","Erratico","Fluttuante","Medio lento","Veloce","Lento"];
 const PK_GROWXP=[1000000,600000,1640000,1059860,800000,1250000];
