@@ -49,8 +49,8 @@ body:has(#v-ed:not([hidden])) header.top{position:sticky;top:0;z-index:60;backgr
 .ivtg:focus-visible{outline:2px solid var(--accent)}.ivtg .chev{transition:transform .2s}.ivtg.open .chev{transform:rotate(180deg)}
 .ivs[hidden]{display:none}
 .abrow:empty{display:none}
-/* PC: abilità dopo la Natura (con il menu Forma, su una riga sotto); mobile: abilità su una riga sopra a Natura e Forma */
-.abrow .ab{order:3}.abrow [data-f="form"]~.ab{flex-basis:100%}
+/* con il menu Forma: abilità su una riga sopra, Natura e Forma sotto; senza forma (PC): abilità dopo la Natura; mobile: abilità su una riga sopra */
+.abrow .ab{order:3}.abrow:has([data-f="form"]) .ab{order:-1;flex-basis:100%}.abrow:has([data-f="form"]){row-gap:16px}
 @media (max-width:700px){.abrow .ab{order:-1;flex-basis:100%}#v-ed .abrow{row-gap:16px}}
 .abrow{margin-top:-6px;display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px}
 /* freccetta in su quando il menu è aperto (select) o il campo di ricerca è attivo */
@@ -237,7 +237,7 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
   background-size: 3680px 80px !important;
 }
 .spr.none{background:var(--panel2);display:grid;place-items:center;color:var(--mute);font:12px var(--font-m)}
-.ab{font:500 13.5px var(--font-d);text-transform:uppercase;letter-spacing:.02em}.ab .k{color:var(--mute);margin-right:6px}
+.ab{font:500 13.5px var(--font-d);text-transform:uppercase;letter-spacing:.02em}.ab .k{color:var(--mute);margin-right:6px;text-transform:none}
 .lvl{width:72px;padding:8px 8px 8px 12px;border:0;border-radius:12px;background:var(--field);font-weight:600}
 label.t{display:block;font:600 14px var(--font-d);letter-spacing:.03em;text-transform:uppercase;color:#dfe2e8;margin-bottom:8px}
 .sec .sub2{color:var(--mute);font-weight:400;text-transform:none;letter-spacing:0;font-size:12px;margin-left:6px}
@@ -1703,8 +1703,8 @@ function natSel(t,m,c,i){
 }
 function formSel(m,i){
   const L=TR_FORMS[m.species];if(!L)return "";
-  const opts=L.map((n,k)=>`<option value="${k}"${k===m.form?" selected":""}>Forma: ${n}</option>`).join("")+(m.form>=L.length?`<option value="${m.form}" selected>Forma ${m.form}</option>`:"");
-  return `<select class="formsel" data-f="form" aria-label="Forma del Pokémon dello slot ${i+1}" title="Cambia la forma di questo Pokémon">${opts}</select>`;
+  const opts=L.map((n,k)=>`<option value="${k}"${k===m.form?" selected":""}>${n}</option>`).join("")+(m.form>=L.length?`<option value="${m.form}" selected>${m.form}</option>`:"");
+  return `<span class="natw"><span class="t">Forma</span><select class="formsel" data-f="form" aria-label="Forma del Pokémon dello slot ${i+1}" title="Cambia la forma di questo Pokémon">${opts}</select></span>`;
 }
 const PK_FORM={496:[386,"Attacco"],497:[386,"Difesa"],498:[386,"Velocità"],499:[413,"Sabbia"],500:[413,"Scarti"],501:[487,"Originale"],502:[492,"Cielo"],503:[479,"Calore"],504:[479,"Lavaggio"],505:[479,"Gelo"],506:[479,"Vortice"],507:[479,"Taglio"]};
 const PK_IDS=(()=>{const a=[];for(let i=1;i<=493;i++)a.push(i);for(let i=496;i<=507;i++)a.push(i);return a})();
