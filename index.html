@@ -459,6 +459,77 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkf input{width:100%;min-width:0;padding:0;border:0;outline:0;background:none;color:#fff;font:500 20px/1.2 var(--font-b);-moz-appearance:textfield;appearance:textfield}
 .pkf input::-webkit-inner-spin-button{opacity:.55}
 .pkoth .pkf input::-webkit-inner-spin-button{margin-left:8px}
+/* Encounter Editor */
+#edE .it{padding:14px 12px}
+#edE .it .n{font:700 17px/1.1 var(--font-b);text-transform:uppercase}
+#edE .it .id{align-self:center;font:400 13px var(--font-b);opacity:.5}
+#edE .det{min-height:640px;position:relative}
+#edE .pkh .rst{position:absolute;top:22px;right:24px;margin:0}
+.enbox{display:grid;gap:0;max-width:720px}
+.enseg{display:flex;width:max-content;max-width:100%;padding:8px;gap:4px;border-radius:16px;margin:16px 0 0}
+.enseg .sg{width:164px;height:68px;padding:0;border-radius:10px;font:500 16px var(--font-b);text-align:center}
+.ensec{margin-top:32px}.ensec[hidden]{display:none}
+.enhead{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;margin-bottom:16px}
+.enti{margin:0;align-items:center;gap:12px}
+.enic{flex:none;image-rendering:pixelated}
+.enrow+.enrow{margin-top:8px}.enrow.ng{margin-top:24px}
+.enrate{display:flex;align-items:center;gap:10px;height:46px;padding:0 14px;max-width:320px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:14px;cursor:text}
+.enrate span{font-size:14px;white-space:nowrap;display:inline-flex;align-items:center;gap:8px}
+.enrate input{flex:1;min-width:0;text-align:right;background:transparent;border:0;color:#fff;font:600 16px var(--font-b);outline:0}
+.enrate input::-webkit-inner-spin-button{margin-left:8px}
+.enrow{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center}
+.enp{font:600 13px var(--font-b);color:var(--mute);text-align:right}
+.ensw{position:relative;display:block;min-width:0}
+.encx{right:12px}
+.enprev-toggle{display:inline-flex;align-items:center;justify-content:flex-start;gap:12px;width:auto;max-width:100%;margin-top:12px;padding:11px 14px;border:0;border-radius:12px;background:#18181b;color:#e7eaf0;text-align:left;font:600 14px var(--font-b)}
+.enprev-toggle:hover{border:0}
+.enprev-toggle svg{width:16px;height:16px;flex:none;transition:transform .18s ease}
+.enprev-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.entitle{display:flex;align-items:center;gap:14px;min-width:0}
+.enthumb{position:relative;flex:none;width:84px;height:84px;padding:0;border:1px solid var(--line2);border-radius:12px;background:#000;overflow:hidden;cursor:zoom-in}
+.enthumb img{display:block;width:100%;height:100%;object-fit:contain;image-rendering:pixelated}
+.enthumb svg{position:absolute;right:4px;bottom:4px;width:22px;height:22px;padding:4px;border-radius:50%;background:rgba(14,17,22,.82);color:#fff}
+.enthumb:disabled{cursor:default}
+.enthumb:disabled svg{display:none}
+.enzoom{margin:auto;padding:0;border:0;background:transparent;max-width:94vw;max-height:92vh;overflow:visible;cursor:zoom-out}
+.enzoom::backdrop{background:rgba(0,0,0,.82)}
+.enzoom img{display:block;max-width:94vw;max-height:92vh;border-radius:12px;image-rendering:pixelated}
+.enprev{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px 14px;align-content:flex-start;width:100%;max-width:100%;min-width:0;margin-top:8px;padding:0;background:transparent;border:0;border-radius:0;overflow:visible}
+.enpv[hidden]{display:none}
+.enpv{display:block;flex:0 1 auto;min-width:0;max-width:100%}
+.enpv[data-eng="w"]{display:flex;flex:1 1 100%;width:100%;align-items:center;gap:12px;padding-bottom:12px}
+.enpmethod{display:flex;flex:0 0 22px;align-items:center;justify-content:center;gap:8px;margin:0;font:600 12px var(--font-d);letter-spacing:.02em}
+.enpmethod .enic{width:22px;height:22px;object-fit:contain;image-rendering:pixelated}
+.enpv.off .enpc{opacity:.55}
+.enpt{display:flex;align-items:center;gap:8px;font:600 12px var(--font-d);letter-spacing:.04em;text-transform:uppercase;min-height:32px}
+.enpt .enic{width:22px;height:auto;max-height:22px}
+.enpc{display:flex;flex-wrap:wrap;gap:6px;min-width:0;max-width:100%}
+.enpv[data-eng="w"] .enpc{flex:1 1 auto;padding-left:0}
+.enchip{display:inline-flex;align-items:center;gap:0;height:32px;padding:0 9px 0 0;background:transparent;border-radius:9px;font:600 12px var(--font-b);text-transform:uppercase}
+.enchip b{font-weight:600}.enpct{margin-left:8px;color:var(--mute);font:600 11px var(--font-b);font-variant-numeric:tabular-nums}
+.enpsp{width:32px;height:32px;flex:none;background:url(sprites.webp) 0 0/768px 672px no-repeat;image-rendering:pixelated}
+.enno{align-self:center;line-height:32px;font-size:13px;color:var(--mute)}
+.ensp{position:absolute;left:8px;top:50%;margin-top:-20px;width:40px;height:40px;background:url(sprites.webp) 0 0/960px 840px no-repeat;image-rendering:pixelated;pointer-events:none}
+.enrow .encmb{height:42px;padding:0 34px 0 52px;border-color:rgba(223,223,223,.2);background-color:#18181b;text-transform:uppercase;font:600 15px var(--font-b);letter-spacing:0;color:#fff}
+.enrow select{height:42px;min-width:0;width:100%;padding:0 34px 0 52px;font:600 15px var(--font-b);color:#fff;border:1px solid rgba(223,223,223,.2);border-radius:12px;background-color:#18181b}
+.enlvs{display:flex;gap:8px}
+.enlv{display:flex;align-items:center;gap:8px;height:42px;padding:0 12px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:12px;cursor:text}
+.enlv span{font-size:13px;opacity:.6;white-space:nowrap}
+.enlv input{width:46px;text-align:right;background:transparent;border:0;color:#fff;font:600 15px var(--font-b);outline:0}
+.enlv input::-webkit-inner-spin-button{margin-left:6px}
+@media(max-width:680px){
+  .enrow{grid-template-columns:36px minmax(0,1fr);row-gap:6px}
+  .enrow .enlvs{grid-column:2}
+  .enrow select,.enrow .encmb{font-size:16px}
+  .enpv{flex:1 1 100%;min-width:0}.enpt{min-height:0}.enprev{min-height:0}
+  .enlv input{font-size:16px}
+  .enrate{max-width:none;flex:1 1 100%}
+  .enseg{width:100%}.enseg .sg{flex:1 1 0;width:auto;height:56px}
+  #edE .it{padding:14px 12px}#edE .it .n{font-size:15px}
+  #edE .pkh{flex-direction:column;align-items:flex-start;gap:10px}
+  #edE .pkh h2{font-size:26px}
+  #edE .pkh .rst{position:static}
+}
 #edP .pkgrid.pkoth{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:12px 16px}
 #edP .pkoth+.pnote{margin-top:12px}
 @media(max-width:680px){#edP .pkgrid.pkoth{grid-template-columns:1fr;gap:8px}#edP .pkoth .pkf{height:44px;padding:0 12px}#edP .pkoth .pkf span{font-size:13px}#edP .pkoth .pkf input{font-size:16px}}
@@ -864,7 +935,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   <nav class="tabs" aria-label="Editor">
     <button class="tab on" id="tTr" aria-current="page">Trainer Editor</button>
     <button class="tab" id="tPk" title="Pokémon Editor">Pokémon Editor</button>
-    <button class="tab" disabled title="Non ancora disponibile">Encounter Editor</button>
+    <button class="tab" id="tEn" title="Encounter Editor">Encounter Editor</button>
     <button class="tab" disabled title="Non ancora disponibile">Moves Editor</button>
     <button class="tab" disabled title="Non ancora disponibile">Items Editor</button>
   </nav>
@@ -929,11 +1000,25 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
     <div class="card det" id="pdet"><div class="empty">Scegli un Pokémon dalla lista.</div></div>
   </div>
 
+  <div class="ed" id="edE" hidden>
+    <div class="card list">
+      <div class="filters">
+        <span class="sw" id="esw"><input id="eq" placeholder="Cerca luogo o Pokémon" aria-label="Cerca luogo o Pokémon" autocomplete="off"><button type="button" class="cx" id="eqx" tabindex="-1" aria-label="Cancella la ricerca" title="Cancella la ricerca">×</button></span>
+        <div class="two">
+          <select id="efl" aria-label="Filtra per tipo di zona"><option value="">Tutte le zone</option><option value="route">Solo percorsi</option><option value="cave">Solo grotte</option></select>
+          <select id="eso" aria-label="Ordina"><option value="id">Ordina per ID</option><option value="name">Ordina per nome</option><option value="mod">Prima i modificati</option><option value="route">Prima i percorsi</option><option value="cave">Prima le grotte</option></select>
+        </div>
+      </div>
+      <div class="items" id="eitems"></div>
+    </div>
+    <div class="card det" id="edet"><div class="empty">Scegli un luogo dalla lista.</div></div>
+  </div>
+
   <div class="mfade" aria-hidden="true"></div>
   <nav class="mnav" aria-label="Sezioni dell'editor">
     <button class="mn on" id="mTr" aria-current="page" aria-label="Trainer Editor"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 82"><defs><linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="70"><stop offset="0" stop-color="#FFB303"/><stop offset=".45" stop-color="#FE9A02"/><stop offset="1" stop-color="#FD5A02"/></linearGradient></defs><path fill-rule="evenodd" fill="#000" d="M65.9 78.9C65.2 78.8 64.2 78.6 63.7 78.5C63.1 78.3 62.3 78.1 61.7 78.0C61.2 77.9 60.4 77.7 60.0 77.5C59.5 77.3 58.6 76.9 58.0 76.6C53.9 74.7 50.2 71.2 47.7 66.9C46.8 65.6 46.9 65.6 46.4 62.3C46.1 60.1 46.0 59.3 46.0 57.3C46.0 54.4 45.8 51.2 45.6 50.9C45.4 50.4 45.3 50.6 44.7 51.8C44.1 53.0 44.1 53.0 44.0 55.1C43.9 56.9 43.8 57.3 43.5 58.4C43.3 59.2 43.1 60.1 43.0 61.1C42.7 64.1 42.1 66.4 41.3 67.0C40.1 67.8 41.1 67.8 28.5 67.8C22.2 67.8 17.0 67.7 16.8 67.7C15.1 67.3 14.2 66.0 13.9 63.4C13.8 62.5 13.6 61.4 13.4 60.9C13.3 60.3 13.1 59.4 13.0 58.9C12.9 58.3 12.7 57.3 12.5 56.6C12.2 55.7 12.1 55.1 12.0 53.7C11.9 52.2 11.8 51.7 11.5 50.7C11.3 50.0 11.1 49.1 11.0 48.3C10.9 47.6 10.7 46.7 10.6 46.2C10.5 45.7 10.3 44.8 10.1 44.1C10.0 43.5 9.7 42.2 9.5 41.4C9.3 40.5 9.1 39.2 9.0 38.5C8.9 37.6 8.8 36.8 8.5 36.0C8.2 35.2 8.1 34.6 8.0 33.3C7.9 32.1 7.8 31.4 7.5 30.5C7.3 29.8 7.1 28.7 6.9 28.0C6.8 27.3 6.6 26.1 6.4 25.4C6.3 24.8 6.1 23.7 6.0 23.1C5.9 22.5 5.7 21.4 5.5 20.7C5.2 19.9 5.1 18.9 5.0 18.0C4.9 17.0 4.8 16.2 4.5 15.3C4.3 14.7 4.0 13.3 3.9 12.3C3.7 11.4 3.5 10.2 3.4 9.9C3.3 9.5 3.1 8.6 3.0 7.8C2.8 7.1 2.6 6.2 2.5 5.7C2.0 4.1 2.3 3.1 3.3 2.5C3.8 2.3 4.3 2.3 14.8 2.3L25.7 2.3L26.4 2.8C26.8 3.1 27.2 3.3 27.5 3.3C27.7 3.3 28.3 3.0 28.8 2.8L29.7 2.3L40.6 2.3C53.0 2.2 52.2 2.2 52.7 3.3C53.1 3.9 53.0 5.0 52.6 6.4C52.5 6.8 52.3 7.7 52.2 8.4C52.0 10.2 51.8 11.5 51.4 12.5C51.2 13.2 51.1 13.9 51.0 15.2C50.9 16.5 50.8 17.1 50.5 18.1C49.9 19.9 50.0 21.0 50.6 21.0C50.8 21.0 51.5 20.4 52.3 19.7C53.8 18.4 56.7 16.4 57.5 16.1C57.7 16.0 58.4 15.8 58.9 15.5C61.7 14.3 74.4 13.6 77.3 14.6C78.0 14.8 78.6 15.0 78.7 15.0C78.8 15.0 79.3 15.2 79.8 15.5C80.3 15.7 80.9 16.0 81.2 16.1C82.4 16.5 85.5 18.1 86.4 18.9C88.1 20.2 90.5 23.6 91.1 25.4C91.2 25.8 91.4 26.3 91.6 26.6C92.0 27.3 92.7 30.0 92.9 31.4C93.1 33.9 93.1 42.3 92.8 42.8C92.3 43.8 91.8 44.1 90.5 44.3C88.8 44.5 88.7 45.3 90.2 46.9C90.8 47.5 92.2 49.9 92.6 50.8C93.3 52.8 93.6 56.7 93.3 59.6C93.2 60.3 93.1 61.8 93.0 63.0C92.8 66.1 92.4 67.2 90.4 70.3C89.1 72.3 88.5 72.9 86.5 74.4C84.6 75.8 83.1 76.7 81.8 77.0C81.3 77.2 80.8 77.4 80.6 77.5C80.3 77.6 79.7 77.9 79.0 78.0C78.4 78.2 77.6 78.5 77.2 78.6C76.8 78.7 76.1 78.9 75.6 79.0C74.2 79.2 67.4 79.1 65.9 78.9ZM46.7 47.3C48.0 46.3 48.1 45.4 47.2 44.4C46.4 43.7 45.9 44.2 45.6 46.0C45.2 47.8 45.5 48.2 46.7 47.3ZM67.8 19.6C68.0 19.4 67.7 19.2 67.1 19.2C66.5 19.1 65.9 19.3 65.9 19.5C65.9 19.9 67.5 20.0 67.8 19.6ZM23.0 7.7C23.5 7.6 23.5 7.4 23.0 7.3C22.6 7.1 10.9 7.1 10.4 7.2C10.1 7.3 10.0 7.7 10.3 7.8C10.8 7.9 22.6 7.9 23.0 7.7ZM44.9 7.7C45.3 7.2 44.9 7.2 38.3 7.2C34.8 7.1 31.8 7.1 31.5 7.2C31.1 7.3 31.0 7.7 31.3 7.8C31.9 7.9 44.7 7.8 44.9 7.7Z"/><path fill-rule="evenodd" fill="#fff" d="M69.8 74.7C66.0 74.3 61.9 73.4 60.4 72.7C59.4 72.2 57.1 70.8 56.2 70.2C53.8 68.5 51.3 64.9 51.0 62.7C50.8 60.8 50.6 59.1 50.6 57.8C50.6 56.9 50.5 55.9 50.4 55.1C49.7 51.5 50.4 50.5 54.0 50.7C55.9 50.8 56.5 50.7 56.6 50.2C56.7 49.7 56.4 49.3 54.8 48.1C52.9 46.7 52.6 46.4 51.7 44.9C50.3 42.5 49.6 40.0 49.6 37.6C49.5 32.4 53.0 25.5 56.7 23.4C60.0 21.5 62.3 20.7 64.8 20.5C65.6 20.4 66.5 20.3 66.6 20.3C67.2 20.2 71.9 20.1 73.6 20.2C75.6 20.4 76.9 20.8 80.1 22.3C84.2 24.2 85.8 25.8 86.7 28.4C86.8 28.8 87.1 29.5 87.4 30.0C87.8 30.8 87.9 31.3 88.1 32.3C88.2 33.0 88.4 34.3 88.5 35.3C89.0 38.4 88.8 40.5 88.1 41.2C87.6 41.8 87.0 41.9 83.8 41.9C79.5 42.0 79.5 42.2 82.5 45.1C86.1 48.6 87.3 50.1 88.2 52.4C89.2 54.9 89.3 56.7 88.9 59.8C88.7 60.7 88.5 62.1 88.4 62.9C87.8 67.3 85.3 70.6 81.4 72.2C80.9 72.4 79.9 72.8 79.1 73.1C76.2 74.4 72.4 75.0 69.8 74.7ZM19.4 61.1C18.9 61.0 18.4 60.6 18.1 60.2C17.8 59.7 17.1 56.7 16.7 54.5C16.6 53.7 16.4 52.8 16.3 52.4C16.2 52.1 16.1 51.3 16.0 50.6C15.9 50.0 15.7 48.6 15.4 47.7C15.2 46.6 15.0 45.5 14.9 44.8C14.9 44.0 14.7 42.9 14.4 41.9C14.2 41.0 13.9 39.5 13.8 38.5C13.6 37.5 13.4 36.1 13.2 35.4C12.8 33.7 12.1 30.2 12.0 28.9C11.9 28.3 11.7 27.2 11.5 26.5C11.3 25.8 11.1 25.1 11.1 24.9C11.1 24.2 10.7 21.9 10.4 20.5C10.2 19.7 9.9 18.4 9.8 17.6C9.7 16.8 9.5 15.6 9.3 14.9C9.2 14.2 9.0 13.3 8.9 12.9C8.9 12.4 8.7 11.7 8.6 11.2C8.2 9.5 8.4 8.8 9.6 8.2C10.3 7.9 23.0 7.9 23.9 8.2C25.0 8.6 25.8 9.8 26.0 11.4C26.1 11.9 26.2 12.6 26.2 12.9C26.3 13.2 26.5 14.4 26.6 15.5C26.9 17.8 27.0 18.3 27.3 18.6C28.2 19.6 29.0 17.0 29.0 13.6C29.0 13.1 29.1 12.3 29.2 11.8C29.3 11.3 29.4 10.6 29.4 10.2C29.5 9.5 29.9 8.7 30.4 8.3C30.8 8.1 30.9 8.1 37.8 8.0C45.3 8.0 45.5 8.0 46.2 8.6C47.1 9.4 47.2 10.4 46.7 13.3C46.3 15.8 45.8 18.1 45.6 19.2C45.5 19.9 45.3 20.9 45.2 21.4C45.0 23.3 44.7 24.9 44.4 26.2C44.3 26.9 44.1 28.0 44.0 28.7C43.9 29.4 43.9 30.1 43.8 30.1C43.7 30.3 43.0 34.4 43.0 34.9C43.0 35.2 42.9 35.7 42.8 36.1C42.7 36.4 42.5 37.7 42.3 38.9C42.1 40.1 41.8 41.7 41.6 42.5C41.2 44.1 41.0 45.7 41.0 47.0C41.0 47.6 40.9 48.2 40.6 49.1C40.4 49.7 40.2 50.7 40.1 51.2C40.0 51.7 39.8 53.0 39.6 54.2C39.4 55.4 39.2 56.9 39.1 57.7C38.8 59.7 38.4 60.5 37.2 60.9C36.7 61.1 20.3 61.3 19.4 61.1ZM65.7 56.9C65.8 56.5 65.6 56.0 65.3 55.9C64.9 55.8 64.7 56.4 64.9 56.9C65.1 57.3 65.4 57.4 65.7 56.9ZM56.9 56.6C57.0 56.2 56.8 55.8 56.4 55.8C56.0 55.7 55.7 56.3 55.9 56.6C56.1 57.0 56.7 57.0 56.9 56.6ZM22.3 56.0C22.7 55.8 22.6 55.4 21.9 55.1C21.1 54.7 20.9 54.8 20.9 55.2C20.9 55.8 21.7 56.3 22.3 56.0ZM34.9 55.8C35.3 55.5 35.3 55.1 35.0 54.9C34.8 54.7 33.7 55.2 33.6 55.5C33.5 56.1 34.4 56.3 34.9 55.8Z"/><path fill-rule="evenodd" fill="url(#lg2)" d="M67.3 70.6C65.9 70.5 64.2 70.1 62.5 69.5C59.7 68.6 57.2 66.7 55.9 64.4C54.6 62.2 54.1 60.2 54.1 57.6C54.1 53.8 53.6 54.1 60.6 54.1C67.5 54.1 67.2 53.9 67.2 57.8C67.2 60.1 67.2 60.2 67.5 60.9C69.0 64.1 72.6 63.6 72.6 60.2C72.6 56.1 71.6 53.9 69.0 52.6C68.5 52.3 67.5 51.8 66.9 51.4C66.2 51.0 65.2 50.4 64.5 50.0C63.8 49.6 63.0 49.1 62.7 48.9C62.3 48.6 61.1 47.7 59.9 46.9C54.6 43.2 54.0 42.2 53.7 37.1C53.3 30.0 58.3 24.6 65.9 23.9C73.4 23.2 79.1 25.0 82.2 29.1C83.2 30.3 83.4 30.8 84.1 32.8C85.0 35.5 85.1 36.8 84.4 37.5C83.9 38.0 83.7 38.0 77.8 38.0C72.8 37.9 72.6 37.9 72.3 37.7C71.6 37.2 71.5 36.7 71.4 34.9C71.3 32.8 71.0 32.3 70.0 31.7C69.1 31.1 67.8 31.7 67.0 33.2C66.7 33.8 66.7 36.1 67.1 36.8C67.7 38.2 70.3 40.1 73.0 41.4C75.7 42.6 75.9 42.7 76.9 43.5C83.2 48.2 86.0 52.5 85.7 57.2C85.5 62.1 83.9 65.4 80.7 67.8C77.7 70.0 72.7 71.1 67.3 70.6ZM21.0 57.5C20.2 57.2 20.0 56.7 19.6 54.8C19.5 54.0 19.2 52.5 19.0 51.4C18.8 50.4 18.4 48.5 18.2 47.1C18.0 45.8 17.6 44.1 17.5 43.4C17.3 42.7 17.1 41.5 16.9 40.7C16.8 39.9 16.5 38.2 16.3 37.1C15.8 34.3 15.3 31.8 15.1 30.7C15.0 30.2 14.8 29.1 14.6 28.3C14.4 27.4 14.1 25.9 14.0 25.0C13.9 24.0 13.7 22.9 13.6 22.5C13.5 22.1 13.2 21.0 13.1 19.9C12.9 18.9 12.6 17.2 12.4 16.1C11.9 13.6 12.0 13.0 12.9 12.7C13.5 12.5 21.8 12.6 22.2 12.8C23.0 13.3 23.2 14.0 23.9 18.7C24.1 20.2 24.4 21.8 24.5 22.4C24.6 23.0 24.9 24.5 25.1 25.7C25.2 27.0 25.5 28.6 25.6 29.3C26.1 31.7 26.4 33.6 26.7 36.2C27.2 40.1 27.3 40.6 28.2 40.6C28.9 40.6 29.1 39.9 29.4 36.3C29.8 32.3 30.1 30.5 30.4 28.9C30.6 27.6 30.7 26.8 31.1 23.9C31.2 23.0 31.4 21.5 31.6 20.6C31.7 19.8 32.0 17.9 32.2 16.5C32.6 12.4 32.4 12.6 38.0 12.6C42.3 12.6 42.6 12.7 43.0 13.3C43.3 13.6 43.3 14.7 43.1 15.7C42.8 16.6 42.3 19.8 42.1 21.9C41.9 22.7 41.7 24.1 41.5 25.0C41.3 26.0 41.0 27.6 40.9 28.7C40.7 29.7 40.5 31.2 40.3 32.0C40.1 32.9 39.9 34.2 39.8 35.1C39.1 39.7 38.8 41.2 38.6 42.6C38.4 43.4 38.1 45.0 37.9 46.2C37.8 47.5 37.5 48.9 37.4 49.5C37.2 50.1 37.0 51.7 36.7 53.1C36.2 56.6 36.1 57.0 35.2 57.4C34.7 57.7 21.6 57.7 21.0 57.5Z"/></svg></button>
     <button class="mn" id="mPk" aria-label="Pokémon Editor" title="Pokémon Editor"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#f2f2f2" stroke="#111" stroke-width="2.2"/><path d="M3 16a13 13 0 0 1 26 0z" fill="#e5392f" stroke="#111" stroke-width="2.2"/><path d="M3 16h26" stroke="#111" stroke-width="2.6"/><circle cx="16" cy="16" r="4.2" fill="#f2f2f2" stroke="#111" stroke-width="2.2"/></svg></button>
-    <button class="mn" disabled aria-label="Encounter Editor" title="Non ancora disponibile"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29c2-9 3-14 3-22 3 6 4 12 4 22zM11 29c0-8 1-15 5-23 4 8 5 15 5 23zM22 29c0-9 1-14 4-20 1 8 1 14 3 20z" fill="#4f9e3b" stroke="#17331a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
+    <button class="mn" id="mEn" aria-label="Encounter Editor" title="Encounter Editor"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29c2-9 3-14 3-22 3 6 4 12 4 22zM11 29c0-8 1-15 5-23 4 8 5 15 5 23zM22 29c0-9 1-14 4-20 1 8 1 14 3 20z" fill="#4f9e3b" stroke="#17331a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
     <button class="mn" disabled aria-label="Moves Editor" title="Non ancora disponibile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="6" width="27" height="20" rx="4" fill="#d6452f" stroke="#111" stroke-width="2"/><rect x="7" y="10" width="18" height="12" rx="2" fill="#1b3f9c" stroke="#111" stroke-width="1.6"/><circle cx="16" cy="16" r="3.6" fill="#f6c343" stroke="#111" stroke-width="1.6"/></svg></button>
     <button class="mn" disabled aria-label="Items Editor" title="Non ancora disponibile"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="18" rx="9.5" ry="11.5" fill="#8a56d6" stroke="#2a1457" stroke-width="2"/><ellipse cx="13" cy="13" rx="3" ry="4.5" fill="#d9c3f7" opacity=".85"/></svg></button>
   </nav>
@@ -1318,6 +1403,11 @@ async function loadRom(file,ov){
     if(tgf){try{const n=parseNarc(rom.subarray(tgf[0],tgf[1]));if(n.length>=5&&n.length%5===0)trs=n}catch(e){trs=null}}
     Object.assign(S,{trs,trsCache:new Map(),rom,name:file.name,fs,arm9:off,trainers,texts:T,sel:null,gen:null,learn,learn0:learn&&learn.map(L=>L.map(x=>x.slice())),abil,mtype,inj,tm:tmT,fam,evo:evoRecs,evo0:evoRecs&&evoRecs.map(b=>b.slice())});
     S.pkPath=fs["poketool/personal/pl_personal.narc"]?"poketool/personal/pl_personal.narc":"poketool/personal/personal.narc"; S.pk=pk; S.pk0=pk&&pk.map(b=>b.slice()); S.pkSel=null; S.view="tr";
+    S.enc=null;S.enc0=null;S.encL=null;S.encSel=null;
+    try{const er=readEnc(rom,fs,off,ms[433]?parseBank(ms[433]):null);
+      if(er){Object.assign(S,er);add("ok","Incontri selvatici",er.encL.length+" luoghi con incontri in "+er.encPath+": erba alta, surf e ami si modificano nell'Encounter Editor")}
+      else add("warn","Incontri selvatici","pl_enc_data.narc o la tabella delle mappe non sono stati riconosciuti: l'Encounter Editor non sarà disponibile")}
+    catch(e){S.enc=null;add("warn","Incontri selvatici","Lettura non riuscita ("+(e&&e.message||e)+"): l'Encounter Editor non sarà disponibile")}
     S.syn=readSyn(rom,off,fs); S.useSyn=!!(S.syn.armOk&&S.syn.mem);
     if(S.useSyn&&ov&&S.expApplied)add("ok","Patch «Expand ARM9» applicata dall'app","Scritti 4 byte a 0xCB4 e 25 byte a 0x101574 dell'ARM9, come fa DSPRE. Va nella ROM esportata, non nel file originale.");
     if(S.useSyn){
@@ -2003,6 +2093,7 @@ const pkGP=v=>{const f=v===254?100:v===0?0:v/256*100;return "♂ "+pkPct(100-f)+
 const PK_GEND=[[0,"Solo maschio"],[31,0],[63,0],[127,0],[191,0],[225,0],[254,"Solo femmina"],[255,"Senza genere"]].map(([v,t])=>[v,t||pkGP(v)]);
 const PK_TIPS={
  main:`<p><b>Tasso di cattura</b> (0–255): quanto è facile catturare il Pokémon. Più è alto, più è facile; con 0 è praticamente impossibile.</p><p><b>Esperienza base</b> (0–255): quanta esperienza dà chi lo sconfigge. Più è alto, più ne dà; l'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p><p><b>Amicizia base</b> (0–255): quanta amicizia ha il Pokémon quando lo ottieni. Più è alta, più è già affezionato.</p>`,
+ enrate:`<p>Probabilità, in percentuale, che un passo nell'erba alta, un passo in surf o un lancio dell'amo faccia comparire un Pokémon selvatico.</p><p>Con 0 la zona non genera incontri di quel tipo.</p>`,
  held:`<p><b>Comune:</b> 50% di probabilità</p><p><b>Raro:</b> 5% di probabilità</p><p><b>Stesso strumento nei due slot:</b> 100%</p>`
 };
 const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
@@ -2081,16 +2172,391 @@ function navPlace(snap){
 }
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
-  S.view=v; const pk=v==="pk";
-  $("edT").hidden=pk; $("edP").hidden=!pk;
-  $("tTr").classList.toggle("on",!pk); $("tPk").classList.toggle("on",pk);
-  $("tTr").toggleAttribute("aria-current",!pk); $("tPk").toggleAttribute("aria-current",pk);
-  $("mTr").classList.toggle("on",!pk); $("mPk").classList.toggle("on",pk);
-  $("mTr").toggleAttribute("aria-current",!pk); $("mPk").toggleAttribute("aria-current",pk);
-  $("tPk").disabled=!S.pk; $("mPk").disabled=!S.pk;
+  if(v==="en"&&!S.enc)v="tr";
+  S.view=v;
+  $("edT").hidden=v!=="tr"; $("edP").hidden=v!=="pk"; $("edE").hidden=v!=="en";
+  for(const[a,b,k]of[["tTr","mTr","tr"],["tPk","mPk","pk"],["tEn","mEn","en"]]){const on=v===k;for(const x of[$(a),$(b)]){x.classList.toggle("on",on);x.toggleAttribute("aria-current",on)}}
+  $("tPk").disabled=!S.pk; $("mPk").disabled=!S.pk; $("tEn").disabled=!S.enc; $("mEn").disabled=!S.enc;
   $("v-ed").classList.remove("pick");
   navPlace(false);
-  if(pk){renderPkList();if(!S.pkSel)S.pkSel=PK_IDS[0];renderPkDet();const s=$("pitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
+  if(v==="pk"){renderPkList();if(!S.pkSel)S.pkSel=PK_IDS[0];renderPkDet();const s=$("pitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
+  if(v==="en"){renderEnList();if(S.encSel==null&&S.encL.length)S.encSel=S.encL[0].r;renderEnDet();const s=$("eitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
+}
+const VIEW_ORDER=["tr","pk","en","mv","it"];
+/* ---------- Incontri selvatici (pl_enc_data.narc: un record da 424 byte per zona) ---------- */
+/* record: erba = tasso a 0x00 + 12 coppie (livello, specie) da 0x04; surf 0xCC, amo vecchia 0x124, buona 0x150, super 0x17C = tasso + 5 voci da 8 byte (livello max, livello min, 2 byte vuoti, specie).
+   Il record di una mappa è nell'header della mappa (ARM9 0xE601C, 24 byte per mappa): u16 a +14 = record (0xFFFF nessuno), u8 a +18 = nome del luogo. */
+const ENC_PATH="fielddata/encountdata/pl_enc_data.narc", ENC_SIZE=424;
+const EN_AREAS=[
+  {k:"g",t:"ERBA ALTA",n:12,grp:"g",pct:[20,20,10,10,10,10,5,5,4,4,1,1]},
+  {k:"s",t:"SURF",n:5,b:0xCC,grp:"w",pct:[60,30,5,4,1]},
+  {k:"o",t:"AMO VECCHIO",n:5,b:0x124,grp:"w",pct:[60,30,5,4,1]},
+  {k:"d",t:"AMO BUONO",n:5,b:0x150,grp:"w",pct:[40,40,15,4,1]},
+  {k:"u",t:"SUPER AMO",n:5,b:0x17C,grp:"w",pct:[40,40,15,4,1]}];
+/* icone dei titoli delle sezioni (PNG incorporati) */
+const EN_ICONS={g:"data:image/png;base64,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",s:"data:image/png;base64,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",o:"data:image/png;base64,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",d:"data:image/png;base64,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",u:"data:image/png;base64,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"};
+const enArea=k=>EN_AREAS.find(a=>a.k===k);
+function enOff(k,f,i){
+  if(k==="g")return f==="r"?0:f==="l"?4+8*i:8+8*i;
+  const b=enArea(k).b; return f==="r"?b:f==="x"?b+4+8*i:f==="n"?b+5+8*i:b+8+8*i;
+}
+const enByte=f=>f==="x"||f==="n";
+function enGet(r,k,f,i){const o=enOff(k,f,i);return enByte(f)?r[o]:u32(r,o)}
+function enSet(r,k,f,i,v){const o=enOff(k,f,i);if(enByte(f)){r[o]=v&255;return}r[o]=v&255;r[o+1]=(v>>>8)&255;r[o+2]=(v>>>16)&255;r[o+3]=(v>>>24)&255}
+const enSame=(a,b)=>{for(let i=0;i<ENC_SIZE;i++)if(a[i]!==b[i])return false;return true};
+const encDirty=()=>{const o=[];if(S.enc)for(let i=0;i<S.enc.length;i++)if(!enSame(S.enc[i],S.enc0[i]))o.push(i);return o};
+/* tipo di zona, indipendente dalla lingua: i nomi 16–45 del gruppo testi dei luoghi sono Percorso 201–230; il byte a +19 dell'header è lo stile del riquadro col nome (4 = grotte, monti e rovine) */
+const enKind=(nm,ic)=>nm>=16&&nm<=45?"route":ic===4?"cave":"";
+function readEnc(rom,fs,arm9,names){
+  const path=fs[ENC_PATH]?ENC_PATH:Object.keys(fs).find(k=>/pl_enc_data\.narc$/.test(k));
+  if(!path||!names||!names.length)return null;
+  const f=fs[path],n=parseNarc(rom.subarray(f[0],f[1]));
+  if(n.length<100||!n.every(b=>b.length===ENC_SIZE))return null;
+  const HB=arm9+0xE601C,HN=593; if(HB+HN*24>rom.length)return null;
+  const by=new Map(),ico=new Map(),head=new Map();
+  for(let i=0;i<HN;i++){const r=u16(rom,HB+i*24+14);if(r<n.length&&!by.has(r)){by.set(r,rom[HB+i*24+18]);ico.set(r,rom[HB+i*24+19]);head.set(r,i)}}
+  if(by.size<100)return null;
+  const rs=[...by.keys()].sort((a,b)=>a-b),cnt=new Map(),seen=new Map();
+  for(const r of rs){const nm=names[by.get(r)]||"Luogo senza nome";cnt.set(nm,(cnt.get(nm)||0)+1)}
+  const encL=rs.map(r=>{const nm=names[by.get(r)]||"Luogo senza nome",k=(seen.get(nm)||0)+1;seen.set(nm,k);return{r,label:cnt.get(nm)>1?nm+" #"+k:nm,kind:enKind(by.get(r),ico.get(r)),h:head.get(r)}});
+  const enc=n.map(b=>Uint8Array.from(b));
+  return{enc,enc0:enc.map(b=>b.slice()),encL,encPath:path,mapData:null};
+}
+const enName=r=>{const e=S.encL&&S.encL.find(x=>x.r===r);return e?e.label:"Record "+r};
+const enSp=i=>(S.texts.species[i]||("#"+i));
+const enMod=r=>!enSame(S.enc[r],S.enc0[r]);
+function enSpecies(r){const o=new Set();for(const a of EN_AREAS)for(let i=0;i<a.n;i++){const v=enGet(S.enc[r],a.k,"s",i);if(v)o.add(enSp(v).toLowerCase())}return o}
+function renderEnList(){
+  if(!S.enc)return;
+  const q=$("eq").value.trim().toLowerCase(),so=$("eso").value;
+  const fl=$("efl").value;
+  let L=S.encL.filter(e=>(!fl||e.kind===fl)&&(!q||e.label.toLowerCase().includes(q)||String(e.r)===q||[...enSpecies(e.r)].some(x=>x.includes(q))));
+  if(so==="name")L=L.slice().sort((a,b)=>a.label.localeCompare(b.label,"it",{numeric:true}));
+  if(so==="route"||so==="cave")L=L.slice().sort((a,b)=>(b.kind===so?1:0)-(a.kind===so?1:0)||a.r-b.r);
+  if(so==="mod")L=L.slice().sort((a,b)=>(enMod(b.r)?1:0)-(enMod(a.r)?1:0)||a.r-b.r);
+  paint($("eitems"),L.length?L.map(e=>`<button class="it${e.r===S.encSel?" sel":""}" data-id="${e.r}"><span class="n">${enMod(e.r)?'<span class="dot"></span>':""}${esc(e.label)}</span><span class="id">ID ${e.r}</span></button>`).join(""):'<div class="empty">Nessun luogo trovato.</div>',"eitems");
+}
+function enHeadHtml(r){return `<div class="entitle"><button type="button" class="enthumb" id="enThumb" disabled aria-label="Ingrandisci la mappa" title="Ingrandisci la mappa"><img alt=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10V4h6M4 4l6 6M20 14v6h-6M20 20l-6-6"/></svg></button><h2>${esc(enName(r))}</h2></div>${enMod(r)?'<span class="mod2">modificato</span>':""}<button class="pkz rst" id="enRst">Resetta questo luogo</button>`}
+function enSpOpts(){
+  if(S.enOpt)return S.enOpt;
+  const ids=[];for(let i=1;i<=493;i++)ids.push(i);
+  ids.sort((a,b)=>enSp(a).localeCompare(enSp(b),"it"));
+  return S.enOpt='<option value="0">—</option>'+ids.map(i=>`<option value="${i}">${esc(enSp(i))}</option>`).join("");
+}
+function enOptsFor(v){
+  const o=enSpOpts();
+  return v===0?o.replace('value="0"','value="0" selected'):v<=493?o.replace('value="'+v+'"','value="'+v+'" selected'):o+`<option value="${v}" selected>${esc(enSp(v))}</option>`;
+}
+/* per non appesantire l'apertura (32 menu × 494 specie) ogni menu parte con la sola specie attuale e si riempie quando lo tocchi */
+/* sprite 40x40 dal foglio dei Pokémon (celle da 80px, 24 per riga, ridotte a metà) */
+const enSpPos=(v,z=40)=>v>=1&&v<=493?`background-position:-${((v-1)%24)*z}px -${Math.floor((v-1)/24)*z}px`:"visibility:hidden";
+function enSel(v,key){
+  return `<span class="cw ensw${v?" has":""}"><i class="ensp" style="${enSpPos(v)}"></i><input class="cmb encmb" type="text" list="dl-species" data-en="${key}" data-v="${v}" value="${v?esc(enLab(v)):""}" placeholder="—" autocomplete="off" spellcheck="false" aria-label="Specie"><button type="button" class="cx encx" tabindex="-1" aria-label="Svuota lo slot" title="Svuota lo slot">×</button></span>`;
+}
+/* la specie si scrive come nel Trainer Editor: campo con elenco e ricerca (lo stesso elenco delle specie) */
+const enLab=v=>(S.lab&&S.lab.species&&S.lab.species.get(v))||enSp(v);
+const enId=t=>{t=t.trim().toLowerCase();if(t==="")return undefined;if(t==="—"||t==="-"||t==="0")return 0;const m=S.rev&&S.rev.species;if(m&&m.has(t))return m.get(t);for(let i=1;i<=493;i++)if(enSp(i).toLowerCase()===t)return i;return undefined};
+function enFill(el){
+  if(!el||el.tagName!=="SELECT"||!el.dataset.en||el.dataset.full)return;
+  el.innerHTML=enOptsFor(+el.value);el.dataset.full="1";
+}
+function renderEnDet(){
+  const r=S.encSel; if(!S.enc||r==null||!S.enc[r]){$("edet").innerHTML='<div class="empty">Scegli un luogo dalla lista.</div>';return}
+  const rec=S.enc[r],grp=S.encArea||"g";
+  const lv=(key,lab,v)=>`<label class="enlv"><span>${lab}</span><input type="number" inputmode="numeric" min="0" max="100" step="1" value="${v}" data-en="${key}" aria-label="${lab}"></label>`;
+  const sec=a=>{
+    const rows=[];
+    for(let i=0;i<a.n;i++){
+      const sp=enGet(rec,a.k,"s",i),pc=a.pct?a.pct[i]+"%":"#"+(i+1),ng=i>0&&a.pct&&a.pct[i]!==a.pct[i-1];
+      const lvs=a.k==="g"?lv(a.k+".l."+i,"Liv.",enGet(rec,a.k,"l",i)):lv(a.k+".n."+i,"Min",enGet(rec,a.k,"n",i))+lv(a.k+".x."+i,"Max",enGet(rec,a.k,"x",i));
+      rows.push(`<div class="enrow${ng?" ng":""}"><span class="enp">${pc}</span>${enSel(sp,a.k+".s."+i)}<span class="enlvs">${lvs}</span></div>`);
+    }
+    const ic=EN_ICONS[a.k]?`<img class="enic" src="${EN_ICONS[a.k]}" alt="" draggable="false">`:"";
+    return `<section class="ensec" data-eng="${a.grp}"${a.grp===grp?"":" hidden"}><div class="enhead"><h3 class="pks enti">${ic}${a.t}</h3><label class="enrate"><span>Tasso di incontro<button type="button" class="pkinfo" data-tip="enrate" aria-label="Cos'è: tasso di incontro">i</button></span><input type="number" inputmode="numeric" min="0" max="100" step="1" value="${enGet(rec,a.k,"r",0)}" data-en="${a.k}.r.0" aria-label="Tasso di incontro, ${a.t.toLowerCase()}"></label></div><div class="enbox">${rows.join("")}</div></section>`;
+  };
+  const seg=`<div class="seg enseg" id="enseg" role="group" aria-label="Tipo di incontro"><button type="button" class="sg" data-ena="g" aria-pressed="${grp==="g"}">Erba alta</button><button type="button" class="sg" data-ena="w" aria-pressed="${grp==="w"}">Acqua</button></div>`;
+  const preview=`<button type="button" class="enprev-toggle" id="enPrevToggle" aria-expanded="false" aria-controls="enPrev"><span>Mostra anteprima</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="enprev" id="enPrev" aria-label="Anteprima degli incontri" hidden>${enPrevHtml(r)}</div>`;
+  $("edet").innerHTML=`<div class="pkh" id="enHead">${enHeadHtml(r)}</div>${seg}${preview}`+EN_AREAS.map(sec).join("");
+  enThumb();
+}
+/* ---------- grafica di gioco: modelli NSBMD e texture NSBTX, disegnati con una proiezione ortografica ---------- */
+const g16=(b,o)=>b[o]|(b[o+1]<<8), g32=(b,o)=>(b[o]|(b[o+1]<<8)|(b[o+2]<<16)|(b[o+3]<<24))>>>0, gs32=(b,o)=>g32(b,o)|0;
+const gstr=(b,o,n)=>{let s="";for(let i=0;i<n&&b[o+i];i++)s+=String.fromCharCode(b[o+i]);return s};
+function nDict(b,d){
+  const n=b[d+1],info=d+12+4*n,size=g16(b,info),names=info+4+size*n;
+  return Array.from({length:n},(_,i)=>({at:info+4+size*i,name:gstr(b,names+16*i,16)}));
+}
+function nSection(b,magic){
+  for(let i=0;i<g16(b,14);i++){const o=g32(b,16+4*i);if(gstr(b,o,4)===magic)return o}
+  return -1;
+}
+/* texture: nome -> parametri, palette: nome -> offset */
+function nTex(b){
+  const t=nSection(b,"TEX0");if(t<0)return null;
+  const tex=new Map(),pal=new Map();
+  for(const e of nDict(b,t+g16(b,t+0x0E)))tex.set(e.name,g32(b,e.at));
+  for(const e of nDict(b,t+g32(b,t+0x34)))pal.set(e.name,g16(b,e.at)*8);
+  return{b,tex,pal,data:t+g32(b,t+0x14),comp:t+g32(b,t+0x24),info:t+g32(b,t+0x28),pdata:t+g32(b,t+0x38),cache:new Map()};
+}
+function nImage(T,tn,pn){
+  const key=tn+"|"+pn;if(T.cache.has(key))return T.cache.get(key);
+  const p=T.tex.get(tn);if(p===undefined)return null;
+  const b=T.b,off=(p&0xFFFF)*8,w=8<<((p>>>20)&7),h=8<<((p>>>23)&7),f=(p>>>26)&7,clear=(p>>>29)&1;
+  const px=new Uint8Array(w*h*4),pb=T.pdata+(T.pal.get(pn)||0);
+  const rgb=c=>[(c&31)*255/31,((c>>5)&31)*255/31,((c>>10)&31)*255/31];
+  const put=(i,c,a)=>{const v=rgb(c);px[4*i]=v[0];px[4*i+1]=v[1];px[4*i+2]=v[2];px[4*i+3]=a};
+  const col=i=>g16(b,pb+2*i);
+  const d=T.data+off;
+  if(f===5){
+    for(let by=0;by<h/4;by++)for(let bx=0;bx<w/4;bx++){
+      const n=by*(w/4)+bx,bits=g32(b,T.comp+off+4*n),inf=g16(b,T.info+off/2+2*n),po=(inf&0x3FFF)*4,mode=inf>>>14;
+      const c=k=>g16(b,pb+po+2*k),mix=(x,y,a,z)=>{let r=0;for(const s of[0,5,10])r|=(((((x>>s)&31)*a+((y>>s)&31)*z)/(a+z))|0)<<s;return r};
+      const C=[c(0),c(1),0,0],A=[255,255,255,255];
+      if(mode===0){C[2]=c(2);A[3]=0}else if(mode===1){C[2]=mix(C[0],C[1],1,1);A[3]=0}
+      else if(mode===2){C[2]=c(2);C[3]=c(3)}else{C[2]=mix(C[0],C[1],5,3);C[3]=mix(C[0],C[1],3,5)}
+      for(let y=0;y<4;y++)for(let x=0;x<4;x++){const k=(bits>>>(2*(y*4+x)))&3;put((by*4+y)*w+bx*4+x,C[k],A[k])}
+    }
+  }else for(let i=0;i<w*h;i++){
+    if(f===2||f===3||f===4){
+      const n=f===2?2:f===3?4:8,per=8/n,v=(b[d+Math.floor(i/per)]>>((i%per)*n))&((1<<n)-1);
+      put(i,col(v),clear&&!v?0:255);
+    }else if(f===1){const v=b[d+i];put(i,col(v&31),(v>>5)*255/7)}
+    else if(f===6){const v=b[d+i];put(i,col(v&7),(v>>3)*255/31)}
+    else if(f===7){const c=g16(b,d+2*i);put(i,c,c&0x8000?255:0)}
+  }
+  const img={w,h,px};T.cache.set(key,img);return img;
+}
+const GPU_ARGS={0x10:1,0x11:0,0x12:1,0x13:1,0x14:1,0x15:0,0x16:16,0x17:12,0x18:16,0x19:12,0x1A:9,0x1B:3,0x1C:3,0x20:1,0x21:1,0x22:1,0x23:2,0x24:1,0x25:1,0x26:1,0x27:1,0x28:1,0x29:1,0x2A:1,0x2B:1,0x30:1,0x31:1,0x32:1,0x33:1,0x34:32,0x40:1,0x41:0};
+const sx=(v,n)=>(v<<(32-n))>>(32-n);
+function nList(b,o,len,scale,out){
+  const end=o+len;let x=0,y=0,z=0,s=0,t=0,col=[255,255,255],mode=0,V=[];
+  const tri=(a,c,d)=>out.push([a,c,d]);
+  const emit=()=>{
+    V.push([x*scale,y*scale,z*scale,s,t,col]);const n=V.length;
+    if(mode===0&&n===3){tri(V[0],V[1],V[2]);V=[]}
+    else if(mode===1&&n===4){tri(V[0],V[1],V[2]);tri(V[0],V[2],V[3]);V=[]}
+    else if(mode===2&&n>=3)tri(V[n-3],V[n-2],V[n-1]);
+    else if(mode===3&&n>=4&&n%2===0){tri(V[n-4],V[n-3],V[n-1]);tri(V[n-4],V[n-1],V[n-2])}
+  };
+  while(o+4<=end){
+    const cmds=[b[o],b[o+1],b[o+2],b[o+3]];o+=4;
+    for(const c of cmds){
+      if(!c)continue;const n=GPU_ARGS[c]||0,a=n?g32(b,o):0,a2=n>1?g32(b,o+4):0;o+=4*n;
+      if(c===0x40){mode=a&3;V=[]}
+      else if(c===0x20)col=[(a&31)*255/31,((a>>5)&31)*255/31,((a>>10)&31)*255/31];
+      else if(c===0x22){s=sx(a,16)/16;t=sx(a>>>16,16)/16}
+      else if(c===0x23){x=sx(a,16)/4096;y=sx(a>>>16,16)/4096;z=sx(a2,16)/4096;emit()}
+      else if(c===0x24){x=sx(a,10)/64;y=sx(a>>>10,10)/64;z=sx(a>>>20,10)/64;emit()}
+      else if(c===0x25){x=sx(a,16)/4096;y=sx(a>>>16,16)/4096;emit()}
+      else if(c===0x26){x=sx(a,16)/4096;z=sx(a>>>16,16)/4096;emit()}
+      else if(c===0x27){y=sx(a,16)/4096;z=sx(a>>>16,16)/4096;emit()}
+      else if(c===0x28){x+=sx(a,10)/4096;y+=sx(a>>>10,10)/4096;z+=sx(a>>>20,10)/4096;emit()}
+    }
+  }
+}
+/* primo modello del file: lista di gruppi {tex,pal,rep,alpha,tris} */
+function nModel(b){
+  const md=nSection(b,"MDL0");if(md<0)return[];
+  const m=md+g32(b,nDict(b,md+8)[0].at),sbc=m+g32(b,m+4),mat=m+g32(b,m+8),shp=m+g32(b,m+12),scale=gs32(b,m+0x1C)/4096;
+  const mats=nDict(b,mat+4).map(e=>{const p=mat+g32(b,e.at),pa=g32(b,p+12),ti=g32(b,p+20);return{tex:null,pal:null,rep:(ti>>>16)&15,alpha:(pa>>>16)&31}});
+  for(const[off,key]of[[g16(b,mat),"tex"],[g16(b,mat+2),"pal"]])
+    for(const e of nDict(b,mat+off)){const l=mat+g16(b,e.at);for(let i=0;i<b[e.at+2];i++)mats[b[l+i]][key]=e.name}
+  const shapes=nDict(b,shp).map(e=>shp+g32(b,e.at)),out=[];
+  let p=sbc,cur=0;
+  for(let guard=0;guard<4000;guard++){
+    const op=b[p++],c=op&31,fl=op>>5;
+    if(c===1)break;
+    if(c===4)cur=b[p++];
+    else if(c===5){const s=shapes[b[p++]],tris=[];nList(b,s+g32(b,s+8),g32(b,s+12),scale,tris);out.push(Object.assign({tris},mats[cur]))}
+    else if(c===2)p+=2;
+    else if(c===3||c===7||c===8)p+=c===3?1:1+(fl&1)+((fl>>1)&1);
+    else if(c===6)p+=3+(fl&1)+((fl>>1)&1);
+    else if(c===9)p+=2+3*b[p+1];
+    else if(c===12||c===13)p+=2;
+  }
+  return out;
+}
+/* rasterizzatore con z-buffer; tilt = inclinazione della visuale rispetto alla verticale */
+function nRaster(W,H,tilt){
+  const px=new Uint8ClampedArray(W*H*4),zb=new Float32Array(W*H).fill(-1e9),cs=Math.cos(tilt),sn=Math.sin(tilt);
+  const project=(x,y,z,k,ox,oy)=>[x*k-ox,(z*cs-y*sn)*k-oy,y*cs+z*sn];
+  function draw(a,b,c,img,rep,alpha){
+    const area=(b.X-a.X)*(c.Y-a.Y)-(b.Y-a.Y)*(c.X-a.X);if(Math.abs(area)<1e-6)return;
+    const x0=Math.max(0,Math.floor(Math.min(a.X,b.X,c.X))),x1=Math.min(W-1,Math.ceil(Math.max(a.X,b.X,c.X)));
+    const y0=Math.max(0,Math.floor(Math.min(a.Y,b.Y,c.Y))),y1=Math.min(H-1,Math.ceil(Math.max(a.Y,b.Y,c.Y)));
+    const wrap=(v,n,r,f)=>{let i=Math.floor(v);if(!r)return i<0?0:i>=n?n-1:i;if(f){i=((i%(2*n))+2*n)%(2*n);return i<n?i:2*n-1-i}return((i%n)+n)%n};
+    for(let y=y0;y<=y1;y++)for(let x=x0;x<=x1;x++){
+      const X=x+.5,Y=y+.5;
+      const u=((b.X-X)*(c.Y-Y)-(b.Y-Y)*(c.X-X))/area,v=((c.X-X)*(a.Y-Y)-(c.Y-Y)*(a.X-X))/area,w=1-u-v;
+      if(u<-1e-4||v<-1e-4||w<-1e-4)continue;
+      const i=y*W+x,d=u*a.D+v*b.D+w*c.D;if(d<=zb[i]+1e-4)continue;
+      let r=255,g=255,bl=255,al=255;
+      if(img){
+        const tx=wrap(u*a.s+v*b.s+w*c.s,img.w,rep&1,rep&4),ty=wrap(u*a.t+v*b.t+w*c.t,img.h,rep&2,rep&8),q=(ty*img.w+tx)*4;
+        r=img.px[q];g=img.px[q+1];bl=img.px[q+2];al=img.px[q+3];
+      }
+      al=al*alpha/31;if(al<8)continue;
+      r*=(u*a.c[0]+v*b.c[0]+w*c.c[0])/255;g*=(u*a.c[1]+v*b.c[1]+w*c.c[1])/255;bl*=(u*a.c[2]+v*b.c[2]+w*c.c[2])/255;
+      const q=4*i,k=al/255;
+      px[q]=r*k+px[q]*(1-k);px[q+1]=g*k+px[q+1]*(1-k);px[q+2]=bl*k+px[q+2]*(1-k);px[q+3]=Math.max(px[q+3],al);
+      if(al>200)zb[i]=d;
+    }
+  }
+  return{px,project,draw};
+}
+/* scena: parti = {groups,T,dx,dy,dz,sx,sy,sz,rot}; area = rettangolo in unità di gioco (16 per casella) */
+function nScene(parts,area,k,tilt){
+  const cs=Math.cos(tilt),sn=Math.sin(tilt),tris=[];
+  let lo=1e9,hi=-1e9;
+  for(const P of parts)for(const G of P.groups){
+    const img=P.T&&G.tex?nImage(P.T,G.tex,G.pal):null;
+    for(const t of G.tris){
+      const w=t.map(v=>{const x=v[0]*P.sx,z=v[2]*P.sz,c=Math.cos(P.rot),s=Math.sin(P.rot);return{x:x*c+z*s+P.dx,y:v[1]*P.sy+P.dy,z:z*c-x*s+P.dz,s:v[3],t:v[4],c:v[5]}});
+      if(w.every(v=>v.x<area.x0)||w.every(v=>v.x>area.x1)||w.every(v=>v.z<area.z0)||w.every(v=>v.z>area.z1))continue;
+      for(const v of w){const Y=v.z*cs-v.y*sn;lo=Math.min(lo,Y);hi=Math.max(hi,Y)}
+      tris.push({w,img,rep:G.rep,alpha:G.alpha||31});
+    }
+  }
+  if(!tris.length)return null;
+  const W=Math.ceil((area.x1-area.x0)*k),H=Math.ceil((hi-lo)*k),R=nRaster(W,H,tilt),ox=area.x0*k,oy=lo*k;
+  tris.sort((a,b)=>(b.alpha===31)-(a.alpha===31));
+  for(const T of tris){
+    const p=T.w.map(v=>{const[X,Y,D]=R.project(v.x,v.y,v.z,k,ox,oy);return{X,Y,D,s:v.s,t:v.t,c:v.c}});
+    R.draw(p[0],p[1],p[2],T.img,T.rep,T.alpha);
+  }
+  return{W,H,px:R.px};
+}
+/* ---------- mappa del luogo, come nel gioco ----------
+   header (+0 area, +2 matrice) -> map_matrix (disposizione dei blocchi) -> land_data (modello 3D del blocco ed edifici); le texture sono scelte da area_data */
+function enMapData(){
+  if(S.mapData)return S.mapData;
+  const load=name=>{const k=Object.keys(S.fs).find(p=>p===name||p.endsWith("/"+name));if(!k)throw new Error(name+" non trovato");const f=S.fs[k];return parseNarc(S.rom.subarray(f[0],f[1]))};
+  let bmtex=null;try{bmtex=load("areabm_texset.narc")}catch(e){}
+  return S.mapData={mat:load("map_matrix.narc"),land:load("land_data.narc"),area:load("area_data.narc"),tex:load("map_tex_set.narc"),bm:load("build_model.narc"),bmtex,models:new Map(),urls:new Map()};
+}
+function enMapRead(h){
+  const D=enMapData(),H=S.arm9+0xE601C+h*24,m=D.mat[u16(S.rom,H+2)],ad=D.area[S.rom[H]];
+  if(!m||!ad)throw new Error("dati della mappa mancanti");
+  const w=m[0],ht=m[1];let o=5+m[4];
+  const hdr=m[2]?o:-1;if(m[2])o+=2*w*ht;const alt=m[3]?o:-1;if(m[3])o+=w*ht;
+  const T=nTex(D.tex[u16(ad,2)]),bt=D.bmtex&&D.bmtex[u16(ad,0)];
+  let shared=null;try{shared=bt?nTex(bt):null}catch(e){}
+  const building=id=>{
+    if(!D.models.has(id)){let v=null;try{const b=D.bm[id];v={groups:nModel(b),T:nTex(b)}}catch(e){}D.models.set(id,v)}
+    return D.models.get(id);
+  };
+  const parts=[],area={x0:1e9,z0:1e9,x1:-1e9,z1:-1e9};
+  for(let c=0;c<w*ht;c++){
+    /* nelle matrici condivise (il mondo esterno) tengo solo i blocchi di questo luogo */
+    if(hdr>=0&&u16(m,hdr+2*c)!==h)continue;
+    const land=D.land[u16(m,o+2*c)];if(!land)continue;
+    const ps=u32(land,0),bs=u32(land,4),ms=u32(land,8),cx=(c%w)*512,cz=Math.floor(c/w)*512,dy=alt>=0?m[alt+c]*8:0;
+    parts.push({groups:nModel(land.subarray(16+ps+bs,16+ps+bs+ms)),T,dx:cx+256,dy,dz:cz+256,sx:1,sy:1,sz:1,rot:0});
+    /* edifici e oggetti: 48 byte ciascuno (modello, posizione, rotazione, scala) */
+    for(let q=16+ps;q+48<=16+ps+bs;q+=48){
+      const M=building(u32(land,q));if(!M)continue;
+      const f=i=>(u32(land,q+i)|0)/4096;
+      parts.push({groups:M.groups,T:M.T||shared,dx:cx+256+f(4),dy:dy+f(8),dz:cz+256+f(12),sx:f(28),sy:f(32),sz:f(36),rot:(u32(land,q+20)&0xFFFF)/65536*2*Math.PI});
+    }
+    area.x0=Math.min(area.x0,cx);area.z0=Math.min(area.z0,cz);area.x1=Math.max(area.x1,cx+512);area.z1=Math.max(area.z1,cz+512);
+  }
+  return{parts,area};
+}
+function enMapImage(h){
+    const D=enMapData();if(D.urls.has(h))return D.urls.get(h);
+    const{parts,area}=enMapRead(h);
+    const k=Math.min(2,1600/Math.max(area.x1-area.x0,area.z1-area.z0));
+    const R=nScene(parts,area,k,0);if(!R)throw new Error("la mappa è vuota");
+    /* ritaglio i bordi vuoti */
+    let x0=R.W,y0=R.H,x1=0,y1=0;
+    for(let y=0;y<R.H;y++)for(let x=0;x<R.W;x++){const i=(y*R.W+x)*4;if(R.px[i+3]&&(R.px[i]|R.px[i+1]|R.px[i+2])){x0=Math.min(x0,x);x1=Math.max(x1,x+1);y0=Math.min(y0,y);y1=Math.max(y1,y+1)}}
+    if(x1<=x0)throw new Error("la mappa è vuota");
+    const cv=document.createElement("canvas");cv.width=x1-x0;cv.height=y1-y0;
+    const g=cv.getContext("2d");
+    g.putImageData(new ImageData(R.px,R.W,R.H),-x0,-y0);
+    g.globalCompositeOperation="destination-over";g.fillStyle="#000";g.fillRect(0,0,cv.width,cv.height);g.globalCompositeOperation="source-over";
+    const url=cv.toDataURL();D.urls.set(h,url);return url;
+}
+function enThumbSet(url){
+  const b=$("enThumb");if(!b)return;
+  b.querySelector("img").src=url;b.disabled=false;
+}
+function enThumb(){
+  const e=S.encL&&S.encL.find(x=>x.r===S.encSel),b=$("enThumb");if(!e||!b)return;
+  const ready=S.mapData&&S.mapData.urls.get(e.h);if(ready){enThumbSet(ready);return}
+  /* il disegno parte dopo che la scheda è comparsa, così il clic sulla lista resta immediato */
+  clearTimeout(enThumb.t);
+  enThumb.t=setTimeout(()=>{
+    if(S.encSel!==e.r)return;
+    try{enThumbSet(enMapImage(e.h))}
+    catch(err){const t=$("enThumb");if(t)t.title="Mappa non disponibile: "+(err&&err.message||err)}
+  },30);
+}
+function enZoom(){
+  const src=$("enThumb").querySelector("img").src;
+  let d=$("enZoom");
+  if(!d){
+    d=document.createElement("dialog");d.id="enZoom";d.className="enzoom";d.setAttribute("aria-label","Mappa ingrandita");
+    d.innerHTML='<img alt="Mappa del luogo">';d.onclick=()=>d.close();document.body.appendChild(d);
+  }
+  const im=d.querySelector("img");
+  im.onload=()=>{const k=Math.min(innerWidth*.94/im.naturalWidth,innerHeight*.92/im.naturalHeight,2);im.style.width=Math.round(im.naturalWidth*k)+"px"};
+  im.removeAttribute("style");im.src="";im.src=src;
+  d.showModal();
+}
+/* anteprima: per ogni tipo di incontro, le specie con le percentuali degli slot sommate */
+function enPrevHtml(r){
+  const rec=S.enc[r],grp=S.encArea||"g";
+  return ["g","w"].map(group=>{
+    const areas=EN_AREAS.filter(a=>a.grp===group).map(a=>{
+      const m=new Map();
+      for(let i=0;i<a.n;i++){const sp=enGet(rec,a.k,"s",i);if(sp>0)m.set(sp,(m.get(sp)||0)+a.pct[i])}
+      const L=[...m].sort((x,y)=>y[1]-x[1]||x[0]-y[0]);
+      const off=enGet(rec,a.k,"r",0)===0;
+      if(!L.length)return "";
+      const method=group==="w"?`<div class="enpmethod"><img class="enic" src="${EN_ICONS[a.k]}" alt="" draggable="false"></div>`:"";
+      return `<div class="enpv${off?" off":""}" data-eng="${group}"${group===grp?"":" hidden"}>${method}<div class="enpc">${L.map(([sp,pct])=>`<span class="enchip"><i class="enpsp" style="${enSpPos(sp,32)}"></i><b>${esc(enLab(sp))}</b><span class="enpct">${pct}%</span></span>`).join("")}</div></div>`;
+    }).join("");
+    if(areas)return areas;
+    return `<div class="enpv" data-eng="${group}"${group===grp?"":" hidden"}><span class="enno">Nessuna specie</span></div>`;
+  }).join("");
+}
+function enRefresh(){renderEnList();const h=$("enHead");if(h)h.innerHTML=enHeadHtml(S.encSel);const v=$("enPrev");if(v)v.innerHTML=enPrevHtml(S.encSel);enThumb()}
+function applyEnc(rom){
+  const D=encDirty();if(!D.length)return rom;
+  const f=buildFS(rom)[S.encPath];if(!f)throw new Error("pl_enc_data.narc non trovato nella ROM");
+  const recs=parseNarc(rom.subarray(f[0],f[1]));
+  if(recs.length!==S.enc.length)throw new Error("pl_enc_data.narc ha un numero di record diverso");
+  for(const i of D){if(recs[i].length!==ENC_SIZE)throw new Error("record "+i+" di pl_enc_data.narc non ha "+ENC_SIZE+" byte");recs[i].set(S.enc[i])}
+  return rom;
+}
+function verifyEnc(rom){
+  const f=buildFS(rom)[S.encPath];if(!f)return["pl_enc_data.narc mancante"];
+  const recs=parseNarc(rom.subarray(f[0],f[1]));
+  if(recs.length!==S.enc.length)return["numero di record diverso"];
+  const bad=[];S.enc.forEach((r,i)=>{if(!enSame(recs[i],r))bad.push(enName(i))});return bad;
+}
+function enChangelog(I1,I2,row){
+  const D=encDirty(),out=[];
+  for(const r of D){
+    const a=S.enc0[r],b=S.enc[r],ln=[];
+    for(const ar of EN_AREAS){
+      const c=[];
+      const x=enGet(a,ar.k,"r",0),y=enGet(b,ar.k,"r",0);if(x!==y)c.push(row(I2,"Tasso di incontro",String(x),String(y)));
+      for(let i=0;i<ar.n;i++){
+        const sa=enGet(a,ar.k,"s",i),sb=enGet(b,ar.k,"s",i),tag=(ar.pct?ar.pct[i]+"%":"slot "+(i+1));
+        const f=ar.k==="g"?[["l"]]:[["n"],["x"]];
+        const la=ar.k==="g"?String(enGet(a,"g","l",i)):enGet(a,ar.k,"n",i)+"–"+enGet(a,ar.k,"x",i),lb=ar.k==="g"?String(enGet(b,"g","l",i)):enGet(b,ar.k,"n",i)+"–"+enGet(b,ar.k,"x",i);
+        if(sa!==sb||la!==lb){
+          const A=sa?enSp(sa)+" Liv. "+la:"—",B=sb?enSp(sb)+" Liv. "+lb:"—";
+          c.push(row(I2,"Slot "+(i+1)+" ("+tag+")",A,B));
+        }
+      }
+      if(c.length)ln.push(I1+ar.t[0]+ar.t.slice(1).toLowerCase(),...c);
+    }
+    if(ln.length)out.push("■ "+enName(r)+"  (ID "+r+")",...ln,"");
+  }
+  return out;
 }
 // scrittura nella ROM: i record hanno sempre 44 byte, si cambiano solo quelli modificati, sul posto
 function applyPk(rom){
@@ -2273,7 +2739,7 @@ function patchedRom(list,solo,withData){
     SITES.forEach((s,i)=>{const f=r.sites.find(x=>x[0]===i);rom.set(f?blBytes(s.addr,f[1]):s.orig,a+s.off)});
   }
   if(!withData)return rom;
-  return applyPk(applyData(rom));
+  return applyEnc(applyPk(applyData(rom)));
 }
 const statusName=v=>(STATUSES.find(s=>s.v===v)||{label:"Stato 0x"+v.toString(16)}).label;
 function renderDrawer(){
@@ -2292,7 +2758,7 @@ function generate(){
   const r=buildRegion(list,solo);
   if(!r){add("fail","Spazio insufficiente","Le condizioni e i doppi impostati non entrano nei 300 byte liberi dell'ARM9.");okA=false}
   else{
-    const rom=patchedRom(list,solo,true),a=S.arm9, hasData=S.trainers.some(dataDirty)||list.length>0||solo.length>0||pkDirty().length>0||natList().length>0||ivList().length>0;
+    const rom=patchedRom(list,solo,true),a=S.arm9, hasData=S.trainers.some(dataDirty)||list.length>0||solo.length>0||pkDirty().length>0||encDirty().length>0||natList().length>0||ivList().length>0;
     const back=readInjector(rom,a);
     const backOk=back&&!back.error;
     const condOK=(list.length||solo.length)?(backOk&&back.v3&&back.N0===S.N0&&(!S.useSyn||back.v7)&&verifyConds(rom).length===0):(back===null||(backOk&&!back.list.length));
@@ -2320,6 +2786,9 @@ function generate(){
      if(pkDirty().length){let pb;try{pb=verifyPk(rom)}catch(e){pb=["errore: "+e.message]}
        add(pb.length?"fail":"ok","Dati dei Pokémon riletti dalla ROM",pb.length?"Differenze: "+pb.slice(0,8).join(", "):pkDirty().length+" Pokémon modificati in pl_personal.narc, riletti dalla ROM patchata e coincidenti con l'editor");
        if(pb.length)outside=false}
+     if(encDirty().length){let eb;try{eb=verifyEnc(rom)}catch(e){eb=["errore: "+e.message]}
+       add(eb.length?"fail":"ok","Incontri selvatici riletti dalla ROM",eb.length?"Differenze: "+eb.slice(0,8).join(", "):encDirty().length+" luoghi modificati in pl_enc_data.narc, riletti dalla ROM patchata e coincidenti con l'editor");
+       if(eb.length)outside=false}
      add(rom.length===S.rom.length?"ok":"warn","Dimensione della ROM",rom.length===S.rom.length?"Invariata":"La ROM è più grande di "+(rom.length-S.rom.length)+" byte perché i dati dei nuovi Pokémon non entravano nello spazio originale");
     }
     okA=same&&outside;
@@ -2385,7 +2854,7 @@ async function save(filename,data,handle){
 }
 const base=()=>S.name.replace(/\.[^.]+$/,"");
 /* ---------- changelog: elenco leggibile di tutte le modifiche ---------- */
-const hasChanges=()=>S.trainers.some(nModTrainer)||(S.pk?pkDirty().length>0:false);
+const hasChanges=()=>S.trainers.some(nModTrainer)||(S.pk?pkDirty().length>0:false)||encDirty().length>0;
 function changelogText(){
   const T=S.texts;
   const sp=i=>T.species[i]||("#"+i),mv=i=>i?((T.moves&&T.moves[i])||"Mossa "+i):"—",it=i=>i?((T.items&&T.items[i])||"Strumento "+i):"nessuno",ab=i=>i?((T.abilities&&T.abilities[i])||"Abilità "+i):"nessuna";
@@ -2474,6 +2943,9 @@ function changelogText(){
     if(ln.length)pl.push("■ "+pkName(i)+"  (ID "+i+")",...ln,"");
   }
   if(pl.length){out.push(BAR,"  POKÉMON  ·  "+pd.length+" modificat"+(pd.length===1?"o":"i"),BAR,"",...pl);sum.push(["Pokémon modificati",pd.length])}
+  // ---------- incontri selvatici
+  if(S.enc){const el=enChangelog(I1,I2,row),nd=encDirty().length;
+    if(nd&&el.length){out.push(BAR,"  INCONTRI SELVATICI  ·  "+nd+" luog"+(nd===1?"o modificato":"hi modificati"),BAR,"",...el);sum.push(["Luoghi con incontri modificati",nd])}}
   // ---------- intestazione
   const head=[BAR,"  CHANGELOG  ·  "+(S.name||"ROM"),BAR,
     "  Generato il "+pad(now.getDate())+"/"+pad(now.getMonth()+1)+"/"+now.getFullYear()+" alle "+pad(now.getHours())+":"+pad(now.getMinutes()),
@@ -2531,8 +3003,8 @@ $("items").onclick=e=>{const b=e.target.closest(".it");if(b)select(+b.dataset.id
 
 
 /* ---------- eventi del Pokémon Editor ---------- */
-$("tTr").onclick=()=>setView("tr"); $("tPk").onclick=()=>setView("pk");
-$("mTr").onclick=()=>{setView("tr");scrollTo(0,0)}; $("mPk").onclick=()=>{setView("pk");scrollTo(0,0)};
+$("tTr").onclick=()=>setView("tr"); $("tPk").onclick=()=>setView("pk"); $("tEn").onclick=()=>setView("en");
+$("mTr").onclick=()=>{setView("tr");scrollTo(0,0)}; $("mPk").onclick=()=>{setView("pk");scrollTo(0,0)}; $("mEn").onclick=()=>{setView("en");scrollTo(0,0)};
 $("pty").insertAdjacentHTML("beforeend",PK_TYPES.map(t=>`<option value="${t}">${esc(TYPES[t][0])}</option>`).join(""));
 ["pq","pso","pty"].forEach(i=>$(i).addEventListener("input",renderPkList));
 $("pso").addEventListener("change",renderPkList);$("pty").addEventListener("change",renderPkList);
@@ -2666,6 +3138,58 @@ $("pdet").addEventListener("click",e=>{
 function refresh(){renderDet();renderList();stats()}
 /* aggiorna il DOM esistente invece di ricrearlo, così le transizioni CSS animano da uno stato all'altro */
 const PAINT={};
+
+/* ---------- eventi dell'Encounter Editor ---------- */
+["eq","eso","efl"].forEach(i=>$(i).addEventListener("input",renderEnList));
+$("eso").addEventListener("change",renderEnList);$("efl").addEventListener("change",renderEnList);
+$("eq").addEventListener("input",()=>$("esw").classList.toggle("has",!!$("eq").value));
+$("eqx").addEventListener("mousedown",e=>e.preventDefault());
+$("eqx").onclick=()=>{const q=$("eq");q.value="";q.dispatchEvent(new Event("input",{bubbles:true}));q.focus()};
+$("eitems").onclick=e=>{const b=e.target.closest(".it");if(!b)return;S.encSel=+b.dataset.id;renderEnList();renderEnDet();$("edet").classList.remove("in");void $("edet").offsetWidth;$("edet").classList.add("in")};
+(()=>{const ed=$("v-ed"),mq=matchMedia("(max-width:860px)");
+  const open=()=>{if(mq.matches&&S.view==="en")ed.classList.add("pick")},close=()=>ed.classList.remove("pick");
+  $("eq").addEventListener("focus",open);$("esw").addEventListener("click",open);
+  $("eitems").addEventListener("click",e=>{if(e.target.closest(".it")){close();scrollTo(0,0)}});
+  $("eq").addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("eq").blur()}})})();
+function enEdit(el,final){
+  const d=el.dataset.en;if(!d||S.encSel==null)return;
+  const[k,f,i0]=d.split("."),i=+i0,rec=S.enc[S.encSel];
+  if(f==="s"){
+    if(!final)return;
+    const id=enId(el.value);
+    if(id===undefined){el.value=el.dataset.v>0?enLab(+el.dataset.v):"";return}   // nome non riconosciuto: resta la specie di prima
+    enSet(rec,k,f,i,id);el.dataset.v=id;el.value=id?enLab(id):"";el.parentNode.classList.toggle("has",id>0);
+    const ic=el.previousElementSibling;if(ic)ic.style.cssText=enSpPos(id);
+    S.gen=null;enRefresh();return;
+  }
+  let v=parseInt(el.value,10);
+  if(isNaN(v)){if(!final)return;v=0}
+  if(f!=="s")v=Math.min(100,Math.max(0,v));
+  enSet(rec,k,f,i,v);
+  if(f==="n"||f==="x"){const o=f==="n"?"x":"n";
+    if(f==="n"&&v>enGet(rec,k,"x",i)||f==="x"&&v<enGet(rec,k,"n",i)){enSet(rec,k,o,i,v);const oi=$("edet").querySelector(`input[data-en="${k}.${o}.${i}"]`);if(oi)oi.value=v}}
+  if(final&&f!=="s")el.value=v;
+  S.gen=null;enRefresh();
+}
+$("edet").addEventListener("input",e=>{const el=e.target;if(el.tagName!=="INPUT")return;
+  if(el.classList.contains("encmb")){if((!e.inputType||e.inputType==="insertReplacementText")&&enId(el.value)!==undefined)el.dispatchEvent(new Event("change",{bubbles:true}));return}   // scelta dall'elenco
+  enEdit(el,false)});
+/* come nel Trainer Editor: entrando nel campo si svuota, così compare tutto l'elenco; il nome attuale resta come segnaposto */
+$("edet").addEventListener("focusin",e=>{const el=e.target;if(el.classList&&el.classList.contains("encmb")){el.dataset.ph=el.placeholder;if(el.value){el.placeholder=el.value;el.classList.add("keep")}el.value=""}});
+$("edet").addEventListener("focusout",e=>{const el=e.target;if(el.classList&&el.classList.contains("encmb")){if(el.value===""&&+el.dataset.v>0)el.value=enLab(+el.dataset.v);el.classList.remove("keep");if(el.dataset.ph!==undefined)el.placeholder=el.dataset.ph}});
+$("edet").addEventListener("change",e=>enEdit(e.target,true));
+["pointerdown","focusin","keydown"].forEach(t=>$("edet").addEventListener(t,e=>enFill(e.target),true));
+$("edet").addEventListener("click",e=>{
+  if(e.target.closest&&e.target.closest("#enThumb")){enZoom();return}
+  const pv=e.target.closest&&e.target.closest("#enPrevToggle");
+  if(pv){const box=$("enPrev"),open=box.hidden;box.hidden=!open;pv.setAttribute("aria-expanded",String(open));pv.querySelector("span").textContent=open?"Nascondi anteprima":"Mostra anteprima";return}
+  const cx=e.target.closest&&e.target.closest(".encx");if(cx){const inp=cx.parentNode.querySelector(".encmb");inp.value="—";inp.dispatchEvent(new Event("change",{bubbles:true}));return}
+  const sg=e.target.closest&&e.target.closest("[data-ena]");
+  if(sg){S.encArea=sg.dataset.ena;for(const b of $("enseg").querySelectorAll("[data-ena]"))b.setAttribute("aria-pressed",String(b===sg));for(const x of $("edet").querySelectorAll(".ensec,.enpv"))x.hidden=x.dataset.eng!==S.encArea;return}
+  if(e.target.id!=="enRst")return;
+  if(!confirm("Riportare questo luogo ai valori originali? Le modifiche agli incontri andranno perse."))return;
+  S.enc[S.encSel].set(S.enc0[S.encSel]);S.gen=null;renderEnList();renderEnDet();
+});
 function morphKids(a,b){const ac=[...a.childNodes].filter(n=>!(n.classList&&n.classList.contains("segind"))),bc=[...b.childNodes];
   bc.forEach((n,i)=>{if(i<ac.length)morph(ac[i],n);else a.appendChild(n)});
   for(let i=bc.length;i<ac.length;i++)ac[i].remove()}
