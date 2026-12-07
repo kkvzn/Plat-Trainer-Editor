@@ -466,8 +466,8 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 #edE .det{min-height:640px;position:relative}
 #edE .pkh .rst{position:absolute;top:22px;right:24px;margin:0}
 .enbox{display:grid;gap:0;max-width:720px}
-.enseg{display:flex;width:max-content;max-width:100%;padding:8px;gap:4px;border-radius:16px;margin:16px 0 0}
-.enseg .sg{width:164px;height:68px;padding:0;border-radius:10px;font:500 16px var(--font-b);text-align:center}
+.enseg{display:flex;width:max-content;max-width:100%;padding:6px;gap:4px;border-radius:14px;margin:16px 0 0}
+.enseg .sg{width:136px;height:54px;padding:0;border-radius:9px;font:500 15px var(--font-b);text-align:center}
 .ensec{margin-top:32px}.ensec[hidden]{display:none}
 .enhead{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;margin-bottom:16px}
 .enti{margin:0;align-items:center;gap:12px}
@@ -2093,7 +2093,7 @@ const pkGP=v=>{const f=v===254?100:v===0?0:v/256*100;return "♂ "+pkPct(100-f)+
 const PK_GEND=[[0,"Solo maschio"],[31,0],[63,0],[127,0],[191,0],[225,0],[254,"Solo femmina"],[255,"Senza genere"]].map(([v,t])=>[v,t||pkGP(v)]);
 const PK_TIPS={
  main:`<p><b>Tasso di cattura</b> (0–255): quanto è facile catturare il Pokémon. Più è alto, più è facile; con 0 è praticamente impossibile.</p><p><b>Esperienza base</b> (0–255): quanta esperienza dà chi lo sconfigge. Più è alto, più ne dà; l'esperienza reale dipende anche dal livello del Pokémon sconfitto.</p><p><b>Amicizia base</b> (0–255): quanta amicizia ha il Pokémon quando lo ottieni. Più è alta, più è già affezionato.</p>`,
- enrate:`<p>Probabilità, in percentuale, che un passo nell'erba alta, un passo in surf o un lancio dell'amo faccia comparire un Pokémon selvatico.</p><p>Con 0 la zona non genera incontri di quel tipo.</p>`,
+ enrate:`<p>Da 0 a 255, come in DSPRE. A ogni passo il gioco lo confronta con un numero casuale da 0 a 99: nell'erba di solito vale 30, in surf e nelle grotte 10.</p><p>Da 100 in su questo primo controllo passa sempre; il valore in più serve solo contro gli effetti che lo dimezzano (per esempio Fumobianco o Tempestasabbia). Dopo c'è un secondo controllo, che non dipende da questo valore.</p><p>Con 0 la zona non genera incontri di quel tipo.</p>`,
  held:`<p><b>Comune:</b> 50% di probabilità</p><p><b>Raro:</b> 5% di probabilità</p><p><b>Stesso strumento nei due slot:</b> 100%</p>`
 };
 const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
@@ -2272,7 +2272,7 @@ function renderEnDet(){
       rows.push(`<div class="enrow${ng?" ng":""}"><span class="enp">${pc}</span>${enSel(sp,a.k+".s."+i)}<span class="enlvs">${lvs}</span></div>`);
     }
     const ic=EN_ICONS[a.k]?`<img class="enic" src="${EN_ICONS[a.k]}" alt="" draggable="false">`:"";
-    return `<section class="ensec" data-eng="${a.grp}"${a.grp===grp?"":" hidden"}><div class="enhead"><h3 class="pks enti">${ic}${a.t}</h3><label class="enrate"><span>Tasso di incontro<button type="button" class="pkinfo" data-tip="enrate" aria-label="Cos'è: tasso di incontro">i</button></span><input type="number" inputmode="numeric" min="0" max="100" step="1" value="${enGet(rec,a.k,"r",0)}" data-en="${a.k}.r.0" aria-label="Tasso di incontro, ${a.t.toLowerCase()}"></label></div><div class="enbox">${rows.join("")}</div></section>`;
+    return `<section class="ensec" data-eng="${a.grp}"${a.grp===grp?"":" hidden"}><div class="enhead"><h3 class="pks enti">${ic}${a.t}</h3><label class="enrate"><span>Tasso di incontro<button type="button" class="pkinfo" data-tip="enrate" aria-label="Cos'è: tasso di incontro">i</button></span><input type="number" inputmode="numeric" min="0" max="255" step="1" value="${enGet(rec,a.k,"r",0)}" data-en="${a.k}.r.0" aria-label="Tasso di incontro, ${a.t.toLowerCase()}"></label></div><div class="enbox">${rows.join("")}</div></section>`;
   };
   const seg=`<div class="seg enseg" id="enseg" role="group" aria-label="Tipo di incontro"><button type="button" class="sg" data-ena="g" aria-pressed="${grp==="g"}">Erba alta</button><button type="button" class="sg" data-ena="w" aria-pressed="${grp==="w"}">Acqua</button></div>`;
   const preview=`<button type="button" class="enprev-toggle" id="enPrevToggle" aria-expanded="false" aria-controls="enPrev"><span>Mostra anteprima</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="enprev" id="enPrev" aria-label="Anteprima degli incontri" hidden>${enPrevHtml(r)}</div>`;
@@ -3164,7 +3164,7 @@ function enEdit(el,final){
   }
   let v=parseInt(el.value,10);
   if(isNaN(v)){if(!final)return;v=0}
-  if(f!=="s")v=Math.min(100,Math.max(0,v));
+  if(f!=="s")v=Math.min(f==="r"?255:100,Math.max(0,v));   // tasso 0–255 (come in DSPRE), livelli 0–100
   enSet(rec,k,f,i,v);
   if(f==="n"||f==="x"){const o=f==="n"?"x":"n";
     if(f==="n"&&v>enGet(rec,k,"x",i)||f==="x"&&v<enGet(rec,k,"n",i)){enSet(rec,k,o,i,v);const oi=$("edet").querySelector(`input[data-en="${k}.${o}.${i}"]`);if(oi)oi.value=v}}
