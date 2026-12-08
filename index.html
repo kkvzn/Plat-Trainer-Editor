@@ -1804,7 +1804,7 @@ function sprite(sp,form,shiny=false){
   </div>`;
 }
 const hpColor=p=>p>50?"linear-gradient(#80f8b0 0 50%,#18c060 50%)":p>20?"linear-gradient(#f8f078 0 50%,#d8a810 50%)":"linear-gradient(#f89880 0 50%,#c83c3c 50%)"; /* verde / giallo / rosso come nella barra degli HP di Platino */
-const TYPES={0:["Normale","#A8A77A"],1:["Lotta","#C22E28"],2:["Volante","#A98FF3"],3:["Veleno","#A33EA1"],4:["Terra","#E2BF65"],5:["Roccia","#B6A136"],6:["Coleott","#A6B91A"],7:["Spettro","#735797"],8:["Acciaio","#B7B7CE"],9:["???","#68A090"],10:["Fuoco","#EE8130"],11:["Acqua","#6390F0"],12:["Erba","#7AC74C"],13:["Elettro","#F7D02C"],14:["Psico","#F95587"],15:["Ghiaccio","#96D9D6"],16:["Drago","#6F35FC"],17:["Buio","#705746"]};
+const TYPES={0:["Normale","#AAAA99"],1:["Lotta","#BB5544"],2:["Volante","#8899FF"],3:["Veleno","#AA5599"],4:["Terra","#DDBB55"],5:["Roccia","#BBAA66"],6:["Coleott","#AABB22"],7:["Spettro","#735797"],8:["Acciaio","#AAAABB"],9:["???","#68A090"],10:["Fuoco","#FF4422"],11:["Acqua","#3399FF"],12:["Erba","#77CC55"],13:["Elettro","#FFCC33"],14:["Psico","#FF5599"],15:["Ghiaccio","#66CCFF"],16:["Drago","#7766EE"],17:["Buio","#775544"]};
 const typeBadge=mv=>{const ty=S.mtype&&mv?TYPES[S.mtype[mv]]:null;return ty?`<span class="tb" style="--tc:${ty[1]}" title="Tipo: ${ty[0]}">${ty[0]}</span>`:""};
 const PH={species:"Inserisci specie",items:"Inserisci strumento",moves:"Inserisci mossa"};
 const STLAB={none:"Nessuno",brn:"BRN",psn:"PSN",tox:"TOX",par:"PAR",slp:"SLP",frz:"FRZ"};
