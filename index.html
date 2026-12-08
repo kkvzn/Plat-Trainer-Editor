@@ -648,7 +648,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .lsr .pkf input{font:600 16px var(--font-b)}
 .evn{visibility:hidden}
 .pkevo .tmadd{margin-bottom:0}
-.pktm h4{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;font:700 14px var(--font-b);color:#dfdfdf;letter-spacing:.02em;text-transform:uppercase}
+.pktm h4{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;font:700 14px var(--font-b);color:#dfdfdf;letter-spacing:.02em;}
 .pktm h4 small{font:400 13px var(--font-b);opacity:.5}
 .tmg{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:8px;max-width:760px}
 .tmg.miss{max-height:300px;overflow:auto;padding:2px 4px 2px 0;margin-bottom:32px}
@@ -2087,7 +2087,7 @@ function pkEvoHtml(i){
     }
   }
   const used=[];for(let k=0;k<7;k++){const [m,,t]=evoSlot(S.evo[i],k);if(m||t)used.push(k)}
-  const line=fam?`<label class="chk evline"><input type="checkbox" id="pkEvoLine"${all?" checked":""}><span>Mostra tutta la linea evolutiva</span></label>`:"";
+  const line=fam?`<label class="chk evline"><input type="checkbox" id="pkEvoLine"${all?" checked":""}><span>Mostra l'intera linea evolutiva</span></label>`:"";
   return `<h3 class="pks">EVOLUZIONI <small>${n} ${n===1?"evoluzione":"evoluzioni"}</small></h3><div class="evtop">${line}<button type="button" class="pkz" id="evReset" title="Riporta le evoluzioni di ${esc(pkName(i))} ai valori originali"${evoMod(i)?"":" disabled"}>Resetta evoluzioni</button></div>
    <div class="evlist">${rows||'<p class="pnote">'+(all?"Questa linea evolutiva non ha evoluzioni.":"Questo Pokémon non evolve.")+'</p>'}</div>
    <div class="tmadd"><span class="cw"><input class="cmb pkcmb" type="text" list="dl-species" data-evadd="1" placeholder="${used.length<7?"Aggiungi evoluzione a "+esc(pkName(i))+" (scegli la specie)":"Massimo 7 evoluzioni"}" autocomplete="off" aria-label="Aggiungi evoluzione" ${used.length<7?"":"disabled"}></span></div>`;
@@ -2318,7 +2318,7 @@ function renderPkDet(){
   $("pdet").innerHTML=`
    <div class="pkh">${sprite(pkSprite(i),i>493?i:0)}<h2>${i>493?esc(S.texts.species[PK_FORM[i][0]]||"#"+PK_FORM[i][0])+` <small class="pkfm">(${esc(PK_FORM[i][1])})</small>`:esc(pkName(i))}</h2><div class="pkt">${tsel(0)}${tsel(1)}</div>
      ${pkMod(i)?'<span class="mod2">modificato</span>':""}<button class="pkz rst" id="pkRst">Resetta questo Pokémon</button></div>
-   <div class="pkab pksec"><div><h3>ABILITÀ 1</h3>${asel(0)}</div><div><h3>ABILITÀ 2</h3>${asel(1)}</div></div>
+   <div class="pkab pksec"><div><h3>Abilità 1</h3>${asel(0)}</div><div><h3>Abilità 2</h3>${asel(1)}</div></div>
    <div class="pktabs" role="tablist" aria-label="Sezioni del Pokémon">${PK_TABS.map(([k,l])=>`<button type="button" role="tab" class="pktab${k===tab?" on":""}" data-pktab="${k}" aria-selected="${k===tab}">${l}</button>`).join("")}</div>
    <div class="pktabbody" role="tabpanel">${tab==="evo"?pkEvoHtml(i):tab==="tm"?pkTmHtml(i,r):tab==="learn"?pkLearnHtml(i):tab==="other"?pkOtherHtml(i,r):`<h3 class="pks pkmain">STATISTICHE BASE <span class="pktot">Totale <b id="pkTot">${tot}</b></span></h3>
    <div class="pkstwrap"><div class="pkgrid pkstat">${PK_STATS.map(([l,k])=>sfld("s"+k,l,r[k])).join("")}</div><div class="pkradar" id="pkRadar">${pkRadarHtml(r)}</div></div>
