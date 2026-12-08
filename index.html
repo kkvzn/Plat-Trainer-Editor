@@ -184,7 +184,7 @@ body:has(#v-ed:not([hidden])) header.top .brand .bs{display:inline}
 .chip{display:inline-block;padding:2px 10px;border:1px solid var(--line);border-radius:999px;font-size:12px;color:var(--mute);background:var(--bg)}
 .meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:6px}
 .mod2{background:var(--accent);color:var(--accent-fg);border-radius:999px;padding:1px 9px;font-size:11.5px}
-.sh{font:600 17px var(--font-d);text-transform:uppercase;letter-spacing:.02em;margin:24px 0 12px;color:#eceef3}
+.sh{font:600 17px var(--font-d);letter-spacing:.02em;margin:24px 0 12px;color:#eceef3}
 .sh .ct{color:var(--mute);font-weight:400;margin-left:8px}
 .foldb{all:unset;box-sizing:border-box;display:inline-flex;align-items:center;cursor:pointer;border-radius:8px;padding:2px 8px;margin:-2px -8px}
 .foldb:hover{color:#fff}.foldb:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
@@ -1818,11 +1818,11 @@ function renderDet(){
      <button class="pkz rm" id="rTr">Resetta questo allenatore</button></div>
    <div class="meta"${d?"":" hidden"}><span class="mod2">dati modificati</span></div>
    <p class="pnote"${t.paired||t.double?"":" hidden"}>${t.paired?"Allenatore in coppia con un altro sulla mappa: il formato originale (doppio) non si cambia.":t.double?"Doppia da solo: usa il codice aggiunto dall'app.":""}</p>
-   <h3 class="sh"><button class="foldb" data-fold="ai" aria-expanded="${S.fold.ai?"true":"false"}">IA dell'allenatore<span class="ct">${AI_FLAGS.filter(([k])=>(t.ai>>>k)&1).length}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+   <h3 class="sh"><button class="foldb" data-fold="ai" aria-expanded="${S.fold.ai?"true":"false"}">AI Flags<span class="ct">${AI_FLAGS.filter(([k])=>(t.ai>>>k)&1).length}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
    <div class="chips aichips"${S.fold.ai?"":" hidden"} role="group" aria-label="Flag dell'IA">${AI_FLAGS.map(([k,n,d])=>`<button class="cb aib" data-ai="${k}" title="${d}" aria-pressed="${((t.ai>>>k)&1)?"true":"false"}">${n}</button>`).join("")}</div>
-   <h3 class="sh"><button class="foldb" data-fold="items" aria-expanded="${S.fold.items?"true":"false"}">Strumenti usati dall'allenatore<span class="ct">${t.items.filter(Boolean).length}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+   <h3 class="sh"><button class="foldb" data-fold="items" aria-expanded="${S.fold.items?"true":"false"}">Strumenti del Trainer<span class="ct">${t.items.filter(Boolean).length}</span><svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
    <div class="opts"${S.fold.items?"":" hidden"}><div class="items4">${t.items.map((v,i)=>cmb("bag"+i,v,"items","Strumento "+(i+1),false,"Inserisci strumento "+(i+1))).join("")}</div></div>
-   <h3 class="sh">Pokémon usati dall'allenatore<span class="ct">${t.mons.length}</span></h3>
+   <h3 class="sh">Pokémon del Trainer<span class="ct">${t.mons.length}</span></h3>
    <div class="party">${t.mons.map((m,i)=>monCard(t,m,i)).join("")}${t.mons.length<6?'<button class="addmon" id="addMon">+ Aggiungi Pokémon</button>':""}</div>`;
   paint($("det"),html,"det",S.sel);
   $("det").querySelectorAll("select[data-v]").forEach(s=>{s.value=s.dataset.v});
@@ -3056,7 +3056,7 @@ function changelogText(){
       if(a[5]!==b.iv)c.push(row(I2,"IV",String(a[5]),String(b.iv)));
       if(c.length){ln.push(I1+"Slot "+(k+1)+" · "+mon(b.species,b.form),...c);slotN++}
     }
-    if(o[1].join()!==t.items.join())ln.push(I1+"Strumenti dell'allenatore",row(I2,"Prima",o[1].filter(Boolean).map(it).join(", ")||"nessuno"),row(I2,"Ora",t.items.filter(Boolean).map(it).join(", ")||"nessuno"));
+    if(o[1].join()!==t.items.join())ln.push(I1+"Strumenti Allenatore",row(I2,"Prima",o[1].filter(Boolean).map(it).join(", ")||"nessuno"),row(I2,"Ora",t.items.filter(Boolean).map(it).join(", ")||"nessuno"));
     if(!!o[2]!==!!t.double)ln.push(row(I1,"Formato",o[2]?"doppio":"singolo",t.double?"doppio":"singolo"));
     if(ln.length)tl.push("■ "+(t.name||"(senza nome)")+" — "+t.cls+"  (ID "+t.id+")",...ln,"");
   }
