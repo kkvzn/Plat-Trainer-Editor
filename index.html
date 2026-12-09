@@ -253,7 +253,7 @@ label.t{display:block;font:600 14px var(--font-d);letter-spacing:.03em;text-tran
 .cb.pre{padding:2px 10px;font-size:12px;background:transparent;border:1px solid var(--line2);color:var(--mute)}
 .cb.pre[aria-pressed="true"]{background:#474252;border-color:#474252;color:#fff}
 .hprow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center;margin-bottom:10px}
-.hpbar{position:relative;height:12px;border-radius:8px;background:#2a2f3a;cursor:ew-resize;touch-action:none;outline-offset:6px;margin-right:4px}
+.hpbar{position:relative;height:12px;border-radius:8px;background:#2a2f3a;cursor:ew-resize;touch-action:pan-y;outline-offset:6px;margin-right:4px}
 .hpbar i{display:block;height:100%;border-radius:8px 0 0 8px;background:var(--ok);transition:width var(--dur) var(--ease),background-color var(--dur) var(--ease)}
 .hpbar .thumb{transition:left var(--dur) var(--ease);position:absolute;top:50%;width:7px;height:22px;margin:-11px 0 0 -3px;border-radius:4px;background:#f3f4f7;box-shadow:0 0 0 2px #12151d;pointer-events:none}
 .hpin{display:flex;align-items:center;gap:4px}
@@ -1072,6 +1072,7 @@ header.top .tab{font-size:14px;padding:8px 14px}
 .chips .cb.s .sbi{opacity:.5;filter:saturate(.55);transition:opacity 150ms var(--ease),filter 150ms var(--ease)}
 .chips .cb.s[aria-pressed="true"] .sbi{opacity:1;filter:none}
 @media (hover:hover){.chips .cb.s:hover .sbi{opacity:.9;filter:none}}
+.chips.stseg .cb.s:hover:not([aria-pressed="true"]){background:transparent}
 @media (max-width:480px){.sbi{width:40px;height:16px}}
 </style>
 
@@ -3438,9 +3439,15 @@ function hpPaint(bar,v){bar.setAttribute("aria-valuenow",v);const i=bar.querySel
   const inp=bar.closest(".cond").querySelector("[data-hpin]");if(inp)inp.value=v}
 function hpCommit(bar,v){const t=S.trainers.find(x=>x.id===S.sel);if(!t)return;const slot=+bar.closest(".mon").dataset.slot;if(setCfg(t.id,slot,{hp:v}))refresh();else renderDet()}
 $("det").addEventListener("pointerdown",e=>{const bar=e.target.closest&&e.target.closest("[data-hpbar]");if(!bar)return;
+  if(e.pointerType==="touch"){hpDrag={bar,touch:true,on:false,x0:e.clientX,y0:e.clientY,id:e.pointerId,v:null};return}   // al tocco niente scatti: conta solo un trascinamento orizzontale deciso
   e.preventDefault();bar.classList.add("drag");hpDrag={bar,v:hpFromX(bar,e.clientX)};try{bar.setPointerCapture(e.pointerId)}catch(_){}hpPaint(bar,hpDrag.v);bar.focus()});
-$("det").addEventListener("pointermove",e=>{if(!hpDrag)return;hpDrag.v=hpFromX(hpDrag.bar,e.clientX);hpPaint(hpDrag.bar,hpDrag.v)});
-const hpEnd=e=>{if(!hpDrag)return;const d=hpDrag;hpDrag=null;d.bar.classList.remove("drag");hpCommit(d.bar,d.v)};
+$("det").addEventListener("pointermove",e=>{if(!hpDrag)return;
+  if(hpDrag.touch&&!hpDrag.on){const dx=Math.abs(e.clientX-hpDrag.x0),dy=Math.abs(e.clientY-hpDrag.y0);
+    if(dy>8&&dy>=dx){hpDrag=null;return}                      // è uno scorrimento della pagina
+    if(dx<10||dx<dy*2)return;                                  // ancora incerto
+    hpDrag.on=true;hpDrag.bar.classList.add("drag");try{hpDrag.bar.setPointerCapture(hpDrag.id)}catch(_){}}
+  hpDrag.v=hpFromX(hpDrag.bar,e.clientX);hpPaint(hpDrag.bar,hpDrag.v)});
+const hpEnd=e=>{if(!hpDrag)return;const d=hpDrag;hpDrag=null;if(d.touch&&!d.on)return;d.bar.classList.remove("drag");hpCommit(d.bar,d.v)};
 $("det").addEventListener("pointerup",hpEnd);$("det").addEventListener("pointercancel",hpEnd);
 $("det").addEventListener("keydown",e=>{const bar=e.target.closest&&e.target.closest("[data-hpbar]");if(!bar)return;
   const cur=+bar.getAttribute("aria-valuenow"),st=e.shiftKey?10:1;let v=null;
