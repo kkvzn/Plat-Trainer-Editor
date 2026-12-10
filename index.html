@@ -464,7 +464,13 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .enhead{display:flex;align-items:center;flex-wrap:wrap;gap:12px 32px;margin-bottom:16px}
 .enti{margin:0;align-items:center;gap:12px}
 .enic{flex:none;image-rendering:pixelated}
-.entodbox{margin-top:24px}
+.entodbox{margin:24px -12px 0;padding:14px 12px 12px;background:var(--panel);border-radius:16px}
+.entodbox .enmini{margin:0 0 12px;padding-left:54px}
+.entodbox .entod .sg.ic{min-width:0;width:64px;height:40px}
+.entod .sg.ic img{opacity:.5;filter:saturate(.55);transition:opacity 150ms var(--ease),filter 150ms var(--ease)}
+.entod .sg.ic[aria-pressed="true"] img{opacity:1;filter:none}
+@media (hover:hover){.entod .sg.ic:hover img{opacity:.9;filter:none}}
+.entodbox .enrow+.enrow{margin-top:8px}
 .enmini{display:flex;align-items:center;justify-content:flex-start;margin:0 0 12px}
 .entod{display:flex;padding:4px;gap:4px;border-radius:12px}
 .entod .sg.ic{display:grid;place-items:center;min-width:64px;padding:0}.entod .sg.ic img{width:32px;height:32px;display:block;pointer-events:none}
@@ -529,6 +535,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .enrow select,.enrow .encmb{font-size:16px}
   .enpv{flex:1 1 100%;min-width:0}.enpt{min-height:0}.enprev{min-height:0}
   .enlv input{font-size:16px}
+  .entodbox .enmini{padding-left:44px}
   .enhead{flex-wrap:nowrap;gap:12px}.enhead .enti{margin:0}.enrate{max-width:none;flex:1 1 0;min-width:0}
   .entod .sg{min-width:0;padding:0 10px}
   .enseg{width:100%}.enseg .sg{flex:1 1 0;width:auto;height:56px}
