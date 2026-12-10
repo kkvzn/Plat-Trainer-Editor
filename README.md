@@ -20,17 +20,6 @@ Platinum Trainer Editor is a tool designed to edit trainer data, Pokémon data a
 - **Pokémon Conditions** – Starting HP and status conditions (burn, poison, bad poison, paralysis, sleep, freeze). Click a status to set it, click it again to turn it off.
 - **Battle Settings** – Manage single and double battle configurations.
 
-**Encounter Editor**
-
-- Browse every location and edit its wild Pokémon: species and level of each slot, with search by location or Pokémon.
-- **Tall grass** – The 12 grass slots with their real chances (20/20/10/10/10/10/5/5/4/4/1/1 %).
-- **Morning, Day and Night** – Slots 3 and 4 (the two 10 % slots) are the only ones that change with the time of day: pick morning (base slots), day or night and edit the species used in each. The other slots never change.
-- **Water** – Surf, Old Rod, Good Rod and Super Rod, each with its own encounter rate and species/min/max levels.
-- **Encounter rate** – The same value shown by DSPRE, with an info tooltip.
-- **Preview** – A summary of the species and their overall chance, following the time of day you selected.
-- Changes are written to the ROM's `pl_enc_data.narc` on export and included in the changelog.
-- Not covered yet: swarms, Poké Radar, dual-slot (GBA cartridge) Pokémon, Rock Smash, Great Marsh and honey trees.
-
 **Pokémon Editor**
 
 - Base stats, types, abilities and EV yield.
@@ -39,7 +28,15 @@ Platinum Trainer Editor is a tool designed to edit trainer data, Pokémon data a
 - Held items of wild Pokémon, with their chances.
 - Egg groups, hatch steps and the species an egg hatches into.
 - Gender ratio with a live ♂/♀ preview.
-- Info tooltips that briefly explain the less obvious fields.
+
+**Encounter Editor**
+
+- Browse every location and edit its wild Pokémon: species and level of each slot, with search by location or Pokémon.
+- **Tall grass** – The 12 grass slots with their real chances.
+- **Morning, Day and Night** – Slots 3 and 4 are the only ones that change with the time of day: pick morning (base slots), day or night and edit the species used in each. The other slots never change.
+- **Water** – Surf, Old Rod, Good Rod and Super Rod, each with its own encounter rate and species/min/max levels.
+- **Encounter rate** – The same value shown by DSPRE.
+- **Preview** – A summary of the species and their overall chance, following the time of day you selected.
 
 **Export and compatibility**
 
