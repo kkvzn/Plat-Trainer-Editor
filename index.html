@@ -528,7 +528,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
   .enrow select,.enrow .encmb{font-size:16px}
   .enpv{flex:1 1 100%;min-width:0}.enpt{min-height:0}.enprev{min-height:0}
   .enlv input{font-size:16px}
-  .enrate{max-width:none;flex:1 1 100%}
+  .enhead{flex-wrap:nowrap;gap:12px}.enrate{max-width:none;flex:1 1 0;min-width:0}
   .entod .sg{min-width:0;padding:0 10px}
   .enseg{width:100%}.enseg .sg{flex:1 1 0;width:auto;height:56px}
   #edE .it{padding:14px 12px}#edE .it .n{font-size:15px}
@@ -1097,7 +1097,7 @@ header.top .tab{font-size:14px;padding:8px 14px}
 .chips .cb.s.sic{padding:0 4px}
 
 /* selettore stato: usa l'indicatore .segind dell'app (stesso di tab e singolo/doppio), solo colori e misure sono nostri */
-.chips.stseg{border:0;gap:2px;padding:3px;touch-action:pan-y;cursor:grab}
+.chips.stseg:has(.cb.s){border:0;background:transparent;box-shadow:none;border-radius:0;gap:2px;padding:0;touch-action:pan-y;cursor:grab}
 .stseg .cb.s{position:relative;z-index:1}
 .stseg .cb.s[aria-pressed="true"],.stseg .cb.s.sic[aria-pressed="true"],.stseg .cb.s[data-st="0"][aria-pressed="true"]{background:transparent!important;box-shadow:none!important}
 .stseg>.segind{background:var(--panel2);box-shadow:0 0 0 1px var(--fg);border-radius:11px}
@@ -2474,8 +2474,8 @@ function renderEnDet(){
       rows.push(enRow(rec,a,i));
       if(a.k==="g"&&i===3)rows.push("</div>");
     }
-    const ic=EN_ICONS[a.k]?`<img class="enic" src="${EN_ICONS[a.k]}" alt="${a.k==="g"?"Erba alta":""}" draggable="false">`:"";
-    return `<section class="ensec" data-eng="${a.grp}"${a.grp===grp?"":" hidden"}><div class="enhead"><h3 class="pks enti">${ic}${a.k==="g"?"":a.t}</h3><label class="enrate"><span>Tasso di incontro<button type="button" class="pkinfo" data-tip="enrate" aria-label="Cos'è: tasso di incontro">i</button></span><input type="number" inputmode="numeric" min="0" max="255" step="1" value="${enGet(rec,a.k,"r",0)}" data-en="${a.k}.r.0" aria-label="Tasso di incontro, ${a.t.toLowerCase()}"></label></div><div class="enbox">${rows.join("")}</div></section>`;
+    const ic=EN_ICONS[a.k]?`<img class="enic" src="${EN_ICONS[a.k]}" alt="${a.k==="g"?"Erba alta":a.t}" draggable="false">`:"";
+    return `<section class="ensec" data-eng="${a.grp}"${a.grp===grp?"":" hidden"}><div class="enhead"><h3 class="pks enti">${ic||a.t}</h3><label class="enrate"><span>Tasso di incontro<button type="button" class="pkinfo" data-tip="enrate" aria-label="Cos'è: tasso di incontro">i</button></span><input type="number" inputmode="numeric" min="0" max="255" step="1" value="${enGet(rec,a.k,"r",0)}" data-en="${a.k}.r.0" aria-label="Tasso di incontro, ${a.t.toLowerCase()}"></label></div><div class="enbox">${rows.join("")}</div></section>`;
   };
   const seg=`<div class="seg enseg" id="enseg" role="group" aria-label="Tipo di incontro"><button type="button" class="sg" data-ena="g" aria-pressed="${grp==="g"}">Erba alta</button><button type="button" class="sg" data-ena="w" aria-pressed="${grp==="w"}">Acqua</button></div>`;
   const preview=`<button type="button" class="enprev-toggle" id="enPrevToggle" aria-expanded="false" aria-controls="enPrev"><span>Mostra anteprima</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button><div class="enprev" id="enPrev" aria-label="Anteprima degli incontri" hidden>${enPrevHtml(r)}</div>`;
