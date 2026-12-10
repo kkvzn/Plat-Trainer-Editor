@@ -1,8 +1,8 @@
 # Platinum Trainer Editor
 
-**A browser-based Pokémon Platinum (USA) trainer editor.**
+**A browser-based Pokémon Platinum (USA) trainer, Pokémon and wild encounter editor.**
 
-Platinum Trainer Editor is a tool designed to edit trainer data and battle conditions in Pokémon Platinum (USA). It runs directly in your browser, allowing you to load a ROM, modify trainer teams and conditions, and export a modified ROM without uploading your game to an external server.
+Platinum Trainer Editor is a tool designed to edit trainer data, Pokémon data and wild encounters in Pokémon Platinum (USA). It runs directly in your browser, allowing you to load a ROM, modify trainer teams, Pokémon and encounter tables, and export a modified ROM without uploading your game to an external server.
 
 **[Open Platinum Trainer Editor](https://kkvzn.github.io/Plat-Trainer-Editor/)**
 
@@ -17,8 +17,19 @@ Platinum Trainer Editor is a tool designed to edit trainer data and battle condi
 - **Nature** – Choose the Nature of each trainer Pokémon, or leave it on *Default*.
 - **IVs** – Set custom IVs for each trainer Pokémon.
 - **Shiny** – Make any trainer Pokémon shiny.
-- **Pokémon Conditions** – Starting HP and status conditions.
+- **Pokémon Conditions** – Starting HP and status conditions (burn, poison, bad poison, paralysis, sleep, freeze). Click a status to set it, click it again to turn it off.
 - **Battle Settings** – Manage single and double battle configurations.
+
+**Encounter Editor**
+
+- Browse every location and edit its wild Pokémon: species and level of each slot, with search by location or Pokémon.
+- **Tall grass** – The 12 grass slots with their real chances (20/20/10/10/10/10/5/5/4/4/1/1 %).
+- **Morning, Day and Night** – Slots 3 and 4 (the two 10 % slots) are the only ones that change with the time of day: pick morning (base slots), day or night and edit the species used in each. The other slots never change.
+- **Water** – Surf, Old Rod, Good Rod and Super Rod, each with its own encounter rate and species/min/max levels.
+- **Encounter rate** – The same value shown by DSPRE, with an info tooltip.
+- **Preview** – A summary of the species and their overall chance, following the time of day you selected.
+- Changes are written to the ROM's `pl_enc_data.narc` on export and included in the changelog.
+- Not covered yet: swarms, Poké Radar, dual-slot (GBA cartridge) Pokémon, Rock Smash, Great Marsh and honey trees.
 
 **Pokémon Editor**
 
@@ -52,8 +63,8 @@ The synthetic overlay functionality requires the ARM9 expansion. If the required
 
 1. Open the [online editor](https://kkvzn.github.io/Plat-Trainer-Editor/).
 2. Select your Pokémon Platinum (USA) ROM.
-3. Browse the trainer list and select a trainer.
-4. Edit the trainer's Pokémon: species, level, item, moves, Nature, IVs, shiny and starting HP/status.
+3. Browse the trainer list and select a trainer, or switch to the Encounter Editor to edit wild encounters.
+4. Edit the trainer's Pokémon: species, level, item, moves, Nature, IVs, shiny and starting HP/status. In the Encounter Editor, edit the slots of a location.
 5. Export the modified ROM or the trainer data files for DSPRE.
 6. Test your modified ROM in an emulator.
 
