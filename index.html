@@ -1594,7 +1594,7 @@ async function loadRom(file,ov){
     if(ef){try{evoRecs=parseNarc(rom.subarray(ef[0],ef[1])).map(b=>Uint8Array.from(b));if(evoRecs.length!==508||!evoRecs.every(b=>b.length===44))evoRecs=null;else fam=pkFamilies(evoRecs)}catch(e){evoRecs=null;fam=null}}
     let trs=null;const tgf=fs["poketool/trgra/trfgra.narc"];
     if(tgf){try{const n=parseNarc(rom.subarray(tgf[0],tgf[1]));if(n.length>=5&&n.length%5===0)trs=n}catch(e){trs=null}}
-    Object.assign(S,{trs,trsCache:new Map(),rom,name:file.name,fs,arm9:off,trainers,texts:T,sel:null,gen:null,learn,learn0:learn&&learn.map(L=>L.map(x=>x.slice())),abil,mtype,inj,tm:tmT,fam,evo:evoRecs,evo0:evoRecs&&evoRecs.map(b=>b.slice())});
+    Object.assign(S,{trs,trsCache:new Map(),rom,file:ov?null:file,name:file.name,fs,arm9:off,trainers,texts:T,sel:null,gen:null,learn,learn0:learn&&learn.map(L=>L.map(x=>x.slice())),abil,mtype,inj,tm:tmT,fam,evo:evoRecs,evo0:evoRecs&&evoRecs.map(b=>b.slice())});
     S.pkPath=fs["poketool/personal/pl_personal.narc"]?"poketool/personal/pl_personal.narc":"poketool/personal/personal.narc"; S.pk=pk; S.pk0=pk&&pk.map(b=>b.slice()); S.pkSel=null; S.view="tr";
     S.enc=null;S.enc0=null;S.encL=null;S.encSel=null;
     try{const er=readEnc(rom,fs,off,ms[433]?parseBank(ms[433]):null);
@@ -3042,6 +3042,27 @@ function zipBlob(name,parts,len,crc){
   const ee=new DataView(new ArrayBuffer(22));ee.setUint32(0,0x06054b50,true);ee.setUint16(8,1,true);ee.setUint16(10,1,true);ee.setUint32(12,cdLen,true);ee.setUint32(16,cdOff,true);
   return new Blob([lh,enc,...parts,ch,enc,ee],{type:"application/zip"});
 }
+/* Per non duplicare 128 MB in memoria (su telefono la scheda si ricarica): le parti della ROM rimaste identiche all'originale
+   vengono prese dal file scelto dall'utente (che sta sul disco); in memoria restano solo i pezzi modificati. */
+function diffRanges(a,b){
+  const n=Math.min(a.length,b.length);if(b.length<a.length)return null;
+  const out=[];const GAP=4096;let s=-1,last=-1;
+  const aligned=!(a.byteOffset&3)&&!(b.byteOffset&3),w=aligned?n>>2:0;
+  const push=(i)=>{if(s<0){s=i;last=i}else if(i-last<=GAP){last=i}else{out.push([s,last+1]);s=i;last=i}};
+  if(aligned){const a32=new Uint32Array(a.buffer,a.byteOffset,w),b32=new Uint32Array(b.buffer,b.byteOffset,w);
+    for(let i=0;i<w;i++)if(a32[i]!==b32[i]){const p=i<<2;for(let k=0;k<4;k++)if(a[p+k]!==b[p+k])push(p+k)}
+    for(let i=w<<2;i<n;i++)if(a[i]!==b[i])push(i)}
+  else for(let i=0;i<n;i++)if(a[i]!==b[i])push(i);
+  if(s>=0)out.push([s,last+1]);
+  if(b.length>n)out.push([n,b.length]);
+  return out;
+}
+function blobParts(file,r,origLen,ranges){
+  const parts=[];let pos=0;
+  for(const[s,e]of ranges){if(s>pos)parts.push(file.slice(pos,s));parts.push(r.slice(s,e));pos=e}
+  if(pos<origLen)parts.push(file.slice(pos,origLen));
+  return parts;
+}
 const getDl=async()=>{try{return await claude.use("downloads")}catch(e){return null}};
 // versione locale/desktop (Chrome, Edge, Electron): finestra di Windows per scegliere nome e cartella. Va chiamata subito al clic, prima del lavoro lungo.
 async function askWhere(filename){
@@ -3181,9 +3202,12 @@ async function saveRom(){
   let z,name=S.name;
   try{
     const r=patchedRom(S.gen.list,S.gen.solo,true),crc=crc32([r]);
-    z=zipBlob(name,[r],r.length,crc);
-    // lo zip è "senza compressione": deve pesare almeno quanto la ROM, altrimenti il browser ha scartato i dati
-    if(z.size<r.length){throw new Error("memoria insufficiente per creare il file ("+(z.size/1048576).toFixed(1)+" MB invece di "+(r.length/1048576).toFixed(1)+" MB)")}
+    let parts=[r];
+    try{if(S.file&&S.file.size===S.rom.length){const d=diffRanges(S.rom,r);if(d)parts=blobParts(S.file,r,S.rom.length,d)}}catch(e){parts=[r]}
+    z=zipBlob(name,parts,r.length,crc);
+    // lo zip è "senza compressione": deve pesare quanto la ROM più le intestazioni, altrimenti il browser ha scartato i dati
+    const exp=r.length+30+46+22+2*new TextEncoder().encode(name).length;
+    if(z.size!==exp){throw new Error("memoria insufficiente per creare il file ("+(z.size/1048576).toFixed(1)+" MB invece di "+(exp/1048576).toFixed(1)+" MB)")}
   }catch(e){
     $("dNote").textContent="Non sono riuscito a preparare la ROM: "+(e&&e.message||e)+". Su telefono una ROM da 128 MB può non entrare in memoria: prova da un computer.";
     toast("Esportazione non riuscita: "+(e&&e.message||e));return}
