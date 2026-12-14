@@ -3058,7 +3058,10 @@ async function save(filename,data,handle){
   }
   let dl=await getDl();
   if(!dl){ // fuori da Claude (versione locale/desktop): download normale del browser
-    try{const blob=data instanceof Blob?data:new Blob([data]),u=URL.createObjectURL(blob),x=document.createElement("a");x.href=u;x.download=filename;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),60000);toast("File salvato: "+filename)}
+    try{const blob=data instanceof Blob?data:new Blob([data]);
+      // su telefono, se la memoria non basta il browser può creare un Blob vuoto senza errori: meglio dirlo che consegnare 0 byte
+      if(data instanceof Blob&&data.size===0){toast("Memoria insufficiente su questo dispositivo: il file sarebbe vuoto. Prova da un computer.");return}
+      const u=URL.createObjectURL(blob),x=document.createElement("a");x.href=u;x.download=filename;document.body.appendChild(x);x.click();x.remove();setTimeout(()=>URL.revokeObjectURL(u),600000);toast("File salvato: "+filename+" ("+(blob.size/1048576).toFixed(1)+" MB)")}
     catch(e){toast("Salvataggio non riuscito: "+(e&&e.message||e))}
     return}
   try{const r=await dl.save({filename,data});toast(r.status==="saved"?"File salvato.":"File consegnato.")}
@@ -3175,8 +3178,16 @@ async function saveRom(){
   if(!S.gen)return;const hh=await askWhere(base()+"_patched.zip");if(hh==="cancel"){toast("Salvataggio annullato.");return}
   $("dNote").textContent="Preparo la ROM… può richiedere qualche secondo.";
   await new Promise(r=>setTimeout(r,30));
-  const r=patchedRom(S.gen.list,S.gen.solo,true),crc=crc32([r]),name=S.name;
-  await save(base()+"_patched.zip",zipBlob(name,[r],r.length,crc),hh);
+  let z,name=S.name;
+  try{
+    const r=patchedRom(S.gen.list,S.gen.solo,true),crc=crc32([r]);
+    z=zipBlob(name,[r],r.length,crc);
+    // lo zip è "senza compressione": deve pesare almeno quanto la ROM, altrimenti il browser ha scartato i dati
+    if(z.size<r.length){throw new Error("memoria insufficiente per creare il file ("+(z.size/1048576).toFixed(1)+" MB invece di "+(r.length/1048576).toFixed(1)+" MB)")}
+  }catch(e){
+    $("dNote").textContent="Non sono riuscito a preparare la ROM: "+(e&&e.message||e)+". Su telefono una ROM da 128 MB può non entrare in memoria: prova da un computer.";
+    toast("Esportazione non riuscita: "+(e&&e.message||e));return}
+  await save(base()+"_patched.zip",z,hh);
   $("dNote").textContent="Dentro lo zip trovi "+name+". La ROM originale non è stata modificata.";
 }
 async function saveData(){
