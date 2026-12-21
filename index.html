@@ -551,6 +551,7 @@ table.t td{padding:6px 8px;border-bottom:1px solid var(--line)}
 .pkoth .pkf span{font-size:14px}
 .pkfs select{flex:1;min-width:0;width:100%;height:100%;border:0;background:transparent var(--chev) no-repeat right 0 center;padding:0 22px 0 0;text-align:right;text-align-last:right;font:600 15px var(--font-b);color:#fff;appearance:none;-webkit-appearance:none;outline:0}
 .pkfs select option{background:#18181b;color:#dfdfdf}
+.pkfs select,.pkfs select:focus,.pkfs select:focus-visible{border-radius:0;outline:0!important;box-shadow:none}
 .pkoth .pkf input{text-align:right;font:600 16px var(--font-b)}
 .pksteps{font-style:normal;order:2;margin-left:auto;margin-right:10px;white-space:nowrap}.pksteps small{font:500 12px var(--font-b);color:#dfdfdf;opacity:.55}
 .pkoth .pkf:has(.pksteps) input{width:56px;flex:none;order:3}
@@ -1118,6 +1119,53 @@ header.top .tab{font-size:14px;padding:8px 14px}
 @media (hover:hover){.chips .cb.s:hover .sbi{opacity:.9;filter:none}}
 .chips.stseg .cb.s:hover:not([aria-pressed="true"]){background:transparent}
 @media (max-width:480px){.sbi{width:40px;height:16px}}
+
+/* Moves Editor */
+#edM .it{padding:14px 12px}
+#edM .it .n{font:700 17px/1.1 var(--font-b);text-transform:uppercase;white-space:nowrap}
+#edM .it .id{align-self:center;font:400 13px var(--font-b);opacity:.5}
+#edM .it .c{display:flex;align-items:center;gap:7px;font-size:12.5px}
+.mvt{flex:none;width:9px;height:9px;border-radius:50%;background:var(--tc,#555);box-shadow:0 0 0 1px rgba(255,255,255,.18)}
+#edM .det{min-height:640px;position:relative}
+#edM .pkh .rst{position:absolute;top:22px;right:24px;margin:0}
+#edM .pks{margin:0 0 12px}
+#edM .pksec{margin-top:28px}
+.mvtxt{display:grid;gap:12px;max-width:640px}
+.mvname input{font:600 18px/1.2 var(--font-b)}
+.mvname .pkmax{font-style:normal;flex:none}
+.mvname .pkmax small{font:500 12px var(--font-m);opacity:.5}
+.mvdesc{display:grid;gap:6px}
+.mvdesc>span{font:600 13px var(--font-b);color:#dfdfdf;opacity:.5}
+.mvdesc textarea{width:100%;min-height:128px;resize:vertical;box-sizing:border-box;padding:12px;border:1px solid rgba(223,223,223,.2);border-radius:14px;background:#18181b;color:#fff;font:500 15px/1.5 var(--font-m);outline:0;tab-size:2}
+.mvdesc textarea:focus,.mvname input:focus{border-color:var(--accent)}
+.mvdesc textarea.bad,.mvname input.bad{border-color:var(--bad)}
+.mvinfo{margin:0;font:400 12.5px/1.4 var(--font-b);color:var(--mute)}
+.mvdesc textarea{background-image:linear-gradient(to right,transparent calc(12px + var(--lm,23)*1ch),rgba(224,165,58,.55) calc(12px + var(--lm,23)*1ch),rgba(224,165,58,.55) calc(12px + var(--lm,23)*1ch + 1px),transparent calc(12px + var(--lm,23)*1ch + 1px));background-repeat:no-repeat;overflow-x:auto;white-space:pre}
+.mvpvw{display:grid;gap:6px}
+.mvpvw>span{font:600 13px var(--font-b);color:#dfdfdf;opacity:.5}
+.mvpv{background:#0b0d12;border:1px solid rgba(223,223,223,.2);border-radius:14px;padding:12px 14px;font:500 14px/1.6 var(--font-m);color:#e7eaf0;overflow-x:auto}
+.mvpv div{display:flex;gap:12px;white-space:pre}
+.mvpv i{flex:none;width:1.4ch;font-style:normal;text-align:right;opacity:.35}
+.mvpv b{color:var(--warn);font-weight:500;text-decoration:underline wavy;text-underline-offset:3px}
+.mvpv .x span{color:var(--warn)}
+.mvinfo.warn{color:var(--warn)}.mvinfo.bad{color:var(--bad)}
+#edM .pkgrid.mvgrid{grid-template-columns:repeat(2,minmax(0,1fr));max-width:640px;gap:12px 16px}
+.mveff{max-width:640px}
+.mvch{margin-top:12px}
+.mveff .cw{flex:1;min-width:0}
+.mveff .cmb{width:100%;height:44px;border:0;border-radius:0;background:transparent var(--chev) no-repeat right 0 center;text-align:right;font:600 14px var(--font-b);padding:0 24px 0 0;outline:0;text-overflow:ellipsis}
+.mveff .cmb:focus{background-image:var(--chev-up)}
+.mveff .cmb::placeholder{opacity:.8;font-style:normal;color:#dfdfdf}
+.mveff .cmb::-webkit-calendar-picker-indicator{width:28px}
+.mvflags{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 16px;max-width:640px}
+.mvck{display:flex;align-items:center;gap:10px;min-height:46px;padding:10px 14px;background:#18181b;border:1px solid rgba(223,223,223,.2);border-radius:14px;cursor:pointer}
+.mvck:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.mvck span{font:500 14px var(--font-b);color:#dfdfdf}
+.mvck{transition:border-color var(--dur) var(--ease)}
+.mvck:has(input:checked){border-color:rgba(124,92,240,.7)}
+@media(max-width:860px){#edM .it .n{font-size:15px}#edM .it .id{font-size:12px}#edM .pkh{flex-direction:column;align-items:flex-start;gap:10px}#edM .pkh h2{font-size:26px}#edM .pkh .rst{position:static}}
+@media(max-width:680px){#edM .pkgrid.mvgrid,.mvflags{grid-template-columns:1fr;gap:8px}#edM .mvgrid .pkf{height:44px;padding:0 12px}#edM .mvgrid .pkf input{font-size:16px}.mvdesc textarea,.mvname input{font-size:16px}}
+.mvdesc textarea,.mvname{transition:border-color .15s ease-out}
 </style>
 
 <a class="skip" href="#main">Vai al contenuto</a>
@@ -1129,7 +1177,7 @@ header.top .tab{font-size:14px;padding:8px 14px}
     <button class="tab on" id="tTr" aria-current="page">Trainer Editor</button>
     <button class="tab" id="tPk" title="Pokémon Editor">Pokémon Editor</button>
     <button class="tab" id="tEn" title="Encounter Editor">Encounter Editor</button>
-    <button class="tab" disabled title="Non ancora disponibile">Moves Editor</button>
+    <button class="tab" id="tMv" title="Moves Editor">Moves Editor</button>
     <button class="tab" disabled title="Non ancora disponibile">Items Editor</button>
   </nav>
   <span class="grow"></span>
@@ -1176,7 +1224,7 @@ header.top .tab{font-size:14px;padding:8px 14px}
       </div>
       <div class="items" id="items"></div>
     </div>
-    <div id="dls" hidden></div><div class="card det" id="det"><div class="empty">Scegli un allenatore dalla lista.</div></div>
+    <div id="dls" hidden></div><div id="dls2" hidden></div><div class="card det" id="det"><div class="empty">Scegli un allenatore dalla lista.</div></div>
   </div>
 
   <div class="ed" id="edP" hidden>
@@ -1207,12 +1255,26 @@ header.top .tab{font-size:14px;padding:8px 14px}
     <div class="card det" id="edet"><div class="empty">Scegli un luogo dalla lista.</div></div>
   </div>
 
+  <div class="ed" id="edM" hidden>
+    <div class="card list">
+      <div class="filters">
+        <span class="sw" id="msw"><input id="mq" placeholder="Cerca per nome o ID" aria-label="Cerca mossa" autocomplete="off"><button type="button" class="cx" id="mqx" tabindex="-1" aria-label="Cancella la ricerca" title="Cancella la ricerca">×</button></span>
+        <div class="two">
+          <select id="mty" aria-label="Filtra per tipo"><option value="">Tutti i tipi</option></select>
+          <select id="mso" aria-label="Ordina"><option value="id">Ordina per ID</option><option value="name">Ordina per nome</option><option value="mod">Prima le modificate</option><option value="phys">Prima le fisiche</option><option value="spec">Prima le speciali</option></select>
+        </div>
+      </div>
+      <div class="items" id="mitems"></div>
+    </div>
+    <div class="card det" id="mdet"><div class="empty">Scegli una mossa dalla lista.</div></div>
+  </div>
+
   <div class="mfade" aria-hidden="true"></div>
   <nav class="mnav" aria-label="Sezioni dell'editor">
     <button class="mn on" id="mTr" aria-current="page" aria-label="Trainer Editor"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 82"><defs><linearGradient id="lg2" gradientUnits="userSpaceOnUse" x1="0" y1="14" x2="0" y2="70"><stop offset="0" stop-color="#FFB303"/><stop offset=".45" stop-color="#FE9A02"/><stop offset="1" stop-color="#FD5A02"/></linearGradient></defs><path fill-rule="evenodd" fill="#000" d="M65.9 78.9C65.2 78.8 64.2 78.6 63.7 78.5C63.1 78.3 62.3 78.1 61.7 78.0C61.2 77.9 60.4 77.7 60.0 77.5C59.5 77.3 58.6 76.9 58.0 76.6C53.9 74.7 50.2 71.2 47.7 66.9C46.8 65.6 46.9 65.6 46.4 62.3C46.1 60.1 46.0 59.3 46.0 57.3C46.0 54.4 45.8 51.2 45.6 50.9C45.4 50.4 45.3 50.6 44.7 51.8C44.1 53.0 44.1 53.0 44.0 55.1C43.9 56.9 43.8 57.3 43.5 58.4C43.3 59.2 43.1 60.1 43.0 61.1C42.7 64.1 42.1 66.4 41.3 67.0C40.1 67.8 41.1 67.8 28.5 67.8C22.2 67.8 17.0 67.7 16.8 67.7C15.1 67.3 14.2 66.0 13.9 63.4C13.8 62.5 13.6 61.4 13.4 60.9C13.3 60.3 13.1 59.4 13.0 58.9C12.9 58.3 12.7 57.3 12.5 56.6C12.2 55.7 12.1 55.1 12.0 53.7C11.9 52.2 11.8 51.7 11.5 50.7C11.3 50.0 11.1 49.1 11.0 48.3C10.9 47.6 10.7 46.7 10.6 46.2C10.5 45.7 10.3 44.8 10.1 44.1C10.0 43.5 9.7 42.2 9.5 41.4C9.3 40.5 9.1 39.2 9.0 38.5C8.9 37.6 8.8 36.8 8.5 36.0C8.2 35.2 8.1 34.6 8.0 33.3C7.9 32.1 7.8 31.4 7.5 30.5C7.3 29.8 7.1 28.7 6.9 28.0C6.8 27.3 6.6 26.1 6.4 25.4C6.3 24.8 6.1 23.7 6.0 23.1C5.9 22.5 5.7 21.4 5.5 20.7C5.2 19.9 5.1 18.9 5.0 18.0C4.9 17.0 4.8 16.2 4.5 15.3C4.3 14.7 4.0 13.3 3.9 12.3C3.7 11.4 3.5 10.2 3.4 9.9C3.3 9.5 3.1 8.6 3.0 7.8C2.8 7.1 2.6 6.2 2.5 5.7C2.0 4.1 2.3 3.1 3.3 2.5C3.8 2.3 4.3 2.3 14.8 2.3L25.7 2.3L26.4 2.8C26.8 3.1 27.2 3.3 27.5 3.3C27.7 3.3 28.3 3.0 28.8 2.8L29.7 2.3L40.6 2.3C53.0 2.2 52.2 2.2 52.7 3.3C53.1 3.9 53.0 5.0 52.6 6.4C52.5 6.8 52.3 7.7 52.2 8.4C52.0 10.2 51.8 11.5 51.4 12.5C51.2 13.2 51.1 13.9 51.0 15.2C50.9 16.5 50.8 17.1 50.5 18.1C49.9 19.9 50.0 21.0 50.6 21.0C50.8 21.0 51.5 20.4 52.3 19.7C53.8 18.4 56.7 16.4 57.5 16.1C57.7 16.0 58.4 15.8 58.9 15.5C61.7 14.3 74.4 13.6 77.3 14.6C78.0 14.8 78.6 15.0 78.7 15.0C78.8 15.0 79.3 15.2 79.8 15.5C80.3 15.7 80.9 16.0 81.2 16.1C82.4 16.5 85.5 18.1 86.4 18.9C88.1 20.2 90.5 23.6 91.1 25.4C91.2 25.8 91.4 26.3 91.6 26.6C92.0 27.3 92.7 30.0 92.9 31.4C93.1 33.9 93.1 42.3 92.8 42.8C92.3 43.8 91.8 44.1 90.5 44.3C88.8 44.5 88.7 45.3 90.2 46.9C90.8 47.5 92.2 49.9 92.6 50.8C93.3 52.8 93.6 56.7 93.3 59.6C93.2 60.3 93.1 61.8 93.0 63.0C92.8 66.1 92.4 67.2 90.4 70.3C89.1 72.3 88.5 72.9 86.5 74.4C84.6 75.8 83.1 76.7 81.8 77.0C81.3 77.2 80.8 77.4 80.6 77.5C80.3 77.6 79.7 77.9 79.0 78.0C78.4 78.2 77.6 78.5 77.2 78.6C76.8 78.7 76.1 78.9 75.6 79.0C74.2 79.2 67.4 79.1 65.9 78.9ZM46.7 47.3C48.0 46.3 48.1 45.4 47.2 44.4C46.4 43.7 45.9 44.2 45.6 46.0C45.2 47.8 45.5 48.2 46.7 47.3ZM67.8 19.6C68.0 19.4 67.7 19.2 67.1 19.2C66.5 19.1 65.9 19.3 65.9 19.5C65.9 19.9 67.5 20.0 67.8 19.6ZM23.0 7.7C23.5 7.6 23.5 7.4 23.0 7.3C22.6 7.1 10.9 7.1 10.4 7.2C10.1 7.3 10.0 7.7 10.3 7.8C10.8 7.9 22.6 7.9 23.0 7.7ZM44.9 7.7C45.3 7.2 44.9 7.2 38.3 7.2C34.8 7.1 31.8 7.1 31.5 7.2C31.1 7.3 31.0 7.7 31.3 7.8C31.9 7.9 44.7 7.8 44.9 7.7Z"/><path fill-rule="evenodd" fill="#fff" d="M69.8 74.7C66.0 74.3 61.9 73.4 60.4 72.7C59.4 72.2 57.1 70.8 56.2 70.2C53.8 68.5 51.3 64.9 51.0 62.7C50.8 60.8 50.6 59.1 50.6 57.8C50.6 56.9 50.5 55.9 50.4 55.1C49.7 51.5 50.4 50.5 54.0 50.7C55.9 50.8 56.5 50.7 56.6 50.2C56.7 49.7 56.4 49.3 54.8 48.1C52.9 46.7 52.6 46.4 51.7 44.9C50.3 42.5 49.6 40.0 49.6 37.6C49.5 32.4 53.0 25.5 56.7 23.4C60.0 21.5 62.3 20.7 64.8 20.5C65.6 20.4 66.5 20.3 66.6 20.3C67.2 20.2 71.9 20.1 73.6 20.2C75.6 20.4 76.9 20.8 80.1 22.3C84.2 24.2 85.8 25.8 86.7 28.4C86.8 28.8 87.1 29.5 87.4 30.0C87.8 30.8 87.9 31.3 88.1 32.3C88.2 33.0 88.4 34.3 88.5 35.3C89.0 38.4 88.8 40.5 88.1 41.2C87.6 41.8 87.0 41.9 83.8 41.9C79.5 42.0 79.5 42.2 82.5 45.1C86.1 48.6 87.3 50.1 88.2 52.4C89.2 54.9 89.3 56.7 88.9 59.8C88.7 60.7 88.5 62.1 88.4 62.9C87.8 67.3 85.3 70.6 81.4 72.2C80.9 72.4 79.9 72.8 79.1 73.1C76.2 74.4 72.4 75.0 69.8 74.7ZM19.4 61.1C18.9 61.0 18.4 60.6 18.1 60.2C17.8 59.7 17.1 56.7 16.7 54.5C16.6 53.7 16.4 52.8 16.3 52.4C16.2 52.1 16.1 51.3 16.0 50.6C15.9 50.0 15.7 48.6 15.4 47.7C15.2 46.6 15.0 45.5 14.9 44.8C14.9 44.0 14.7 42.9 14.4 41.9C14.2 41.0 13.9 39.5 13.8 38.5C13.6 37.5 13.4 36.1 13.2 35.4C12.8 33.7 12.1 30.2 12.0 28.9C11.9 28.3 11.7 27.2 11.5 26.5C11.3 25.8 11.1 25.1 11.1 24.9C11.1 24.2 10.7 21.9 10.4 20.5C10.2 19.7 9.9 18.4 9.8 17.6C9.7 16.8 9.5 15.6 9.3 14.9C9.2 14.2 9.0 13.3 8.9 12.9C8.9 12.4 8.7 11.7 8.6 11.2C8.2 9.5 8.4 8.8 9.6 8.2C10.3 7.9 23.0 7.9 23.9 8.2C25.0 8.6 25.8 9.8 26.0 11.4C26.1 11.9 26.2 12.6 26.2 12.9C26.3 13.2 26.5 14.4 26.6 15.5C26.9 17.8 27.0 18.3 27.3 18.6C28.2 19.6 29.0 17.0 29.0 13.6C29.0 13.1 29.1 12.3 29.2 11.8C29.3 11.3 29.4 10.6 29.4 10.2C29.5 9.5 29.9 8.7 30.4 8.3C30.8 8.1 30.9 8.1 37.8 8.0C45.3 8.0 45.5 8.0 46.2 8.6C47.1 9.4 47.2 10.4 46.7 13.3C46.3 15.8 45.8 18.1 45.6 19.2C45.5 19.9 45.3 20.9 45.2 21.4C45.0 23.3 44.7 24.9 44.4 26.2C44.3 26.9 44.1 28.0 44.0 28.7C43.9 29.4 43.9 30.1 43.8 30.1C43.7 30.3 43.0 34.4 43.0 34.9C43.0 35.2 42.9 35.7 42.8 36.1C42.7 36.4 42.5 37.7 42.3 38.9C42.1 40.1 41.8 41.7 41.6 42.5C41.2 44.1 41.0 45.7 41.0 47.0C41.0 47.6 40.9 48.2 40.6 49.1C40.4 49.7 40.2 50.7 40.1 51.2C40.0 51.7 39.8 53.0 39.6 54.2C39.4 55.4 39.2 56.9 39.1 57.7C38.8 59.7 38.4 60.5 37.2 60.9C36.7 61.1 20.3 61.3 19.4 61.1ZM65.7 56.9C65.8 56.5 65.6 56.0 65.3 55.9C64.9 55.8 64.7 56.4 64.9 56.9C65.1 57.3 65.4 57.4 65.7 56.9ZM56.9 56.6C57.0 56.2 56.8 55.8 56.4 55.8C56.0 55.7 55.7 56.3 55.9 56.6C56.1 57.0 56.7 57.0 56.9 56.6ZM22.3 56.0C22.7 55.8 22.6 55.4 21.9 55.1C21.1 54.7 20.9 54.8 20.9 55.2C20.9 55.8 21.7 56.3 22.3 56.0ZM34.9 55.8C35.3 55.5 35.3 55.1 35.0 54.9C34.8 54.7 33.7 55.2 33.6 55.5C33.5 56.1 34.4 56.3 34.9 55.8Z"/><path fill-rule="evenodd" fill="url(#lg2)" d="M67.3 70.6C65.9 70.5 64.2 70.1 62.5 69.5C59.7 68.6 57.2 66.7 55.9 64.4C54.6 62.2 54.1 60.2 54.1 57.6C54.1 53.8 53.6 54.1 60.6 54.1C67.5 54.1 67.2 53.9 67.2 57.8C67.2 60.1 67.2 60.2 67.5 60.9C69.0 64.1 72.6 63.6 72.6 60.2C72.6 56.1 71.6 53.9 69.0 52.6C68.5 52.3 67.5 51.8 66.9 51.4C66.2 51.0 65.2 50.4 64.5 50.0C63.8 49.6 63.0 49.1 62.7 48.9C62.3 48.6 61.1 47.7 59.9 46.9C54.6 43.2 54.0 42.2 53.7 37.1C53.3 30.0 58.3 24.6 65.9 23.9C73.4 23.2 79.1 25.0 82.2 29.1C83.2 30.3 83.4 30.8 84.1 32.8C85.0 35.5 85.1 36.8 84.4 37.5C83.9 38.0 83.7 38.0 77.8 38.0C72.8 37.9 72.6 37.9 72.3 37.7C71.6 37.2 71.5 36.7 71.4 34.9C71.3 32.8 71.0 32.3 70.0 31.7C69.1 31.1 67.8 31.7 67.0 33.2C66.7 33.8 66.7 36.1 67.1 36.8C67.7 38.2 70.3 40.1 73.0 41.4C75.7 42.6 75.9 42.7 76.9 43.5C83.2 48.2 86.0 52.5 85.7 57.2C85.5 62.1 83.9 65.4 80.7 67.8C77.7 70.0 72.7 71.1 67.3 70.6ZM21.0 57.5C20.2 57.2 20.0 56.7 19.6 54.8C19.5 54.0 19.2 52.5 19.0 51.4C18.8 50.4 18.4 48.5 18.2 47.1C18.0 45.8 17.6 44.1 17.5 43.4C17.3 42.7 17.1 41.5 16.9 40.7C16.8 39.9 16.5 38.2 16.3 37.1C15.8 34.3 15.3 31.8 15.1 30.7C15.0 30.2 14.8 29.1 14.6 28.3C14.4 27.4 14.1 25.9 14.0 25.0C13.9 24.0 13.7 22.9 13.6 22.5C13.5 22.1 13.2 21.0 13.1 19.9C12.9 18.9 12.6 17.2 12.4 16.1C11.9 13.6 12.0 13.0 12.9 12.7C13.5 12.5 21.8 12.6 22.2 12.8C23.0 13.3 23.2 14.0 23.9 18.7C24.1 20.2 24.4 21.8 24.5 22.4C24.6 23.0 24.9 24.5 25.1 25.7C25.2 27.0 25.5 28.6 25.6 29.3C26.1 31.7 26.4 33.6 26.7 36.2C27.2 40.1 27.3 40.6 28.2 40.6C28.9 40.6 29.1 39.9 29.4 36.3C29.8 32.3 30.1 30.5 30.4 28.9C30.6 27.6 30.7 26.8 31.1 23.9C31.2 23.0 31.4 21.5 31.6 20.6C31.7 19.8 32.0 17.9 32.2 16.5C32.6 12.4 32.4 12.6 38.0 12.6C42.3 12.6 42.6 12.7 43.0 13.3C43.3 13.6 43.3 14.7 43.1 15.7C42.8 16.6 42.3 19.8 42.1 21.9C41.9 22.7 41.7 24.1 41.5 25.0C41.3 26.0 41.0 27.6 40.9 28.7C40.7 29.7 40.5 31.2 40.3 32.0C40.1 32.9 39.9 34.2 39.8 35.1C39.1 39.7 38.8 41.2 38.6 42.6C38.4 43.4 38.1 45.0 37.9 46.2C37.8 47.5 37.5 48.9 37.4 49.5C37.2 50.1 37.0 51.7 36.7 53.1C36.2 56.6 36.1 57.0 35.2 57.4C34.7 57.7 21.6 57.7 21.0 57.5Z"/></svg></button>
     <button class="mn" id="mPk" aria-label="Pokémon Editor" title="Pokémon Editor"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="#f2f2f2" stroke="#111" stroke-width="2.2"/><path d="M3 16a13 13 0 0 1 26 0z" fill="#e5392f" stroke="#111" stroke-width="2.2"/><path d="M3 16h26" stroke="#111" stroke-width="2.6"/><circle cx="16" cy="16" r="4.2" fill="#f2f2f2" stroke="#111" stroke-width="2.2"/></svg></button>
     <button class="mn" id="mEn" aria-label="Encounter Editor" title="Encounter Editor"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M3 29c2-9 3-14 3-22 3 6 4 12 4 22zM11 29c0-8 1-15 5-23 4 8 5 15 5 23zM22 29c0-9 1-14 4-20 1 8 1 14 3 20z" fill="#4f9e3b" stroke="#17331a" stroke-width="1.6" stroke-linejoin="round"/></svg></button>
-    <button class="mn" disabled aria-label="Moves Editor" title="Non ancora disponibile"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="6" width="27" height="20" rx="4" fill="#d6452f" stroke="#111" stroke-width="2"/><rect x="7" y="10" width="18" height="12" rx="2" fill="#1b3f9c" stroke="#111" stroke-width="1.6"/><circle cx="16" cy="16" r="3.6" fill="#f6c343" stroke="#111" stroke-width="1.6"/></svg></button>
+    <button class="mn" id="mMv" aria-label="Moves Editor" title="Moves Editor"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="2.5" y="6" width="27" height="20" rx="4" fill="#d6452f" stroke="#111" stroke-width="2"/><rect x="7" y="10" width="18" height="12" rx="2" fill="#1b3f9c" stroke="#111" stroke-width="1.6"/><circle cx="16" cy="16" r="3.6" fill="#f6c343" stroke="#111" stroke-width="1.6"/></svg></button>
     <button class="mn" disabled aria-label="Items Editor" title="Non ancora disponibile"><svg viewBox="0 0 32 32" aria-hidden="true"><ellipse cx="16" cy="18" rx="9.5" ry="11.5" fill="#8a56d6" stroke="#2a1457" stroke-width="2"/><ellipse cx="13" cy="13" rx="3" ry="4.5" fill="#d9c3f7" opacity=".85"/></svg></button>
   </nav>
   <div class="card drawer" id="drawer" hidden>
@@ -1601,6 +1663,11 @@ async function loadRom(file,ov){
       if(er){Object.assign(S,er);add("ok","Incontri selvatici",er.encL.length+" luoghi con incontri in "+er.encPath+": erba alta, surf e ami si modificano nell'Encounter Editor")}
       else add("warn","Incontri selvatici","pl_enc_data.narc o la tabella delle mappe non sono stati riconosciuti: l'Encounter Editor non sarà disponibile")}
     catch(e){S.enc=null;add("warn","Incontri selvatici","Lettura non riuscita ("+(e&&e.message||e)+"): l'Encounter Editor non sarà disponibile")}
+    S.mv=null;S.mvN=null;S.mvSel=null;S.mvStale=false;
+    try{const mr=readMoves(rom,fs,ms);
+      if(mr){Object.assign(S,mr);mvEffLabels();add("ok","Mosse",(mr.mv.length-1)+" mosse in pl_waza_tbl.narc: dati, nomi e descrizioni si modificano nel Moves Editor"+(mr.mvUp?"":" (i nomi in maiuscolo del banco 648 non coincidono con i nomi: non verranno toccati)"))}
+      else add("warn","Mosse","pl_waza_tbl.narc o i testi delle mosse non sono stati riconosciuti: il Moves Editor non sarà disponibile")}
+    catch(e){S.mv=null;add("warn","Mosse","Lettura non riuscita ("+(e&&e.message||e)+"): il Moves Editor non sarà disponibile")}
     S.syn=readSyn(rom,off,fs); S.useSyn=!!(S.syn.armOk&&S.syn.mem);
     if(S.useSyn&&ov&&S.expApplied)add("ok","Patch «Expand ARM9» applicata dall'app","Scritti 4 byte a 0xCB4 e 25 byte a 0x101574 dell'ARM9, come fa DSPRE. Va nella ROM esportata, non nel file originale.");
     if(S.useSyn){
@@ -2291,6 +2358,7 @@ const PK_TIPS={
  enrate:`<p>Valore da 0 a 255, lo stesso che mostra DSPRE. Più è alto, più spesso un passo nell'erba alta, in surf o un lancio dell'amo fa comparire un Pokémon selvatico.</p><p>Con 0 la zona non genera incontri di quel tipo.</p>`,
  held:`<p><b>Comune:</b> 50% di probabilità</p><p><b>Raro:</b> 5% di probabilità</p><p><b>Stesso strumento nei due slot:</b> 100%</p>`
 };
+PK_TIPS.mveff=`<p><b>Effetto:</b> è quello che la lotta fa quando la mossa colpisce (danno semplice, scottatura, calo di una statistica…). Scegliere l'effetto di un'altra mossa fa fare a questa quello che fa quella. Cerca scrivendo il nome dell'effetto o il suo numero.</p><p><b>Probabilità effetto:</b> quanto spesso l'effetto secondario scatta, da 0 a 100%. Con 0 vale sempre quello base dell'effetto.</p>`;
 const pkTier=(v,t)=>{for(const[m,l]of t)if(v>=m)return l;return t[t.length-1][1]};
 const pkCatchD=v=>v===0?"Non catturabile":pkTier(v,[[200,"Molto facile"],[120,"Facile"],[60,"Media"],[30,"Difficile"],[1,"Molto difficile"]]);
 const pkExpD=v=>pkTier(v,[[221,"Molto alta"],[181,"Alta"],[121,"Media"],[61,"Bassa"],[0,"Molto bassa"]]);
@@ -2368,16 +2436,210 @@ function navPlace(snap){
 function setView(v){
   if(v==="pk"&&!S.pk)v="tr";
   if(v==="en"&&!S.enc)v="tr";
+  if(v==="mv"&&!S.mv)v="tr";
   S.view=v;
-  $("edT").hidden=v!=="tr"; $("edP").hidden=v!=="pk"; $("edE").hidden=v!=="en";
-  for(const[a,b,k]of[["tTr","mTr","tr"],["tPk","mPk","pk"],["tEn","mEn","en"]]){const on=v===k;for(const x of[$(a),$(b)]){x.classList.toggle("on",on);x.toggleAttribute("aria-current",on)}}
-  $("tPk").disabled=!S.pk; $("mPk").disabled=!S.pk; $("tEn").disabled=!S.enc; $("mEn").disabled=!S.enc;
+  $("edT").hidden=v!=="tr"; $("edP").hidden=v!=="pk"; $("edE").hidden=v!=="en"; $("edM").hidden=v!=="mv";
+  for(const[a,b,k]of[["tTr","mTr","tr"],["tPk","mPk","pk"],["tEn","mEn","en"],["tMv","mMv","mv"]]){const on=v===k;for(const x of[$(a),$(b)]){x.classList.toggle("on",on);x.toggleAttribute("aria-current",on)}}
+  $("tPk").disabled=!S.pk; $("mPk").disabled=!S.pk; $("tEn").disabled=!S.enc; $("mEn").disabled=!S.enc; $("tMv").disabled=!S.mv; $("mMv").disabled=!S.mv;
   $("v-ed").classList.remove("pick");
   navPlace(false);
   if(v==="pk"){renderPkList();if(!S.pkSel)S.pkSel=PK_IDS[0];renderPkDet();const s=$("pitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
+  if(v==="tr"&&S.mvStale){S.mvStale=false;renderList();if(S.sel!=null)renderDet()}
+  if(v==="mv"){renderMvList();if(!S.mvSel)S.mvSel=MV_IDS[0];renderMvDet();const s=$("mitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
   if(v==="en"){renderEnList();if(S.encSel==null&&S.encL.length)S.encSel=S.encL[0].r;renderEnDet();const s=$("eitems").querySelector(".sel");if(s)s.scrollIntoView({block:"nearest"})}
 }
 const VIEW_ORDER=["tr","pk","en","mv","it"];
+
+/* ---------- Moves Editor (pl_waza_tbl.narc: 16 byte per mossa; nomi = testi 647, descrizioni = testi 646) ---------- */
+/* record: 0 effetto di battaglia (u16) · 2 categoria (0 fisica, 1 speciale, 2 stato) · 3 potenza · 4 tipo · 5 precisione · 6 PP · 7 probabilità dell'effetto
+   · 8 bersaglio (u16, un bit per tipo) · 10 priorità (con segno) · 11 flag · 12 effetto Gara · 13 tipo Gara */
+const MV_PATH="poketool/waza/pl_waza_tbl.narc", MV_MSG="msgdata/pl_msg.narc", MV_DESC=646, MV_NAME=647, MV_UP=648;
+const MV_SIZE=16, MV_MIN=468;
+const MV_CLASSES=[[0,"Fisica"],[1,"Speciale"],[2,"Stato"]];
+const MV_RANGES=[[0,"Un avversario o alleato"],[1,"Variabile (dipende dalla mossa)"],[2,"Un avversario a caso"],[4,"Tutti gli avversari"],[8,"Tutti gli altri"],[16,"Chi la usa"],[32,"Campo di chi la usa"],[64,"Tutto il campo"],[128,"Campo avversario"],[256,"Un alleato"],[512,"Chi la usa o un alleato"],[1024,"Un avversario"]];
+const MV_FLAGS=[[0,"Mossa di contatto"],[1,"Bloccata da Protezione"],[2,"Riflessa da Magic Coat"],[3,"Rubabile con Snatch"],[4,"Copiabile con Mirror Move"],[5,"Può far tentennare (King's Rock)"]];
+const MV_EFF=("HIT|STATUS_SLEEP|POISON_HIT|RECOVER_HALF_DAMAGE_DEALT|BURN_HIT|FREEZE_HIT|PARALYZE_HIT|HALVE_DEFENSE|RECOVER_DAMAGE_SLEEP|COPY_MOVE|ATK_UP|DEF_UP|SPEED_UP|SP_ATK_UP|SP_DEF_UP|ACC_UP|EVA_UP|BYPASS_ACCURACY|ATK_DOWN|DEF_DOWN|SPEED_DOWN|SP_ATK_DOWN|SP_DEF_DOWN|ACC_DOWN|EVA_DOWN|RESET_STAT_CHANGES|BIDE|CONTINUE_AND_CONFUSE_SELF|FORCE_SWITCH|MULTI_HIT|CONVERSION|FLINCH_HIT|RESTORE_HALF_HP|STATUS_BADLY_POISON|INCREASE_PRIZE_MONEY|SET_LIGHT_SCREEN|TRI_ATTACK|REST|ONE_HIT_KO|CHARGE_TURN_HIGH_CRIT|HALVE_HP|40_DAMAGE_FLAT|BIND_HIT|HIGH_CRITICAL|HIT_TWICE|CRASH_ON_MISS|PREVENT_STAT_REDUCTION|CRIT_UP_2|RECOIL_QUARTER|STATUS_CONFUSE|ATK_UP_2|DEF_UP_2|SPEED_UP_2|SP_ATK_UP_2|SP_DEF_UP_2|ACC_UP_2|EVA_UP_2|TRANSFORM|ATK_DOWN_2|DEF_DOWN_2|SPEED_DOWN_2|SP_ATK_DOWN_2|SP_DEF_DOWN_2|EVA_DOWN_2|ACC_DOWN_2|SET_REFLECT|STATUS_POISON|STATUS_PARALYZE|LOWER_ATTACK_HIT|LOWER_DEFENSE_HIT|LOWER_SPEED_HIT|LOWER_SP_ATK_HIT|LOWER_SP_DEF_HIT|LOWER_ACCURACY_HIT|LOWER_EVASION_HIT|CHARGE_TURN_HIGH_CRIT_FLINCH|CONFUSE_HIT|POISON_MULTI_HIT|PRIORITY_NEG_1_BYPASS_ACCURACY|SET_SUBSTITUTE|RECHARGE_AFTER|RAISE_ATK_WHEN_HIT|COPY_MOVE_FOR_BATTLE|CALL_RANDOM_MOVE|STATUS_LEECH_SEED|DO_NOTHING|DISABLE|LEVEL_DAMAGE_FLAT|RANDOM_DAMAGE_1_TO_150_LEVEL|COUNTER|ENCORE|AVERAGE_HP|DAMAGE_WHILE_ASLEEP|CONVERSION2|NEXT_ATTACK_ALWAYS_HITS|LEARN_MOVE_PERMANENT|UNUSED_96|USE_RANDOM_LEARNED_MOVE_SLEEP|KO_MON_THAT_DEFEATED_USER|INCREASE_POWER_WITH_LESS_HP|DECREASE_LAST_MOVE_PP|LEAVE_WITH_1_HP|CURE_PARTY_STATUS|PRIORITY_1|HIT_THREE_TIMES|STEAL_HELD_ITEM|PREVENT_ESCAPE|STATUS_NIGHTMARE|EVA_UP_2_MINIMIZE|CURSE|UNUSED_110|PROTECT|SET_SPIKES|FORESIGHT|ALL_FAINT_3_TURNS|WEATHER_SANDSTORM|SURVIVE_WITH_1_HP|DOUBLE_POWER_EACH_TURN_LOCK_INTO|ATK_UP_2_STATUS_CONFUSION|DOUBLE_POWER_EACH_TURN|INFATUATE|POWER_BASED_ON_FRIENDSHIP|RANDOM_POWER_MAYBE_HEAL|POWER_BASED_ON_LOW_FRIENDSHIP|PREVENT_STATUS|THAW_AND_BURN_HIT|PSYWAVE|PASS_STATS_AND_STATUS|HIT_BEFORE_SWITCH|REMOVE_HAZARDS_AND_BINDING|20_DAMAGE_FLAT|UNUSED_131|HEAL_HALF_MORE_IN_SUN|UNUSED_133|UNUSED_134|RANDOM_POWER_BASED_ON_IVS|WEATHER_RAIN|WEATHER_SUN|RAISE_DEF_HIT|RAISE_ATTACK_HIT|RAISE_ALL_STATS_HIT|UNUSED_141|MAX_ATK_LOSE_HALF_MAX_HP|COPY_STAT_CHANGES|MIRROR_COAT|CHARGE_TURN_DEF_UP|FLINCH_DOUBLE_DAMAGE_FLY_OR_BOUNCE|DOUBLE_DAMAGE_DIG|HIT_IN_3_TURNS|DOUBLE_DAMAGE_FLY_OR_BOUNCE|FLINCH_MINIMIZE_DOUBLE_HIT|SKIP_CHARGE_TURN_IN_SUN|THUNDER|FLEE_FROM_WILD_BATTLE|BEAT_UP|FLY|DEF_UP_DOUBLE_ROLLOUT_POWER|UNUSED_157|ALWAYS_FLINCH_FIRST_TURN_ONLY|UPROAR|STOCKPILE|SPIT_UP|SWALLOW|UNUSED_163|WEATHER_HAIL|TORMENT|SP_ATK_UP_CAUSE_CONFUSION|STATUS_BURN|FAINT_AND_ATK_SP_ATK_DOWN_2|DOUBLE_POWER_WHEN_STATUSED|HIT_LAST_WHIFF_IF_HIT|DOUBLE_POWER_AND_CURE_PARALYSIS|MAKE_GLOBAL_TARGET|NATURE_POWER|SP_DEF_UP_DOUBLE_ELECTRIC_POWER|TAUNT|BOOST_ALLY_POWER_BY_50_PERCENT|SWITCH_HELD_ITEMS|COPY_ABILITY|HEAL_IN_3_TURNS|USE_RANDOM_ALLY_MOVE|GROUND_TRAP_USER_CONTINUOUS_HEAL|LOWER_OWN_ATK_AND_DEF|APPLY_MAGIC_COAT|RECYCLE|DOUBLE_POWER_IF_HIT|REMOVE_SCREENS|STATUS_SLEEP_NEXT_TURN|REMOVE_HELD_ITEM|SET_HP_EQUAL_TO_USER|DECREASE_POWER_WITH_LESS_USER_HP|SWITCH_ABILITIES|MAKE_SHARED_MOVES_UNUSEABLE|HEAL_STATUS|REMOVE_ALL_PP_ON_DEFEAT|STEAL_STATUS_MOVE|INCREASE_POWER_WITH_WEIGHT|SECRET_POWER|RECOIL_THIRD|CONFUSE_ALL|HIGH_CRITICAL_BURN_HIT|HALVE_ELECTRIC_DAMAGE|BADLY_POISON_HIT|CHANGE_TYPE_WITH_WEATHER|USER_SP_ATK_DOWN_2|ATK_DEF_DOWN|DEF_SPD_UP|HIT_FLY|ATK_DEF_UP|HIGH_CRITICAL_POISON_HIT|HALVE_FIRE_DAMAGE|SP_ATK_SP_DEF_UP|ATK_SPD_UP|CAMOUFLAGE|HEAL_HALF_REMOVE_FLYING_TYPE|GRAVITY|IGNORE_EVATION_REMOVE_DARK_IMMUNE|DOUBLE_POWER_HEAL_SLEEP|SPEED_DOWN_HIT|POWER_BASED_ON_LOW_SPEED|FAINT_AND_FULL_HEAL_NEXT_MON|DOUBLE_POWER_WHEN_BELOW_HALF|NATURAL_GIFT|REMOVE_PROTECT|EAT_BERRY|DOUBLE_SPEED_3_TURNS|RANDOM_STAT_UP_2|METAL_BURST|SWITCH_HIT|DEF_SPD_DOWN_HIT|DOUBLE_POWER_IF_MOVING_SECOND|DOUBLE_POWER_IF_TARGET_HIT|PREVENT_ITEM_USE|FLING|TRANSFER_STATUS|HIGHER_POWER_WHEN_LOW_PP|PREVENT_HEALING|INCREASE_POWER_WITH_MORE_HP|SWAP_ATK_DEF|SUPRESS_ABILITY|PREVENT_CRITS|USE_MOVE_FIRST|USE_LAST_USED_MOVE|SWAP_ATK_SP_ATK_STAT_CHANGES|SWAP_DEF_SP_DEF_STAT_CHANGES|INCREASE_POWER_WITH_MORE_STAT_UP|FAIL_IF_NOT_USED_ALL_OTHER_MOVES|SET_ABILITY_TO_INSOMNIA|HIT_FIRST_IF_TARGET_ATTACKING|TOXIC_SPIKES|SWAP_STAT_CHANGES|RESTORE_HP_EVERY_TURN|GIVE_GROUND_IMMUNITY|RECOIL_BURN_HIT|STRUGGLE|DIVE|DIG|DOUBLE_DAMAGE_DIVE|REMOVE_HAZARDS_SCREENS_EVA_DOWN|TRICK_ROOM|BLIZZARD|WHIRLPOOL|RECOIL_PARALYZE_HIT|BOUNCE|UNUSED_264|SP_ATK_DOWN_2_OPPOSITE_GENDER|STEALTH_ROCK|CHATTER|JUDGEMENT|RECOIL_HALF|FAINT_FULL_RESTORE_NEXT_MON|LOWER_SP_DEF_2_HIT|SHADOW_FORCE|FLINCH_BURN_HIT|FLINCH_FREEZE_HIT|FLINCH_PARALYZE_HIT|RAISE_SP_ATK_HIT").split("|");
+const mvEffName=k=>{const s=(MV_EFF[k]||"EFFETTO "+k).toLowerCase().replace(/_/g," ");return s.charAt(0).toUpperCase()+s.slice(1)};
+let CHARREV=null;
+function mvRev(){if(!CHARREV){CHARREV=new Map();for(const k of Object.keys(CHARMAP).map(Number).sort((a,b)=>a-b))if(!CHARREV.has(CHARMAP[k]))CHARREV.set(CHARMAP[k],k)}return CHARREV}
+// testo di una voce → stringa modificabile: a capo = «\n», codici sconosciuti = {xxxx} (si riscrivono identici)
+function mvDec(w){let s="";for(const c of w){if(c===0xFFFF)break;if(c===0xE000)s+="\n";else if(CHARMAP[c]!==undefined&&CHARMAP[c]!=="{"&&CHARMAP[c]!=="\n")s+=CHARMAP[c];else s+="{"+c.toString(16).padStart(4,"0")+"}"}return s}
+// stringa → codici (con terminatore); restituisce {bad:"carattere"} se c'è un carattere che il gioco non ha
+function mvEnc(s){const r=mvRev(),o=[];
+  for(let i=0;i<s.length;i++){const ch=s[i];
+    if(ch==="\n"){o.push(0xE000);continue}
+    if(ch==="{"){const m=/^\{([0-9a-f]{4})\}/i.exec(s.slice(i));if(m){o.push(parseInt(m[1],16));i+=5;continue}return{bad:"{"}}
+    const c=r.get(ch);if(c===undefined)return{bad:ch};o.push(c)}
+  o.push(0xFFFF);return{w:o}}
+// archivio di testi: parole decifrate di ogni voce
+function bankRaw(b){const n=u16(b,0),key=u16(b,2),out=[];
+  for(let i=1;i<=n;i++){const k=((765*i*key)&0xFFFF)>>>0,k32=(k|(k<<16))>>>0,off=(u32(b,4+(i-1)*8)^k32)>>>0,len=(u32(b,8+(i-1)*8)^k32)>>>0;
+    let seed=(i*596947)&0xFFFF;const w=[];for(let j=0;j<len;j++){w.push(u16(b,off+j*2)^seed);seed=(seed+18749)&0xFFFF}out.push(w)}
+  return out}
+// stesso archivio con alcune voci riscritte (repl: indice da 0 → parole); le altre restano byte per byte come erano
+function bankBuild(b,repl){const n=u16(b,0),key=u16(b,2),parts=[];
+  for(let i=1;i<=n;i++){const k=((765*i*key)&0xFFFF)>>>0,k32=(k|(k<<16))>>>0,off=(u32(b,4+(i-1)*8)^k32)>>>0,len=(u32(b,8+(i-1)*8)^k32)>>>0;
+    const w=repl.get(i-1);
+    if(!w){parts.push(b.subarray(off,off+len*2));continue}
+    const e=new Uint8Array(w.length*2);let seed=(i*596947)&0xFFFF;w.forEach((c,j)=>{const v=(c^seed)&0xFFFF;e[2*j]=v&255;e[2*j+1]=v>>8;seed=(seed+18749)&0xFFFF});parts.push(e)}
+  let size=4+n*8;for(const p of parts)size+=p.length;
+  const out=new Uint8Array(size),dv=new DataView(out.buffer);dv.setUint16(0,n,true);dv.setUint16(2,key,true);
+  let off=4+n*8;
+  parts.forEach((p,idx)=>{const i=idx+1,k=((765*i*key)&0xFFFF)>>>0,k32=(k|(k<<16))>>>0;dv.setUint32(4+idx*8,(off^k32)>>>0,true);dv.setUint32(8+idx*8,((p.length/2)^k32)>>>0,true);out.set(p,off);off+=p.length});
+  return out}
+function readMoves(rom,fs,ms){
+  const f=fs[MV_PATH];if(!f||!ms[MV_NAME]||!ms[MV_DESC])return null;
+  const recs=parseNarc(rom.subarray(f[0],f[1])).map(b=>Uint8Array.from(b));
+  if(recs.length<MV_MIN||!recs.every(b=>b.length===MV_SIZE))return null;
+  const N=bankRaw(ms[MV_NAME]),D=bankRaw(ms[MV_DESC]);
+  if(N.length<MV_MIN||D.length<MV_MIN||N.some(w=>w[0]===0xF100)||D.some(w=>w[0]===0xF100))return null;
+  const names=N.map(mvDec),descs=D.map(mvDec);
+  let up=false;if(ms[MV_UP]){const U=bankRaw(ms[MV_UP]);up=U.length===N.length&&U.every((w,i)=>mvDec(w)===names[i].toUpperCase())}
+  const nameMax=Math.max(12,...names.map(s=>s.length)),lineMax=Math.max(23,...descs.flatMap(s=>s.split("\n").map(l=>l.length))),linesMax=Math.max(5,...descs.map(s=>s.replace(/\n+$/,"").split("\n").length));
+  return{mv:recs,mv0:recs.map(b=>b.slice()),mvN:names.slice(),mvN0:names.slice(),mvD:descs.slice(),mvD0:descs.slice(),mvUp:up,mvLim:{nameMax,lineMax,linesMax},mvSel:null}
+}
+const mvSame=(a,b)=>{for(let i=0;i<MV_SIZE;i++)if(a[i]!==b[i])return false;return true};
+const mvRecDirty=()=>{const o=[];if(S.mv)for(let i=0;i<S.mv.length;i++)if(!mvSame(S.mv[i],S.mv0[i]))o.push(i);return o};
+const mvTxtDirty=()=>{const o=[];if(S.mv)for(let i=0;i<S.mvN.length;i++)if(S.mvN[i]!==S.mvN0[i]||S.mvD[i]!==S.mvD0[i])o.push(i);return o};
+const mvDirty=()=>[...new Set([...mvRecDirty(),...mvTxtDirty()])].sort((a,b)=>a-b);
+const mvMod=i=>!!S.mv&&(!mvSame(S.mv[i],S.mv0[i])||S.mvN[i]!==S.mvN0[i]||S.mvD[i]!==S.mvD0[i]);
+const MV_IDS=[];for(let i=1;i<MV_MIN;i++)MV_IDS.push(i);
+const mvName=i=>S.mvN?(S.mvN[i]||("Mossa "+i)):((S.texts.moves&&S.texts.moves[i])||"Mossa "+i);
+const mvS8=v=>v>127?v-256:v;
+// elenco degli effetti: «numero · nome · mosse d'esempio»
+function mvEffLabels(){
+  const ex=new Map();
+  for(const i of MV_IDS){const e=u16(S.mv0[i],0);if(!ex.has(e))ex.set(e,[]);if(ex.get(e).length<3)ex.get(e).push(S.mvN0[i])}
+  S.mvEffLab=MV_EFF.map((_,k)=>k+" · "+mvEffName(k)+"");
+  S.mvEffRev=new Map();S.mvEffLab.forEach((l,k)=>S.mvEffRev.set(l.toLowerCase(),k));
+  MV_EFF.forEach((_,k)=>{const n=mvEffName(k).toLowerCase();if(!S.mvEffRev.has(n))S.mvEffRev.set(n,k)});
+  $("dls2").innerHTML=`<datalist id="dl-mveff">${S.mvEffLab.map(l=>`<option value="${esc(l)}"></option>`).join("")}</datalist>`;
+}
+function mvEffLabel(e){return S.mvEffLab[e]||(e+" · Effetto "+e)}
+function mvEffParse(t){t=t.trim().toLowerCase();if(S.mvEffRev.has(t))return S.mvEffRev.get(t);const m=/^(\d{1,3})\b/.exec(t);if(m&&+m[1]<MV_EFF.length)return +m[1];
+  if(t.length>=3){const c=[];S.mvEffLab.forEach((l,k)=>{if(l.toLowerCase().includes(t))c.push(k)});if(c.length===1)return c[0]}
+  return undefined}
+function mvSet(i,k,v){
+  const r=S.mv[i];
+  if(k==="eff"){r[0]=v&255;r[1]=(v>>8)&255}
+  else if(k==="cls")r[2]=v; else if(k==="pow")r[3]=v; else if(k==="typ"){r[4]=v;if(S.mtype)S.mtype[i]=v}
+  else if(k==="acc")r[5]=v; else if(k==="pp")r[6]=v; else if(k==="ch")r[7]=v;
+  else if(k==="rng"){r[8]=v&255;r[9]=(v>>8)&255}
+  else if(k==="pri")r[10]=v&255;
+  else if(k.startsWith("f")){const b=+k.slice(1);if(v)r[11]|=1<<b;else r[11]&=~(1<<b)}
+  S.gen=null;S.mvStale=true}
+function renderMvList(){
+  if(!S.mv)return;
+  const q=$("mq").value.trim().toLowerCase(),so=$("mso").value,ty=$("mty").value;
+  let L=MV_IDS.filter(i=>(!q||mvName(i).toLowerCase().includes(q)||String(i)===q)&&(ty===""||S.mv[i][4]===+ty));
+  if(so==="name")L=L.slice().sort((a,b)=>mvName(a).localeCompare(mvName(b),"it"));
+  if(so==="mod")L=L.slice().sort((a,b)=>(mvMod(b)?1:0)-(mvMod(a)?1:0)||a-b);
+  if(so==="phys"||so==="spec"){const c=so==="phys"?0:1;L=L.slice().sort((a,b)=>(S.mv[b][2]===c?1:0)-(S.mv[a][2]===c?1:0)||a-b)}
+  paint($("mitems"),L.length?L.map(i=>{const r=S.mv[i],c=(MV_CLASSES.find(x=>x[0]===r[2])||[0,""])[1];return `<button class="it${i===S.mvSel?" sel":""}" data-id="${i}"><span class="n">${mvMod(i)?'<span class="dot"></span>':""}${esc(mvName(i))}</span><span class="id">ID ${i}</span><span class="c">${esc(c)}</span></button>`}).join(""):'<div class="empty">Nessuna mossa trovata.</div>',"mitems");
+}
+function mvPreview(s){const L=S.mvLim;
+  return s.replace(/\n+$/,"").split("\n").map((l,k)=>{const a=l.slice(0,L.lineMax),b=l.slice(L.lineMax);
+    return `<div class="${k>=L.linesMax?"x":""}"><i>${k+1}</i><span>${esc(a)}${b?`<b>${esc(b)}</b>`:""}</span></div>`}).join("")}
+function mvDescInfo(s){
+  const L=S.mvLim,lines=s.replace(/\n+$/,"").split("\n"),long=Math.max(...lines.map(l=>l.length));
+  const bad=mvEnc(s).bad,warn=[];
+  if(bad)return{err:"Carattere non supportato dal gioco: «"+(bad==="\n"?"a capo":bad)+"»."};
+  if(lines.length>L.linesMax)warn.push("più di "+L.linesMax+" righe");
+  if(long>L.lineMax)warn.push("una riga supera "+L.lineMax+" caratteri");
+  return{warn,txt:lines.length+" righe · riga più lunga "+long+" caratteri"+(warn.length?" · attenzione: "+warn.join(", ")+" (potrebbe uscire dal riquadro)":"")}
+}
+function renderMvDet(){
+  const i=S.mvSel;if(!S.mv||!i||!S.mv[i])return;
+  const r=S.mv[i],cls=r[2],t=r[4],col=(TYPES[t]||["",""])[1]||"#68A090",L=S.mvLim;
+  const nf=(key,lab,val,min,max,extra="")=>`<label class="pkf"><span>${lab}</span><input type="number" inputmode="numeric" min="${min}" max="${max}" step="1" value="${val}" data-mv="${key}" data-min="${min}" data-max="${max}" aria-label="${lab}">${extra}</label>`;
+  const sel=(key,lab,val,opts)=>{const has=opts.some(([v])=>v===val);return `<label class="pkf pkfs"><span>${lab}</span><select class="formsel" data-mv="${key}" aria-label="${lab}">${opts.map(([v,tx])=>`<option value="${v}"${v===val?" selected":""}>${esc(tx)}</option>`).join("")}${has?"":`<option value="${val}" selected>Valore ${val}</option>`}</select></label>`};
+  const di=mvDescInfo(S.mvD[i]);
+  const e=u16(r,0),acc=r[5];
+  $("mdet").innerHTML=`
+   <div class="pkh"><h2 id="mvTitle">${esc(mvName(i))}</h2>
+     <select class="tsel" data-mv="typ" aria-label="Tipo" style="--tc:${col}">${PK_TYPES.map(v=>`<option value="${v}"${v===t?" selected":""}>${esc((TYPES[v]||["Tipo "+v])[0])}</option>`).join("")}</select>
+     ${mvMod(i)?'<span class="mod2">modificata</span>':""}<button class="pkz rst" id="mvRst">Resetta questa mossa</button></div>
+      <div class="mvtxt">
+     <label class="pkf mvname"><span>Nome</span><input type="text" maxlength="${L.nameMax}" value="${esc(S.mvN[i])}" data-mvt="n" autocomplete="off" spellcheck="false" aria-label="Nome della mossa"><em class="pkmax"><small id="mvNc">${S.mvN[i].length}/${L.nameMax}</small></em></label>
+     <label class="mvdesc"><span>Descrizione</span><textarea rows="5" wrap="off" data-mvt="d" style="--lm:${L.lineMax}" spellcheck="false" aria-label="Descrizione della mossa">${esc(S.mvD[i])}</textarea></label>
+     <div class="mvpvw"><span>Anteprima nel riquadro del gioco</span><div class="mvpv" id="mvPv" role="img" aria-label="Anteprima della descrizione">${mvPreview(S.mvD[i])}</div></div>
+     <p class="mvinfo bad" id="mvDi"${di.err?"":" hidden"}>${esc(di.err||"")}</p>
+   </div>
+   <h3 class="pks pksec pkminor">DATI DELLA MOSSA</h3>
+   <div class="pkgrid pkoth mvgrid">
+     ${sel("cls","Categoria",cls,MV_CLASSES)}
+     ${nf("pow","Potenza",r[3],0,255)}
+     ${nf("acc","Precisione (%)",acc,0,255,`<em class="pksteps"><small id="mvAcc">${acc===0?"Infallibile":""}</small></em>`)}
+     ${nf("pp","PP",r[6],1,99)}
+     ${nf("pri","Priorità",mvS8(r[10]),-7,7)}
+     ${sel("rng","Bersaglio",u16(r,8),MV_RANGES)}
+   </div>
+   <h3 class="pks pksec pkminor">EFFETTO IN BATTAGLIA<button type="button" class="pkinfo" data-tip="mveff" aria-label="Cos'è: effetto in battaglia">i</button></h3>
+   <label class="pkf mveff"><span>Effetto</span><span class="cw"><input class="cmb" type="text" list="dl-mveff" value="${esc(mvEffLabel(e))}" data-mv="eff" placeholder="Cerca un effetto" autocomplete="off" spellcheck="false" aria-label="Effetto in battaglia"></span></label>
+   <div class="pkgrid pkoth mvgrid mvch">${nf("ch","Probabilità effetto (%)",r[7],0,100)}</div>
+   <h3 class="pks pksec pkminor">PROPRIETÀ</h3>
+   <div class="mvflags">${MV_FLAGS.map(([b,lab])=>`<label class="chk mvck"><input type="checkbox" data-mv="f${b}"${r[11]>>b&1?" checked":""}><span>${esc(lab)}</span></label>`).join("")}</div>`;
+}
+function mvSelect(i){S.mvSel=i;renderMvList();renderMvDet()}
+function mvRefresh(full){renderMvList();if(full)renderMvDet();else{const h=$("mvTitle");if(h)h.textContent=mvName(S.mvSel);mvBadge()}}
+function mvBadge(){const h=document.querySelector("#mdet .pkh");if(!h)return;let b=h.querySelector(".mod2");const m=mvMod(S.mvSel);
+  if(m&&!b){b=document.createElement("span");b.className="mod2";b.textContent="modificata";h.insertBefore(b,$("mvRst"))}else if(!m&&b)b.remove()}
+// dopo un cambio di nome: aggiorna gli elenchi usati dagli altri editor
+function mvNamesSync(){
+  const T=S.texts;if(!T.moves)return;
+  for(const i of MV_IDS)T.moves[i]=S.mvN[i];
+  buildOptions();S.mvStale=true}
+function applyMv(rom){
+  const R=mvRecDirty(),Tx=mvTxtDirty();if(!R.length&&!Tx.length)return rom;
+  const fsx=buildFS(rom);
+  if(R.length){
+    const f=fsx[MV_PATH];if(!f)throw new Error("pl_waza_tbl.narc non trovato nella ROM");
+    const recs=parseNarc(rom.subarray(f[0],f[1]));
+    if(recs.length!==S.mv.length)throw new Error("pl_waza_tbl.narc ha un numero di record diverso");
+    for(const i of R){if(recs[i].length!==MV_SIZE)throw new Error("record "+i+" di pl_waza_tbl.narc non ha "+MV_SIZE+" byte");recs[i].set(S.mv[i])}
+  }
+  if(Tx.length){
+    const f=fsx[MV_MSG];if(!f)throw new Error("pl_msg.narc non trovato nella ROM");
+    const orig=Uint8Array.from(rom.subarray(f[0],f[1])),recs=parseNarc(orig).map(b=>Uint8Array.from(b));
+    const rn=new Map(),rd=new Map(),ru=new Map();
+    for(const i of Tx){
+      if(S.mvN[i]!==S.mvN0[i]){const e=mvEnc(S.mvN[i]);if(e.bad)throw new Error("«"+mvName(i)+"»: carattere non supportato «"+e.bad+"»");rn.set(i,e.w);
+        if(S.mvUp){const u=mvEnc(S.mvN[i].toUpperCase());if(u.bad)throw new Error("«"+mvName(i)+"»: carattere non supportato «"+u.bad+"»");ru.set(i,u.w)}}
+      if(S.mvD[i]!==S.mvD0[i]){const e=mvEnc(S.mvD[i]);if(e.bad)throw new Error("Descrizione di «"+mvName(i)+"»: carattere non supportato «"+e.bad+"»");rd.set(i,e.w)}
+    }
+    if(rn.size){recs[MV_NAME]=bankBuild(recs[MV_NAME],rn);if(ru.size)recs[MV_UP]=bankBuild(recs[MV_UP],ru)}
+    if(rd.size)recs[MV_DESC]=bankBuild(recs[MV_DESC],rd);
+    rom=placeNarc(rom,f,rebuildNarc(orig,recs));
+  }
+  return rom;
+}
+function verifyMv(rom){
+  const bad=[],fsx=buildFS(rom),f=fsx[MV_PATH];if(!f)return["pl_waza_tbl.narc mancante"];
+  const recs=parseNarc(rom.subarray(f[0],f[1]));
+  if(recs.length!==S.mv.length)return["numero di record diverso"];
+  S.mv.forEach((r,i)=>{if(!mvSame(recs[i],r))bad.push("dati di "+mvName(i))});
+  const g=fsx[MV_MSG];if(!g)return bad.concat("pl_msg.narc mancante");
+  const ms=parseNarc(rom.subarray(g[0],g[1])),N=bankRaw(ms[MV_NAME]).map(mvDec),D=bankRaw(ms[MV_DESC]).map(mvDec),U=S.mvUp?bankRaw(ms[MV_UP]).map(mvDec):null;
+  for(const i of MV_IDS){if(N[i]!==S.mvN[i])bad.push("nome di #"+i);if(D[i]!==S.mvD[i])bad.push("descrizione di "+mvName(i));if(U&&U[i]!==S.mvN[i].toUpperCase())bad.push("nome maiuscolo di #"+i)}
+  return bad;
+}
+function mvChangelog(I1,I2,row){
+  const ty=v=>(TYPES[v]||["Tipo "+v])[0],o=[];
+  for(const i of mvDirty()){
+    const r=S.mv[i],b=S.mv0[i],ln=[];
+    const ch=(lab,a,c)=>{if(a!==c)ln.push(row(I2,lab,String(a),String(c)))};
+    ch("Nome",S.mvN0[i],S.mvN[i]);
+    if(S.mvD0[i]!==S.mvD[i]){ln.push(I2+"Descrizione");S.mvD0[i].split("\n").forEach(l=>ln.push(I2+"  − "+l));S.mvD[i].split("\n").forEach(l=>ln.push(I2+"  + "+l))}
+    ch("Categoria",(MV_CLASSES.find(c=>c[0]===b[2])||[0,"Valore "+b[2]])[1],(MV_CLASSES.find(c=>c[0]===r[2])||[0,"Valore "+r[2]])[1]);
+    ch("Tipo",ty(b[4]),ty(r[4]));ch("Potenza",b[3],r[3]);ch("Precisione",b[5],r[5]);ch("PP",b[6],r[6]);ch("Probabilità effetto",b[7]+"%",r[7]+"%");
+    ch("Priorità",mvS8(b[10]),mvS8(r[10]));
+    const rg=v=>(MV_RANGES.find(c=>c[0]===v)||[0,"Valore "+v])[1];ch("Bersaglio",rg(u16(b,8)),rg(u16(r,8)));
+    if(u16(b,0)!==u16(r,0))ln.push(row(I2,"Effetto",mvEffName(u16(b,0)),mvEffName(u16(r,0))));
+    for(const[bit,lab]of MV_FLAGS)if((b[11]>>bit&1)!==(r[11]>>bit&1))ln.push(row(I2,lab,b[11]>>bit&1?"sì":"no",r[11]>>bit&1?"sì":"no"));
+    if(ln.length)o.push(I1+S.mvN0[i]+"  (ID "+i+")",...ln,"");
+  }
+  return o;
+}
 /* ---------- Incontri selvatici (pl_enc_data.narc: un record da 424 byte per zona) ---------- */
 /* record: erba = tasso a 0x00 + 12 coppie (livello, specie) da 0x04; surf 0xCC, amo vecchia 0x124, buona 0x150, super 0x17C = tasso + 5 voci da 8 byte (livello max, livello min, 2 byte vuoti, specie).
    Il record di una mappa è nell'header della mappa (ARM9 0xE601C, 24 byte per mappa): u16 a +14 = record (0xFFFF nessuno), u8 a +18 = nome del luogo. */
@@ -2907,6 +3169,7 @@ function verifyData(rom){
   const m0=parseNarc(rom.subarray(fs["msgdata/pl_msg.narc"][0],fs["msgdata/pl_msg.narc"][1])), m1=parseNarc(S.rom.subarray(S.fs["msgdata/pl_msg.narc"][0],S.fs["msgdata/pl_msg.narc"][1]));
   let msgOk=m0.length===m1.length;
   for(let i=0;msgOk&&i<m1.length;i++){
+    if(S.mv&&(i===MV_DESC||i===MV_NAME||i===MV_UP)&&mvTxtDirty().length)continue;   // nomi e descrizioni delle mosse: le controlla verifyMv
     if(i===BANK.names){const a=parseBank(m0[i]),b=parseBank(m1[i]);if(a.length<b.length||b.some((s,k)=>a[k]!==s)||a.slice(b.length).some(s=>s!==""))msgOk=false;continue}
     if(m0[i].length!==m1[i].length||m0[i].some((v,k)=>v!==m1[i][k]))msgOk=false;
   }
@@ -2951,7 +3214,7 @@ function patchedRom(list,solo,withData){
     SITES.forEach((s,i)=>{const f=r.sites.find(x=>x[0]===i);rom.set(f?blBytes(s.addr,f[1]):s.orig,a+s.off)});
   }
   if(!withData)return rom;
-  return applyEnc(applyPk(applyData(rom)));
+  return applyMv(applyEnc(applyPk(applyData(rom))));
 }
 const statusName=v=>(STATUSES.find(s=>s.v===v)||{label:"Stato 0x"+v.toString(16)}).label;
 function renderDrawer(){
@@ -2970,7 +3233,7 @@ function generate(){
   const r=buildRegion(list,solo);
   if(!r){add("fail","Spazio insufficiente","Le condizioni e i doppi impostati non entrano nei 300 byte liberi dell'ARM9.");okA=false}
   else{
-    const rom=patchedRom(list,solo,true),a=S.arm9, hasData=S.trainers.some(dataDirty)||list.length>0||solo.length>0||pkDirty().length>0||encDirty().length>0||natList().length>0||ivList().length>0;
+    const rom=patchedRom(list,solo,true),a=S.arm9, hasData=S.trainers.some(dataDirty)||list.length>0||solo.length>0||pkDirty().length>0||encDirty().length>0||mvDirty().length>0||natList().length>0||ivList().length>0;
     const back=readInjector(rom,a);
     const backOk=back&&!back.error;
     const condOK=(list.length||solo.length)?(backOk&&back.v3&&back.N0===S.N0&&(!S.useSyn||back.v7)&&verifyConds(rom).length===0):(back===null||(backOk&&!back.list.length));
@@ -3001,6 +3264,9 @@ function generate(){
      if(encDirty().length){let eb;try{eb=verifyEnc(rom)}catch(e){eb=["errore: "+e.message]}
        add(eb.length?"fail":"ok","Incontri selvatici riletti dalla ROM",eb.length?"Differenze: "+eb.slice(0,8).join(", "):encDirty().length+" luoghi modificati in pl_enc_data.narc, riletti dalla ROM patchata e coincidenti con l'editor");
        if(eb.length)outside=false}
+     if(S.mv&&mvDirty().length){let mb;try{mb=verifyMv(rom)}catch(e){mb=["errore: "+e.message]}
+       add(mb.length?"fail":"ok","Mosse rilette dalla ROM",mb.length?"Differenze: "+mb.slice(0,8).join(", "):mvDirty().length+" mosse modificate (dati in pl_waza_tbl.narc, nomi e descrizioni nei testi), rilette dalla ROM patchata e coincidenti con l'editor");
+       if(mb.length)outside=false}
      add(rom.length===S.rom.length?"ok":"warn","Dimensione della ROM",rom.length===S.rom.length?"Invariata":"La ROM è più grande di "+(rom.length-S.rom.length)+" byte perché i dati dei nuovi Pokémon non entravano nello spazio originale");
     }
     okA=same&&outside;
@@ -3069,7 +3335,7 @@ async function save(filename,data,handle){
 }
 const base=()=>S.name.replace(/\.[^.]+$/,"");
 /* ---------- changelog: elenco leggibile di tutte le modifiche ---------- */
-const hasChanges=()=>S.trainers.some(nModTrainer)||(S.pk?pkDirty().length>0:false)||encDirty().length>0;
+const hasChanges=()=>S.trainers.some(nModTrainer)||(S.pk?pkDirty().length>0:false)||encDirty().length>0||(S.mv?mvDirty().length>0:false);
 function changelogText(){
   const T=S.texts;
   const sp=i=>T.species[i]||("#"+i),mv=i=>i?((T.moves&&T.moves[i])||"Mossa "+i):"—",it=i=>i?((T.items&&T.items[i])||"Strumento "+i):"nessuno",ab=i=>i?((T.abilities&&T.abilities[i])||"Abilità "+i):"nessuna";
@@ -3161,6 +3427,9 @@ function changelogText(){
   // ---------- incontri selvatici
   if(S.enc){const el=enChangelog(I1,I2,row),nd=encDirty().length;
     if(nd&&el.length){out.push(BAR,"  INCONTRI SELVATICI  ·  "+nd+" luog"+(nd===1?"o modificato":"hi modificati"),BAR,"",...el);sum.push(["Luoghi con incontri modificati",nd])}}
+  // ---------- mosse
+  if(S.mv){const ml=mvChangelog(I1,I2,row),nd=mvDirty().length;
+    if(nd&&ml.length){out.push(BAR,"  MOSSE  ·  "+nd+" modificat"+(nd===1?"a":"e"),BAR,"",...ml);sum.push(["Mosse modificate",nd])}}
   // ---------- intestazione
   const head=[BAR,"  CHANGELOG  ·  "+(S.name||"ROM"),BAR,
     "  Generato il "+pad(now.getDate())+"/"+pad(now.getMonth()+1)+"/"+now.getFullYear()+" alle "+pad(now.getHours())+":"+pad(now.getMinutes()),
@@ -3363,6 +3632,64 @@ $("pdet").addEventListener("click",e=>{
 function refresh(){renderDet();renderList();stats()}
 /* aggiorna il DOM esistente invece di ricrearlo, così le transizioni CSS animano da uno stato all'altro */
 const PAINT={};
+
+
+/* ---------- eventi del Moves Editor ---------- */
+$("tMv").onclick=()=>setView("mv"); $("mMv").onclick=()=>{setView("mv");scrollTo(0,0)};
+$("mty").insertAdjacentHTML("beforeend",PK_TYPES.map(t=>`<option value="${t}">${esc(TYPES[t][0])}</option>`).join(""));
+["mq","mso","mty"].forEach(i=>{$(i).addEventListener("input",renderMvList);$(i).addEventListener("change",renderMvList)});
+$("mq").addEventListener("input",()=>$("msw").classList.toggle("has",!!$("mq").value));
+$("mqx").addEventListener("mousedown",e=>e.preventDefault());
+$("mqx").onclick=()=>{const q=$("mq");q.value="";q.dispatchEvent(new Event("input",{bubbles:true}));q.focus()};
+$("mitems").onclick=e=>{const b=e.target.closest(".it");if(b)mvSelect(+b.dataset.id)};
+(()=>{const ed=$("v-ed"),mq=matchMedia("(max-width:860px)");
+  const open=()=>{if(mq.matches&&S.view==="mv")ed.classList.add("pick")},close=()=>ed.classList.remove("pick");
+  $("mq").addEventListener("focus",open);$("msw").addEventListener("click",open);
+  $("mitems").addEventListener("click",e=>{if(e.target.closest(".it")){close();scrollTo(0,0)}});
+  $("mq").addEventListener("keydown",e=>{if(e.key==="Escape"){close();$("mq").blur()}})})();
+// testo: nome e descrizione si salvano mentre scrivi, ma solo se il gioco ha tutti i caratteri
+$("mdet").addEventListener("input",e=>{
+  const el=e.target,d=el.dataset,i=S.mvSel;if(!S.mv||i==null)return;
+  if(d.mvt){
+    let v=el.value.replace(/\r\n?/g,"\n");
+    if(d.mvt==="n")v=v.replace(/\n/g," ");
+    const info=d.mvt==="d"?mvDescInfo(v):{},bad=d.mvt==="d"?info.err:(mvEnc(v).bad?"Carattere non supportato dal gioco: «"+mvEnc(v).bad+"»."  :"");
+    el.classList.toggle("bad",!!bad);
+    const di=$("mvDi");
+    if(bad){di.textContent=bad;di.hidden=false;return}
+    di.hidden=true;
+    if(d.mvt==="n"){S.mvN[i]=v;const c=$("mvNc");if(c)c.textContent=v.length+"/"+S.mvLim.nameMax}
+    else{S.mvD[i]=v;const pv=$("mvPv");if(pv)pv.innerHTML=mvPreview(v)}
+    S.gen=null;mvRefresh(false);return}
+  if(d.mv&&el.type==="number"){
+    let v=parseInt(el.value,10);if(isNaN(v))return;
+    v=Math.max(+d.min,Math.min(+d.max,v));
+    mvSet(i,d.mv,d.mv==="pri"?(v&255):v);
+    if(d.mv==="acc"){const a=$("mvAcc");if(a)a.textContent=v===0?"Infallibile":""}
+    mvRefresh(false)}
+});
+// effetto: al clic il campo si svuota (l'etichetta attuale resta come suggerimento) così l'elenco si apre completo; senza scelta torna com'era
+$("mdet").addEventListener("focusin",e=>{const el=e.target;if(el.dataset&&el.dataset.mv==="eff"){el.placeholder=el.value;el.value=""}});
+$("mdet").addEventListener("focusout",e=>{const el=e.target;if(el.dataset&&el.dataset.mv==="eff"&&S.mv&&S.mvSel!=null&&!el.value.trim()){el.value=mvEffLabel(u16(S.mv[S.mvSel],0));el.placeholder="Cerca un effetto"}});
+$("mdet").addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.mv==="eff"&&(!e.inputType||e.inputType==="insertReplacementText"))el.dispatchEvent(new Event("change",{bubbles:true}))});
+$("mdet").addEventListener("change",e=>{
+  const el=e.target,d=el.dataset,i=S.mvSel;if(!S.mv||i==null)return;
+  if(d.mvt==="n"){mvNamesSync();mvRefresh(false);return}
+  if(d.mvt)return;
+  if(!d.mv)return;
+  if(el.type==="number"){let v=parseInt(el.value,10);if(isNaN(v))v=0;v=Math.max(+d.min,Math.min(+d.max,v));el.value=v;mvSet(i,d.mv,d.mv==="pri"?(v&255):v);mvRefresh(false);return}
+  if(el.type==="checkbox"){mvSet(i,d.mv,el.checked?1:0);mvRefresh(false);return}
+  if(d.mv==="eff"){const k=mvEffParse(el.value);if(k===undefined){if(el.value.trim()){toast("«"+el.value.trim()+"» non è un effetto dell'elenco: scegli una voce.")}el.value=mvEffLabel(u16(S.mv[i],0));return}
+    mvSet(i,"eff",k);el.value=mvEffLabel(k);mvRefresh(false);return}
+  const v=parseInt(el.value,10);mvSet(i,d.mv,v);
+  if(d.mv==="typ")el.style.setProperty("--tc",(TYPES[v]||["","#68A090"])[1]);
+  mvRefresh(false);
+});
+$("mdet").addEventListener("click",e=>{
+  if(e.target.closest("#mvRst")){const i=S.mvSel;if(!S.mv||!mvMod(i))return;
+    if(!confirm("Riportare questa mossa ai valori originali? Le sue modifiche andranno perse."))return;
+    S.mv[i].set(S.mv0[i]);if(S.mtype)S.mtype[i]=S.mv0[i][4];S.mvN[i]=S.mvN0[i];S.mvD[i]=S.mvD0[i];S.gen=null;mvNamesSync();mvRefresh(true);toast("Mossa riportata ai valori originali.")}
+});
 
 /* ---------- eventi dell'Encounter Editor ---------- */
 ["eq","eso","efl"].forEach(i=>$(i).addEventListener("input",renderEnList));
